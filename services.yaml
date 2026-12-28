@@ -4,7 +4,7 @@
 # ============================================================
 - Home:
     - Proxmox Server:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/proxmox.webp
+        icon: /images/icons/colour/proxmox.svg
         href: "https://proxmox.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://{{HOMEPAGE_VAR_PROXMOX_IP}}:8006"
         widget:
@@ -14,7 +14,7 @@
           password: "{{HOMEPAGE_VAR_PROXMOX_PASSWORD}}"
 
     - Proxmox Backup Server:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/proxmox.webp
+        icon: /images/icons/colour/proxmox.svg
         href: "https://pbs.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://pbs.{{HOMEPAGE_VAR_DOMAIN}}"
         widget:
@@ -25,7 +25,7 @@
           datastore: Synology
 
     - Synology Server:
-        icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/synology-dsm.png
+        icon: /images/icons/colour/synology-dsm.svg
         href: "https://synology.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "{{HOMEPAGE_VAR_SYNOLOGY_URL}}"
         widget:
@@ -36,7 +36,7 @@
           fields: [uptime, resources.cpu, resources.mem]
 
     - Plex Media Server:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/plex.webp
+        icon: /images/icons/colour/plex.svg
         id: plex2
         href: "{{HOMEPAGE_VAR_TAUTULLI_URL}}"
         siteMonitor: "{{HOMEPAGE_VAR_TAUTULLI_URL}}"
@@ -49,32 +49,11 @@
           enableUser: true
 
 # ============================================================
-# NEWS - currency rates + Glance
+# NEWS - Glance (its first card shows the exchange rates)
 # ============================================================
 - News:
     - " ":
         widgets:
-          - type: customapi
-            url: "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sgd.json"
-            refreshInterval: 3600000
-            mappings:
-              - field: { sgd: myr }
-                label: Malaysian Ringgit
-                format: float
-                precision: 2
-              - field: { sgd: usd }
-                label: US Dollars
-                format: float
-                precision: 2
-              - field: { sgd: eur }
-                label: Euros
-                format: float
-                precision: 2
-              - field: { sgd: jpy }
-                label: Japanese Yen
-                format: float
-                precision: 2
-
           - type: iframe
             src: "{{HOMEPAGE_VAR_GLANCE_WIDGET_URL}}"
             classes: glance
@@ -141,7 +120,7 @@
 # ============================================================
 - Upcoming:
     - Media Releases:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/prowlarr-radarr-light.webp
+        icon: /images/icons/colour/prowlarr-radarr.svg
         id: upcomingtv
         description: Coming Soon!
         widget:
@@ -164,7 +143,7 @@
 # ============================================================
 - Recently Downloaded:
     - Movies:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/radarr-light-hybrid.webp
+        icon: /images/icons/colour/radarr.svg
         id: tautulli_recent_movies
         description: Recently Downloaded
         widget:
@@ -211,7 +190,7 @@
               additionalField: { field: { "17": title } }
 
     - TV Episodes:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/sonarr-radarr-light.webp
+        icon: /images/icons/colour/sonarr-radarr.svg
         id: tautulli_recent_shows
         description: Recently Downloaded
         widget:
@@ -278,7 +257,7 @@
 # ============================================================
 - Infrastructure:
     - UniFi:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/ubiquiti-unifi.webp
+        icon: /images/icons/colour/ubiquiti-unifi.svg
         href: "https://unifi.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Network Controller
         siteMonitor: "https://unifi.{{HOMEPAGE_VAR_DOMAIN}}"
@@ -304,7 +283,7 @@
                 label: Gear Online
 
     - Komodo:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/komodo.webp
+        icon: /images/icons/colour/komodo.svg
         href: "https://komodo.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Docker Stack Manager
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9120"
@@ -314,7 +293,6 @@
             key: "{{HOMEPAGE_VAR_KOMODO_API_KEY}}"
             secret: "{{HOMEPAGE_VAR_KOMODO_API_SECRET}}"
             showSummary: true
-          # second row: stacks that need attention (Down = stopped + down)
           - type: komodo
             url: "{{HOMEPAGE_VAR_KOMODO_URL}}"
             key: "{{HOMEPAGE_VAR_KOMODO_API_KEY}}"
@@ -357,7 +335,7 @@
                 label: Containers
 
     - Home Assistant:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/home-assistant.webp
+        icon: /images/icons/colour/home-assistant.svg
         href: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}"
         description: Smart Home Hub
         siteMonitor: "{{HOMEPAGE_VAR_HOME_ASSISTANT_INTERNAL_URL}}"
@@ -453,6 +431,7 @@
                 label: Store Room
           # not shown: the Premier League gameweek now on (number and its match days) from Fantasy Premier League,
           # read by custom.js's gameweek pop-up as index 7; FPL can't be read from the browser, so it comes through here
+          # (18/10/2026)
           - type: customapi
             url: "https://fantasy.premierleague.com/api/event-status/"
             refreshInterval: 900000
@@ -461,7 +440,7 @@
                 label: Gameweek
 
     - Beszel:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/beszel.svg
+        icon: /images/icons/colour/beszel.svg
         href: "https://beszel.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Server Monitoring
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8090"
@@ -472,8 +451,8 @@
             password: "{{HOMEPAGE_VAR_BESZEL_PASSWORD}}"
             version: 2
             fields: [systems, up]
-          # second row: busiest machine (CPU) and fullest disk across all 11 systems (user 15/10/2026),
-          # from the beszel-summary helper in the Komodo beszel stack (komodo network only).
+          # second row: busiest machine (CPU) and fullest disk across all systems, from extras/beszel-summary.py
+          # (same Docker network as Homepage).
           - type: customapi
             url: "http://beszel-summary:8091/"
             refreshInterval: 60000
@@ -482,8 +461,8 @@
                 label: Busiest System
               - field: fullest
                 label: Fullest Disk
-          # not shown (custom.css hides it): the last 24 hours of CPU and memory per machine from the same helper,
-          # for the trend lines under the CPU and MEM figures on the Home tab's server cards (custom.js TREND_CARDS)
+          # not shown (custom.css hides it): the last 24 hours of CPU and memory per machine from the same helper, for
+          # custom.js's trend lines on the Home tab's server cards
           - type: customapi
             url: "http://beszel-summary:8091/history"
             refreshInterval: 600000
@@ -492,33 +471,33 @@
                 label: History
 
     - Gatus:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/gatus.svg
+        icon: /images/icons/colour/gatus.svg
         href: "https://gatus.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Uptime Checks
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8070"
         widgets:
           - type: gatus
             url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8070"
-          # second row: the latest check of each server. Gatus lists checks by key (group, then name),
-          # so these numbers are positions in that list: re-check them if checks are added to Gatus.
+          # second row: the latest check of each server, read by name from gatus-servers.json (written every 30 s
+          # by extras/gatus-servers.py on the Docker host), so adding a Gatus check never shifts these
           - type: customapi
-            url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8070/api/v1/endpoints/statuses?page=1&pageSize=1"
+            url: "http://127.0.0.1:3000/images/gatus-servers.json"
             mappings:
-              - field: 13.results.0.success
+              - field: Proxmox Host
                 label: Proxmox
                 remap:
                   - value: true
                     to: Up
                   - any: true
                     to: Down
-              - field: 14.results.0.success
+              - field: Synology NAS
                 label: Synology
                 remap:
                   - value: true
                     to: Up
                   - any: true
                     to: Down
-              - field: 12.results.0.success
+              - field: Proxmox Backup Server
                 label: PBS
                 remap:
                   - value: true
@@ -537,12 +516,13 @@
                 label: Jobs
 
     - Gotify:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/gotify.webp
+        icon: /images/icons/colour/gotify.svg
         href: "https://gotify.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Push Notifications
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6742"
         widgets:
-          # top row: the newest message's title and its app
+          # the newest message: its title across the first row, then its app and when it came (user, 26/12/2026; the
+          # Applications and Clients counts are gone). custom.js gotifyReceived keeps the time current
           - type: customapi
             url: "{{HOMEPAGE_VAR_GOTIFY_URL}}/message?limit=1"
             # every 15 s so Latest changes together with Received (custom.js gotifyReceived)
@@ -554,7 +534,6 @@
                 label: Latest Message
               - field: messages.0.appid
                 label: From
-                # Gotify only sends the app's id: map your app ids to names (Gotify > Apps)
                 remap:
                   - value: 4
                     to: "Radarr"
@@ -591,29 +570,15 @@
                   - value: 26
                     to: "Bambuddy"
                   - value: 27
+                    to: "PosterFlow"
                   - value: 29
                     to: "Healthchecks"
-                    to: "PosterFlow"
-          # second row from extras/gotify-count.sh (run every 15 s on the Docker host): Gotify's API has no
-          # message totals (the built-in widget counts one page, "100"), so the counts come from its database,
-          # written to Homepage's public/images folder and read back from inside the container. custom.js keeps
-          # "Last Received" ticking between messages
-          - type: customapi
-            url: "http://127.0.0.1:3000/images/gotify-count.json"
-            refreshInterval: 60000
-            mappings:
-              - field: applications
-                label: Applications
-                format: number
-              - field: clients
-                label: Clients
-                format: number
-              - field: latest_date
+              - field: messages.0.date
                 label: Last Received
                 format: relativeDate
 
     - Scrutiny:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/scrutiny.svg
+        icon: /images/icons/colour/scrutiny.svg
         href: "https://scrutiny.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Drive Health
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6090"
@@ -640,7 +605,7 @@
 
 - Networking & Security:
     - Technitium (NS1):
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/technitium.webp
+        icon: /images/icons/colour/technitium.svg
         href: "https://technitium.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Primary DNS & Filtering
         siteMonitor: "http://{{HOMEPAGE_VAR_TECHNITIUM_HOST}}:5380"
@@ -652,41 +617,8 @@
           range: LastDay
           fields: [totalQueries, totalBlocked, totalClients, totalServerFailure]
 
-    - Caddy:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/caddy.webp
-        href: "https://{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Reverse Proxy & HTTPS
-        siteMonitor: "https://{{HOMEPAGE_VAR_DOMAIN}}"
-        widget:
-          type: caddy
-          url: "{{HOMEPAGE_VAR_CADDY_URL}}"
-
-    - CrowdSec:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/crowdsec.webp
-        href: "https://crowdsec.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Attack Blocking
-        siteMonitor: "https://crowdsec.{{HOMEPAGE_VAR_DOMAIN}}"
-        widget:
-          type: crowdsec
-          url: "{{HOMEPAGE_VAR_CROWDSEC_URL}}"
-          username: "{{HOMEPAGE_VAR_CROWDSEC_USERNAME}}"
-          password: "{{HOMEPAGE_VAR_CROWDSEC_PASSWORD}}"
-          limit24h: true
-
-    - Authentik:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/authentik.webp
-        href: "https://authentik.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Single Sign-On
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9000"
-        widget:
-          type: authentik
-          url: "https://authentik.{{HOMEPAGE_VAR_DOMAIN}}"
-          key: "{{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}"
-          version: 2
-          fields: [users, loginsLast24H, failedLoginsLast24H]
-
     - Technitium (NS2):
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/technitium.webp
+        icon: /images/icons/colour/technitium.svg
         href: "https://technitium-synology.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Backup DNS & Filtering
         siteMonitor: "http://{{HOMEPAGE_VAR_SYNOLOGY_HOST}}:5380"
@@ -698,15 +630,63 @@
           range: LastDay
           fields: [totalQueries, totalBlocked, totalClients, totalServerFailure]
 
+    - Caddy (DMZ):
+        icon: /images/icons/colour/caddy.svg
+        href: "https://{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Internet-Facing Sites
+        siteMonitor: "https://{{HOMEPAGE_VAR_DOMAIN}}"
+        widget:
+          type: caddy
+          url: "{{HOMEPAGE_VAR_CADDY_URL}}"
+
+    - Caddy (Internal):
+        icon: /images/icons/colour/caddy.svg
+        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/5"
+        description: Home & VPN-Only Sites
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2020/reverse_proxy/upstreams"
+        widget:
+          type: caddy
+          url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2020"
+
+    - CrowdSec:
+        icon: /images/icons/colour/crowdsec.svg
+        href: "https://crowdsec.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Attack Blocking
+        siteMonitor: "https://crowdsec.{{HOMEPAGE_VAR_DOMAIN}}"
+        widget:
+          type: crowdsec
+          url: "{{HOMEPAGE_VAR_CROWDSEC_URL}}"
+          username: "{{HOMEPAGE_VAR_CROWDSEC_USERNAME}}"
+          password: "{{HOMEPAGE_VAR_CROWDSEC_PASSWORD}}"
+          limit24h: true
+
+    - Authentik:
+        icon: /images/icons/colour/authentik.svg
+        href: "https://authentik.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Single Sign-On
+        siteMonitor: "http://{{HOMEPAGE_VAR_AUTHENTIK_HOST}}:9000"
+        widget:
+          type: authentik
+          url: "https://authentik.{{HOMEPAGE_VAR_DOMAIN}}"
+          key: "{{HOMEPAGE_VAR_AUTHENTIK_API_KEY}}"
+          version: 2
+          fields: [users, loginsLast24H, failedLoginsLast24H]
+
     - Vaultwarden:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/vaultwarden-light.webp
+        icon: /images/icons/colour/vaultwarden.svg
         href: "https://vaultwarden.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Password Vault
         siteMonitor: "https://{{HOMEPAGE_VAR_VAULTWARDEN_HOST}}:8000"
 
+    - GoAccess:
+        icon: /images/icons/colour/goaccess.svg
+        href: "https://goaccess.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Web Traffic Report
+        siteMonitor: "https://goaccess.{{HOMEPAGE_VAR_DOMAIN}}"
+
 - Media Acquisition:
     - Radarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/radarr-light-hybrid.webp
+        icon: /images/icons/colour/radarr.svg
         href: "https://radarr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Movie Downloads
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7878"
@@ -716,7 +696,7 @@
           key: "{{HOMEPAGE_VAR_RADARR_API_KEY}}"
 
     - Sonarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/sonarr-radarr-light.webp
+        icon: /images/icons/colour/sonarr-radarr.svg
         href: "https://sonarr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: TV Show Downloads
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8989"
@@ -726,7 +706,7 @@
           key: "{{HOMEPAGE_VAR_SONARR_API_KEY}}"
 
     - Prowlarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/prowlarr-radarr-light.webp
+        icon: /images/icons/colour/prowlarr-radarr.svg
         href: "https://prowlarr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Indexer Manager
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9696"
@@ -736,21 +716,32 @@
           key: "{{HOMEPAGE_VAR_PROWLARR_API_KEY}}"
           fields: [numberOfGrabs, numberOfQueries]
 
-    - SABnzbd:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/sabnzbd.webp
-        href: "https://sabnzbd.{{HOMEPAGE_VAR_DOMAIN}}"
+    # SABnzbd, the fallback downloader: uncomment to show it
+    #- SABnzbd:
+    #    icon: /images/icons/colour/sabnzbd.svg
+    #    href: "https://sabnzbd.{{HOMEPAGE_VAR_DOMAIN}}"
+    #    description: Usenet Downloads
+    #    siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8080"
+    #    widget:
+    #      type: sabnzbd
+    #      url: "{{HOMEPAGE_VAR_SABNZBD_URL}}"
+    #      key: "{{HOMEPAGE_VAR_SABNZBD_API_KEY}}"
+
+    - nzbfast:
+        icon: /images/icons/colour/nzbfast.svg
+        href: "https://nzbfast.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Usenet Downloads
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8080"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6789"
         widget:
           type: sabnzbd
-          url: "{{HOMEPAGE_VAR_SABNZBD_URL}}"
-          key: "{{HOMEPAGE_VAR_SABNZBD_API_KEY}}"
+          url: "{{HOMEPAGE_VAR_NZBFAST_URL}}"
+          key: "{{HOMEPAGE_FILE_NZBFAST_API_KEY}}"
 
     - Seerr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/seerr.webp
+        icon: /images/icons/colour/seerr.svg
         href: "https://seerr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Movie & TV Requests
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5555"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:5555"
         widget:
           type: jellyseerr
           url: "https://seerr.{{HOMEPAGE_VAR_DOMAIN}}"
@@ -758,7 +749,7 @@
           fields: [pending, processing, available, issues]
 
     - Bazarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/bazarr.webp
+        icon: /images/icons/colour/bazarr.svg
         href: "https://bazarr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Subtitle Downloads
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6767"
@@ -768,7 +759,7 @@
           key: "{{HOMEPAGE_VAR_BAZARR_API_KEY}}"
 
     - Chaptarr:
-        icon: /images/icons/chaptarr.svg
+        icon: /images/icons/colour/chaptarr.svg
         href: "https://chaptarr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Book & Audiobook Downloads
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8789"
@@ -778,7 +769,7 @@
           key: "{{HOMEPAGE_VAR_CHAPTARR_API_KEY}}"
 
     - Kapowarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/kapowarr.svg
+        icon: /images/icons/colour/kapowarr.svg
         href: "https://kapowarr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Comic Downloads
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5656"
@@ -799,14 +790,14 @@
               format: number
 
     - MeTube:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/metube.webp
+        icon: /images/icons/colour/metube.svg
         href: "https://metube.{{HOMEPAGE_VAR_DOMAIN}}"
         description: YouTube Downloader
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8081"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_SANDBOX_HOST}}:8081"
         # download history (no key needed): finished and waiting downloads
         widget:
           type: customapi
-          url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8081/history"
+          url: "http://{{HOMEPAGE_VAR_DOCKER_SANDBOX_HOST}}:8081/history"
           refreshInterval: 60000
           mappings:
             - field: done
@@ -817,31 +808,31 @@
               format: size
 
     - Soulseek:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/slskd.webp
+        icon: /images/icons/colour/slskd.svg
         href: "https://slskd.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Peer Music Source for DroppedNeedle
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5030"
+        description: Music Source for DroppedNeedle
+        siteMonitor: "http://{{HOMEPAGE_VAR_SLSKD_HOST}}:5030"
         widget:
           type: slskd
-          url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5030"
+          url: "http://{{HOMEPAGE_VAR_SLSKD_HOST}}:5030"
           key: "{{HOMEPAGE_VAR_SLSKD_KEY}}"
           fields: ["slskStatus", "downloads", "sharedFiles"]
 
-    - Profilarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/profilarr.webp
-        href: "https://profilarr.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Quality Profile Sync
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6868"
-
     - DroppedNeedle:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/droppedneedle.webp
+        icon: /images/icons/colour/droppedneedle.svg
         href: "https://droppedneedle.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Music Requests & Downloads
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8688"
 
+    - Profilarr:
+        icon: /images/icons/colour/profilarr.svg
+        href: "https://profilarr.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Quality Profile Sync
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6868"
+
 - Media Tools:
     - Tautulli:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/tautulli.webp
+        icon: /images/icons/colour/tautulli.svg
         href: "https://tautulli.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Plex Watch Stats
         siteMonitor: "http://{{HOMEPAGE_VAR_TAUTULLI_HOST}}:8181"
@@ -852,7 +843,7 @@
           fields: [tv, movies]
 
     - Audiobookshelf:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/audiobookshelf.webp
+        icon: /images/icons/colour/audiobookshelf.svg
         href: "https://abs.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Audiobooks & Podcasts
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:13378"
@@ -863,10 +854,10 @@
           fields: [podcasts, podcastsDuration, books, booksDuration]
 
     - Komga:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/komga.webp
+        icon: /images/icons/colour/komga.svg
         href: "https://komga.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Comic Library
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:25600"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:25600"
         widget:
           type: komga
           url: "{{HOMEPAGE_VAR_KOMGA_URL}}"
@@ -874,18 +865,18 @@
           password: "{{HOMEPAGE_VAR_KOMGA_PASSWORD}}"
 
     - Grimmory:
-        icon: /images/icons/grimmory.png
+        icon: /images/icons/colour/grimmory.svg
         href: "https://grimmory.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Ebook Library
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6060"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:6060"
         widget:
           type: booklore
-          url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6060"
+          url: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:6060"
           username: "{{HOMEPAGE_VAR_BOOKLORE_USERNAME}}"
           password: "{{HOMEPAGE_VAR_BOOKLORE_PASSWORD}}"
 
     - Suwayomi:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/suwayomi.webp
+        icon: /images/icons/colour/suwayomi.svg
         href: "https://suwayomi.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Manga Library
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4567"
@@ -897,7 +888,7 @@
           fields: [download, read, unread]
 
     - Maintainerr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/maintainerr.webp
+        icon: /images/icons/colour/maintainerr.svg
         href: "https://maintainerr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Library Cleanup
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6246"
@@ -907,7 +898,7 @@
           fields: [itemsHandled, reclaimable, totalCapacity]
 
     - Dispatcharr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/dispatcharr.webp
+        icon: /images/icons/colour/dispatcharr.svg
         href: "https://dispatcharr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: IPTV Channel Manager
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9191"
@@ -920,7 +911,7 @@
 
     - TitleCardMaker:
         id: titlecardmaker
-        icon: /images/icons/tcm.png
+        icon: /images/icons/colour/tcm.svg
         href: "https://tcm.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Episode Title Cards
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4242"
@@ -940,7 +931,7 @@
               suffix: GB
 
     - PosterFlow:
-        icon: /images/icons/posterflow.webp
+        icon: /images/icons/colour/posterflow.svg
         href: "https://posterflow.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Movie & TV Poster Sync
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8357"
@@ -962,29 +953,23 @@
 
     # Tiles without a stats widget go last (user rule, 14/10/2026)
     - Teamarr:
-        icon: https://cdn.jsdelivr.net/gh/Pharaoh-Labs/teamarr@main/frontend/public/icon-192x192.png
+        icon: /images/icons/colour/teamarr.svg
         href: "https://teamarr.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Sports Guide & Channels
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9195"
 
-    - Channel Manager:
-        icon: https://cdn.jsdelivr.net/gh/MotWakorb/enhancedchannelmanager@main/frontend/src/assets/ECMLogo.png
-        href: "https://ecm.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Bulk Channel Editor
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6100"
-
-    - Scrobbler:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/multi-scrobbler.webp
-        href: "https://scrobbler.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Plex Music Plays to ListenBrainz
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9078"
+    - Tofa:
+        icon: /images/icons/colour/tofa.svg
+        href: "https://tofa.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Media Server
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:33333"
 
 - Personal & Productivity:
     - Immich:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/immich.webp
+        icon: /images/icons/colour/immich.svg
         href: "https://immich.{{HOMEPAGE_VAR_DOMAIN}}/photos"
         description: Photo & Video Backup
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2283"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:2283"
         widget:
           type: immich
           url: "{{HOMEPAGE_VAR_IMMICH_URL}}"
@@ -992,7 +977,7 @@
           version: 2
 
     - Paperless-ngx:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/paperless-ngx.webp
+        icon: /images/icons/colour/paperless-ngx.svg
         href: "https://paperless.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Document Archive
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8585"
@@ -1001,8 +986,80 @@
           url: "{{HOMEPAGE_VAR_PAPERLESS_URL}}"
           key: "{{HOMEPAGE_VAR_PAPERLESS_API_KEY}}"
 
+    - Mealie:
+        icon: /images/icons/colour/mealie.svg
+        href: "https://mealie.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Recipes & Meal Plans
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:9925"
+        widget:
+          type: mealie
+          url: "{{HOMEPAGE_VAR_MEALIE_URL}}"
+          key: "{{HOMEPAGE_VAR_MEALIE_API_KEY}}"
+          fields: [users, recipes, tags]
+          version: 2
+
+    - Wallos:
+        icon: /images/icons/colour/wallos.svg
+        href: "https://wallos.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Subscription Tracker
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8283"
+        widget:
+          type: wallos
+          url: "{{HOMEPAGE_VAR_WALLOS_URL}}"
+          key: "{{HOMEPAGE_VAR_WALLOS_API_KEY}}"
+
+    - Actual Budget:
+        icon: /images/icons/colour/actual-budget.svg
+        href: "https://budget.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Budget & Spending
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5006"
+
+    - Paperless-GPT:
+        icon: /images/icons/colour/paperless-ai.svg
+        href: "https://paperless-gpt.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: AI OCR & Tagging
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8095"
+
+    - Glance:
+        icon: /images/icons/colour/glance.svg
+        href: "https://glance.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: News & Feeds Dashboard
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4444"
+
+    - Bambuddy:
+        icon: /images/icons/colour/bambuddy.svg
+        href: "https://bambuddy.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Bambu Printer Manager
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8010"
+
+    - Free Games Claimer:
+        icon: /images/icons/colour/free-games-claimer.svg
+        href: "https://freegames.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Auto-Claims Free Games
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7080"
+
+# ============================================================
+# BOOKMARKS & EXTERNAL SERVICES
+# ============================================================
+
+# ============================================================
+# SECONDARY APPLICATIONS - utilities & tools (alphabetical)
+# ============================================================
+- Utilities:
+    - Speedtest Tracker:
+        icon: /images/icons/colour/speedtest-tracker.svg
+        href: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Internet Speed History
+        siteMonitor: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+        widget:
+          type: speedtest
+          url: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+          version: 2
+          key: "{{HOMEPAGE_VAR_SPEEDTEST_KEY}}"
+          bitratePrecision: 0
+
     - BookStack:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/bookstack.webp
+        icon: /images/icons/colour/bookstack.svg
         href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Homelab Wiki
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6875/login"
@@ -1037,65 +1094,15 @@
                 label: Pages
                 format: number
 
-    - Mealie:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/mealie.webp
-        href: "https://mealie.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Recipes & Meal Plans
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9925"
-        widget:
-          type: mealie
-          url: "{{HOMEPAGE_VAR_MEALIE_URL}}"
-          key: "{{HOMEPAGE_VAR_MEALIE_API_KEY}}"
-          fields: [users, recipes, tags]
-          version: 2
-
-    - Wallos:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/wallos.webp
-        href: "https://wallos.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Subscription Tracker
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8283"
-        widget:
-          type: wallos
-          url: "{{HOMEPAGE_VAR_WALLOS_URL}}"
-          key: "{{HOMEPAGE_VAR_WALLOS_API_KEY}}"
-
-    - Linkding:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/linkding.webp
-        href: "https://linkding.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Saved Links
-        siteMonitor: "https://linkding.{{HOMEPAGE_VAR_DOMAIN}}/health"
-        widget:
-          type: customapi
-          url: "{{HOMEPAGE_VAR_LINKDING_STATS_URL}}"
-          refreshInterval: 300000
-          mappings:
-            - field: total
-              label: Links
-            - field: archived
-              label: Archived
-            - field: tags
-              label: Tags
-
-    - FreshRSS:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/freshrss.webp
-        href: "https://freshrss.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: News Feed Reader
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9009"
-        widget:
-          type: freshrss
-          url: "{{HOMEPAGE_VAR_FRESHRSS_URL}}"
-          username: "{{HOMEPAGE_VAR_FRESHRSS_USERNAME}}"
-          password: "{{HOMEPAGE_VAR_FRESHRSS_PASSWORD}}"
-
     - Zipline:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/zipline.png
+        icon: /images/icons/colour/zipline.svg
         href: "https://zipline.{{HOMEPAGE_VAR_DOMAIN}}"
         description: File Sharing & Short Links
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3321"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:3321"
         # uploads (API key in HOMEPAGE_VAR_ZIPLINE_API_KEY)
         widget:
           type: customapi
-          url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3321/api/user/stats"
+          url: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:3321/api/user/stats"
           headers:
             Authorization: "{{HOMEPAGE_VAR_ZIPLINE_API_KEY}}"
           refreshInterval: 300000
@@ -1110,296 +1117,208 @@
               label: Storage
               format: bytes
 
-    - Palworld:
-        icon: /images/icons/palworld.png
-        href: "https://palworld.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Multiplayer Game Server
-        # the REST API answers unauthenticated checks with a malformed 401, so check by ping
-        ping: "{{HOMEPAGE_VAR_PALWORLD_HOST}}"
-        widget:
-          type: customapi
-          url: "http://palworld.{{HOMEPAGE_VAR_DOMAIN}}:8212/v1/api/metrics"
-          username: "{{HOMEPAGE_VAR_CUSTOMAPI_USERNAME}}"
-          password: "{{HOMEPAGE_VAR_PALWORLD_ADMIN_PASSWORD}}"
-          refreshInterval: 60000
-          mappings:
-            - field: currentplayernum
-              label: Online
-              format: number
-            - field: maxplayernum
-              label: Max Players
-              format: number
-            - field: days
-              label: In-Game Days
-              format: number
-            - field: uptime
-              label: Uptime
-              format: duration
-
-    - Paperless-GPT:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/paperless-ai.png
-        href: "https://paperless-gpt.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: AI OCR & Tagging
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8095"
-
-    - Glance:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/glance.webp
-        href: "https://glance.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: News & Feeds Dashboard
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4444"
-
-    - Bambuddy:
-        icon: /images/icons/bambuddy.png
-        href: "https://bambuddy.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Bambu Printer Manager
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8010"
-
-    - Free Games Claimer:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/free-games-claimer.webp
-        href: "https://freegames.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Auto-Claims Free Games
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7080"
-
-# ============================================================
-# BOOKMARKS & EXTERNAL SERVICES
-# ============================================================
-
-# ============================================================
-# SECONDARY APPLICATIONS - utilities & tools (alphabetical)
-# ============================================================
-- Utilities:
-    - Gitea:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/gitea.webp
-        href: "https://gitea.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Self-Hosted Git
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3052"
-        # API key in HOMEPAGE_VAR_GITEA_API_KEY
-        widget:
-          type: gitea
-          url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3052"
-          key: "{{HOMEPAGE_VAR_GITEA_API_KEY}}"
-          fields: [repositories, notifications, issues, pulls]
-
-    - Dozzle:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/dozzle.svg
-        href: "https://dozzle.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Live Container Logs
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9999"
-
-    - Code-server:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/visual-studio-code.webp
-        href: "https://code-server.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: VS Code in the Browser
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8377"
-
-    - FileBrowser Quantum:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/filebrowser-quantum.webp
-        href: "https://filebrowser.{{HOMEPAGE_VAR_DOMAIN}}"
-        description: Web File Manager
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8085"
-
     - BentoPDF:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/bentopdf.webp
+        icon: /images/icons/colour/bentopdf.svg
         href: "https://bentopdf.{{HOMEPAGE_VAR_DOMAIN}}"
         description: PDF Toolkit
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8280"
 
     - degoog:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/degoog.webp
+        icon: /images/icons/colour/degoog.svg
         href: "https://degoog.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Private Web Search
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4445"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_SANDBOX_HOST}}:4445"
     - Neko:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/neko-light.webp
+        icon: /images/icons/colour/neko.svg
         href: "https://neko.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Private Browser
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8097"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_SANDBOX_HOST}}:8097"
 
 - 3D Printing:
     - MakerWorld:
-        icon: /images/icons/makerworld.webp
+        icon: /images/icons/colour/makerworld.svg
         href: "https://makerworld.com"
         description: Bambu Lab Print Models
     - Printables:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/printables.webp
+        icon: /images/icons/colour/printables.svg
         href: "https://www.printables.com"
         description: Prusa Community Models
     - Thingiverse:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/thingiverse.webp
+        icon: /images/icons/colour/thingiverse.svg
         href: "https://www.thingiverse.com"
         description: Classic Model Library
 
 - Homelab:
     - Backblaze B2:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/backblaze.webp
+        icon: /images/icons/colour/backblaze.svg
         href: "https://secure.backblaze.com/b2_buckets.htm"
         description: Offsite Backup Buckets
     - Cloudflare:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/cloudflare.webp
+        icon: /images/icons/colour/cloudflare.svg
         href: "https://dash.cloudflare.com"
         description: Domain & DNS Settings
     - GitHub:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/github-light.webp
+        icon: /images/icons/colour/github.svg
         href: "{{HOMEPAGE_VAR_GITHUB_REPO_URL}}"
         description: Homelab Code Repos
     - Have I Been Pwned:
-        icon: https://haveibeenpwned.com/apple-touch-icon-180x180.png
+        icon: /images/icons/colour/apple-touch-icon-180x180.svg
         href: "https://haveibeenpwned.com"
         description: Check for Leaked Accounts
     - Healthchecks:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/healthchecks.webp
+        icon: /images/icons/colour/healthchecks.svg
         href: "https://healthchecks.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Scheduled Jobs on Time
     - SLZB-06M:
-        icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/smlight.webp
+        icon: /images/icons/colour/smlight.svg
         href: "https://slzb.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Zigbee Coordinator Admin
     - UniFi:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/ubiquiti-unifi.webp
+        icon: /images/icons/colour/ubiquiti-unifi.svg
         href: "https://unifi.{{HOMEPAGE_VAR_DOMAIN}}"
         description: Network & Wi-Fi Admin
 
 - Homelab Help:
     - HA Community:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/home-assistant.webp
+        icon: /images/icons/colour/home-assistant.svg
         href: "https://community.home-assistant.io"
         description: Home Assistant Help Forum
     - Homepage Docs:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/homepage.webp
+        icon: /images/icons/colour/homepage.svg
         href: "https://gethomepage.dev"
         description: Dashboard Config Docs
     - Proxmox Scripts:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/proxmox-helper-scripts.webp
+        icon: /images/icons/colour/proxmox-helper-scripts.svg
         href: "https://community-scripts.github.io/ProxmoxVE/"
         description: One-Line LXC Installers
     - r/selfhosted:
-        icon: /images/icons/selfhosted.png
+        icon: /images/icons/colour/selfhosted.svg
         href: "https://old.reddit.com/r/selfhosted"
         description: Self-Hosting Community
     - selfh.st Apps:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/selfh-st.webp
+        icon: /images/icons/colour/selfh-st.svg
         href: "https://selfh.st/apps/"
         description: Find New Apps to Host
     - selfh.st Icons:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/selfh-st.webp
+        icon: /images/icons/colour/selfh-st.svg
         href: "https://selfh.st/icons/"
         description: Icons for Tiles
 
 - Reference:
     - Allrecipes:
-        icon: https://www.allrecipes.com/apple-touch-icon.png
+        icon: /images/icons/colour/allrecipes.svg
         href: "https://www.allrecipes.com/"
         description: Recipe Ideas
     - TPDb:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/tpdb.webp
+        icon: /images/icons/colour/tpdb.svg
         href: "https://theposterdb.com/"
         description: Movie & TV Posters
     - Wikipedia:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/wikipedia-light.webp
+        icon: /images/icons/colour/wikipedia.svg
         href: "https://en.wikipedia.org"
         description: Free Encyclopedia
     - Z-Library:
-        icon: /images/icons/zlib.png
+        icon: /images/icons/colour/zlib.svg
         href: "https://z-lib.bz/"
         description: Ebook Library
 
 - Shopping:
     - Amazon:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/amazon-light.webp
+        icon: /images/icons/colour/amazon.svg
         href: "https://amazon.com/"
         description: International Orders
     - Carousell:
-        icon: /images/icons/carousell.png
+        icon: /images/icons/colour/carousell.svg
         href: "https://www.carousell.sg"
         description: Buy & Sell Secondhand
     - Lazada:
-        icon: /images/icons/lazada.png
+        icon: /images/icons/colour/lazada.svg
         href: "https://www.lazada.sg"
         description: Brand-Name Online Mall
     - Shopee:
-        icon: /images/icons/shopee.svg
+        icon: /images/icons/colour/shopee.svg
         href: "https://shopee.sg/"
         description: Everyday Online Deals
 
 - Social & Media:
     - Facebook:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/facebook.webp
+        icon: /images/icons/colour/facebook.svg
         href: "https://www.facebook.com"
         description: Friends & Groups
     - Radio Garden:
-        icon: /images/icons/radiogarden.png
+        icon: /images/icons/colour/radiogarden.svg
         href: "https://radio.garden"
         description: Live Radio Worldwide
     - Reddit:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/reddit.webp
+        icon: /images/icons/colour/reddit.svg
         href: "https://old.reddit.com"
         description: Communities & Discussions
     - Twitch:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/twitch.webp
+        icon: /images/icons/colour/twitch.svg
         href: "https://www.twitch.tv"
         description: Live Game Streams
     - WhatsApp:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/whatsapp.webp
+        icon: /images/icons/colour/whatsapp.svg
         href: "https://web.whatsapp.com"
         description: Chats in the Browser
     - YouTube:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/youtube.webp
+        icon: /images/icons/colour/youtube.svg
         href: "https://www.youtube.com"
         description: Videos & Music
 
 - Tools:
     - AI Text Remover:
-        icon: /images/icons/aitextremover.png
+        icon: /images/icons/colour/aitextremover.svg
         href: "https://snapedit.app/remove-text"
         description: Erase Text from Images
     - Claude:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/claude.webp
+        icon: /images/icons/colour/claude.svg
         href: "https://claude.ai/new"
         description: AI Assistant
     - Excalidraw:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/excalidraw.webp
+        icon: /images/icons/colour/excalidraw.svg
         href: "https://excalidraw.com"
         description: Hand-Drawn Diagrams
     - Google Drive:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/google-drive.webp
+        icon: /images/icons/colour/google-drive.svg
         href: "https://drive.google.com"
         description: Cloud Files & Docs
     - Photopea:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/photopea.webp
+        icon: /images/icons/colour/photopea.svg
         href: "https://www.photopea.com"
         description: Photoshop in the Browser
     - Remove.bg:
-        icon: si-removedotbg
+        icon: /images/icons/colour/removedotbg.svg
         href: "https://www.remove.bg"
         description: Cut Out Backgrounds
     - SpeedTest:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/speedtest-tracker.webp
+        icon: /images/icons/colour/speedtest-tracker.svg
         href: "https://www.speedtest.net"
         description: Internet Speed Test
 
 - Work & Admin:
     - CPF:
-        icon: https://www.cpf.gov.sg/content/dam/web/seo/favicon/android-icon-192x192.png
+        icon: /images/icons/colour/android-icon-192x192.svg
         href: "https://www.cpf.gov.sg/member"
         description: Retirement & MediSave
     - Gmail:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/gmail.webp
+        icon: /images/icons/colour/gmail.svg
         href: "https://mail.google.com/mail/u/0/#inbox"
         description: Personal Email
     - HealthHub:
-        icon: https://www.healthhub.sg/-/media/project/synapxe/healthhub/favicon/hh-favicon.ico
+        icon: /images/icons/colour/hh-favicon.svg
         href: "https://www.healthhub.sg"
         description: Medical Records & Appointments
     - IRAS myTax:
-        icon: https://www.iras.gov.sg/favicon.ico
+        icon: /images/icons/colour/iras.svg
         href: "https://mytax.iras.gov.sg"
         description: Income Tax Filing
     - LinkedIn:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/linkedin.webp
+        icon: /images/icons/colour/linkedin.svg
         href: "https://www.linkedin.com"
         description: Profile & Job Search
     - Singpass:
-        icon: https://www.singpass.gov.sg/main/icons/favicon/16x16.svg
+        icon: /images/icons/colour/singpass.svg
         href: "https://www.singpass.gov.sg"
         description: Government Login
 
@@ -1409,7 +1328,7 @@
 
 - Servers:
     - Proxmox:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/proxmox.webp
+        icon: /images/icons/colour/proxmox.svg
         href: "https://proxmox.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://{{HOMEPAGE_VAR_PROXMOX_IP}}:8006"
         widget:
@@ -1420,7 +1339,7 @@
           fields: [resources.cpu, resources.mem]
 
     - Synology:
-        icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/synology-dsm.png
+        icon: /images/icons/colour/synology-dsm.svg
         href: "https://synology.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "{{HOMEPAGE_VAR_SYNOLOGY_URL}}"
         widget:
@@ -1431,7 +1350,7 @@
           fields: [resources.cpu, resources.mem]
 
     - PBS:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/proxmox.webp
+        icon: /images/icons/colour/proxmox.svg
         href: "https://pbs.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://pbs.{{HOMEPAGE_VAR_DOMAIN}}"
         widget:
@@ -1443,236 +1362,231 @@
           fields: [datastore_usage, failed_tasks_24h]
 
 - Apps:
+    - Actual Budget:
+        icon: /images/icons/colour/actual-budget.svg
+        href: "https://budget.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5006"
     - Audiobookshelf:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/audiobookshelf.webp
+        icon: /images/icons/colour/audiobookshelf.svg
         href: "https://abs.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:13378"
     - Authentik:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/authentik.webp
+        icon: /images/icons/colour/authentik.svg
         href: "https://authentik.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9000"
+        siteMonitor: "http://{{HOMEPAGE_VAR_AUTHENTIK_HOST}}:9000"
     - Bambuddy:
-        icon: /images/icons/bambuddy.png
+        icon: /images/icons/colour/bambuddy.svg
         href: "https://bambuddy.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8010"
     - Bazarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/bazarr.webp
+        icon: /images/icons/colour/bazarr.svg
         href: "https://bazarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6767"
     - BentoPDF:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/bentopdf.webp
+        icon: /images/icons/colour/bentopdf.svg
         href: "https://bentopdf.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8280"
     - Beszel:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/beszel.svg
+        icon: /images/icons/colour/beszel.svg
         href: "https://beszel.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8090"
     - BookStack:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/bookstack.webp
+        icon: /images/icons/colour/bookstack.svg
         href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6875/login"
-    - Caddy:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/caddy.webp
+    - Caddy (DMZ):
+        icon: /images/icons/colour/caddy.svg
         href: "https://{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://{{HOMEPAGE_VAR_DOMAIN}}"
+    - Caddy (Internal):
+        icon: /images/icons/colour/caddy.svg
+        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/5"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2020/reverse_proxy/upstreams"
     - Chaptarr:
-        icon: /images/icons/chaptarr.svg
+        icon: /images/icons/colour/chaptarr.svg
         href: "https://chaptarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8789"
-    - Channel Manager:
-        icon: https://cdn.jsdelivr.net/gh/MotWakorb/enhancedchannelmanager@main/frontend/src/assets/ECMLogo.png
-        href: "https://ecm.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6100"
-    - Code-server:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/visual-studio-code.webp
-        href: "https://code-server.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8377"
     - CrowdSec:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/crowdsec.webp
+        icon: /images/icons/colour/crowdsec.svg
         href: "https://crowdsec.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://crowdsec.{{HOMEPAGE_VAR_DOMAIN}}"
     - degoog:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/degoog.webp
+        icon: /images/icons/colour/degoog.svg
         href: "https://degoog.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4445"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_SANDBOX_HOST}}:4445"
     - Dispatcharr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/dispatcharr.webp
+        icon: /images/icons/colour/dispatcharr.svg
         href: "https://dispatcharr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9191"
-    - Dozzle:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/dozzle.svg
-        href: "https://dozzle.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9999"
     - DroppedNeedle:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/droppedneedle.webp
+        icon: /images/icons/colour/droppedneedle.svg
         href: "https://droppedneedle.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8688"
-    - FileBrowser:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/filebrowser-quantum.webp
-        href: "https://filebrowser.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8085"
     - Free Games:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/free-games-claimer.webp
+        icon: /images/icons/colour/free-games-claimer.svg
         href: "https://freegames.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7080"
-    - FreshRSS:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/freshrss.webp
-        href: "https://freshrss.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9009"
     - Gatus:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/gatus.svg
+        icon: /images/icons/colour/gatus.svg
         href: "https://gatus.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8070"
-    - Gitea:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/gitea.webp
-        href: "https://gitea.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3052"
     - Glance:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/glance.webp
+        icon: /images/icons/colour/glance.svg
         href: "https://glance.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4444"
+    - GoAccess:
+        icon: /images/icons/colour/goaccess.svg
+        href: "https://goaccess.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "https://goaccess.{{HOMEPAGE_VAR_DOMAIN}}"
     - Gotify:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/gotify.webp
+        icon: /images/icons/colour/gotify.svg
         href: "https://gotify.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6742"
     - Grimmory:
-        icon: /images/icons/grimmory.png
+        icon: /images/icons/colour/grimmory.svg
         href: "https://grimmory.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6060"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:6060"
+    - Healthchecks:
+        icon: /images/icons/colour/healthchecks.svg
+        href: "https://healthchecks.{{HOMEPAGE_VAR_DOMAIN}}"
     - Home Assistant:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/home-assistant.webp
+        icon: /images/icons/colour/home-assistant.svg
         href: "{{HOMEPAGE_VAR_HOME_ASSISTANT_URL}}"
         siteMonitor: "{{HOMEPAGE_VAR_HOME_ASSISTANT_INTERNAL_URL}}"
     - Immich:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/immich.webp
+        icon: /images/icons/colour/immich.svg
         href: "https://immich.{{HOMEPAGE_VAR_DOMAIN}}/photos"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2283"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:2283"
     - Kapowarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/kapowarr.svg
+        icon: /images/icons/colour/kapowarr.svg
         href: "https://kapowarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5656"
     - Komga:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/komga.webp
+        icon: /images/icons/colour/komga.svg
         href: "https://komga.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:25600"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:25600"
     - Komodo:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/komodo.webp
+        icon: /images/icons/colour/komodo.svg
         href: "https://komodo.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9120"
-    - Linkding:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/linkding.webp
-        href: "https://linkding.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "https://linkding.{{HOMEPAGE_VAR_DOMAIN}}/health"
     - Maintainerr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/maintainerr.webp
+        icon: /images/icons/colour/maintainerr.svg
         href: "https://maintainerr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6246"
     - Mealie:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/mealie.webp
+        icon: /images/icons/colour/mealie.svg
         href: "https://mealie.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9925"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:9925"
     - MeTube:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/metube.webp
+        icon: /images/icons/colour/metube.svg
         href: "https://metube.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8081"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_SANDBOX_HOST}}:8081"
     - Neko:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/neko-light.webp
+        icon: /images/icons/colour/neko.svg
         href: "https://neko.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8097"
-    - Palworld:
-        icon: /images/icons/palworld.png
-        href: "https://palworld.{{HOMEPAGE_VAR_DOMAIN}}"
-        ping: "{{HOMEPAGE_VAR_PALWORLD_HOST}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_SANDBOX_HOST}}:8097"
+    - nzbfast:
+        icon: /images/icons/colour/nzbfast.svg
+        href: "https://nzbfast.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6789"
     - Paperless-GPT:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/png/paperless-ai.png
+        icon: /images/icons/colour/paperless-ai.svg
         href: "https://paperless-gpt.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8095"
     - Paperless-ngx:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/paperless-ngx.webp
+        icon: /images/icons/colour/paperless-ngx.svg
         href: "https://paperless.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8585"
     - Plex:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/plex.webp
+        icon: /images/icons/colour/plex.svg
         id: plex2
         href: "{{HOMEPAGE_VAR_PLEX_URL}}"
         siteMonitor: "{{HOMEPAGE_VAR_TAUTULLI_URL}}"
     - PosterFlow:
-        icon: /images/icons/posterflow.webp
+        icon: /images/icons/colour/posterflow.svg
         href: "https://posterflow.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8357"
     - Profilarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/profilarr.webp
+        icon: /images/icons/colour/profilarr.svg
         href: "https://profilarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6868"
     - Prowlarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/prowlarr-radarr-light.webp
+        icon: /images/icons/colour/prowlarr-radarr.svg
         href: "https://prowlarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9696"
     - Radarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/radarr-light-hybrid.webp
+        icon: /images/icons/colour/radarr.svg
         href: "https://radarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7878"
-    - SABnzbd:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/sabnzbd.webp
-        href: "https://sabnzbd.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8080"
-    - Scrobbler:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/multi-scrobbler.webp
-        href: "https://scrobbler.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9078"
+    # SABnzbd, the fallback downloader: uncomment to show it
+    #- SABnzbd:
+    #    icon: /images/icons/colour/sabnzbd.svg
+    #    href: "https://sabnzbd.{{HOMEPAGE_VAR_DOMAIN}}"
+    #    siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8080"
     - Scrutiny:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/scrutiny.svg
+        icon: /images/icons/colour/scrutiny.svg
         href: "https://scrutiny.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6090"
     - Seerr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/seerr.webp
+        icon: /images/icons/colour/seerr.svg
         href: "https://seerr.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5555"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:5555"
+    - SLZB-06M:
+        icon: /images/icons/colour/smlight.svg
+        href: "https://slzb.{{HOMEPAGE_VAR_DOMAIN}}"
     - Sonarr:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/sonarr-radarr-light.webp
+        icon: /images/icons/colour/sonarr-radarr.svg
         href: "https://sonarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8989"
     - Soulseek:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/slskd.webp
+        icon: /images/icons/colour/slskd.svg
         href: "https://slskd.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5030"
+        siteMonitor: "http://{{HOMEPAGE_VAR_SLSKD_HOST}}:5030"
+    - Speedtest Tracker:
+        icon: /images/icons/colour/speedtest-tracker.svg
+        href: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
     - Suwayomi:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/suwayomi.webp
+        icon: /images/icons/colour/suwayomi.svg
         href: "https://suwayomi.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4567"
     - Tautulli:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/tautulli.webp
+        icon: /images/icons/colour/tautulli.svg
         href: "https://tautulli.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_TAUTULLI_HOST}}:8181"
     - Teamarr:
-        icon: https://cdn.jsdelivr.net/gh/Pharaoh-Labs/teamarr@main/frontend/public/icon-192x192.png
+        icon: /images/icons/colour/teamarr.svg
         href: "https://teamarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:9195"
     - Technitium 1:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/technitium.webp
+        icon: /images/icons/colour/technitium.svg
         href: "https://technitium.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_TECHNITIUM_HOST}}:5380"
     - Technitium 2:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/technitium.webp
+        icon: /images/icons/colour/technitium.svg
         href: "https://technitium-synology.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_SYNOLOGY_HOST}}:5380"
     - TitleCardMaker:
-        icon: /images/icons/tcm.png
+        icon: /images/icons/colour/tcm.svg
         href: "https://tcm.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:4242"
+    - Tofa:
+        icon: /images/icons/colour/tofa.svg
+        href: "https://tofa.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:33333"
     - UniFi:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/ubiquiti-unifi.webp
+        icon: /images/icons/colour/ubiquiti-unifi.svg
         href: "https://unifi.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://unifi.{{HOMEPAGE_VAR_DOMAIN}}"
     - Vaultwarden:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/vaultwarden-light.webp
+        icon: /images/icons/colour/vaultwarden.svg
         href: "https://vaultwarden.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "https://{{HOMEPAGE_VAR_VAULTWARDEN_HOST}}:8000"
     - Wallos:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/webp/wallos.webp
+        icon: /images/icons/colour/wallos.svg
         href: "https://wallos.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8283"
     - Zipline:
-        icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/zipline.png
+        icon: /images/icons/colour/zipline.svg
         href: "https://zipline.{{HOMEPAGE_VAR_DOMAIN}}"
-        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3321"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_EXTERNAL_HOST}}:3321"

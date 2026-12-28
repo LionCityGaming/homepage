@@ -1,4 +1,4 @@
-title: The Lion's Den
+title: Lion City Gaming
 favicon: /images/icons/logo.ico
 disableIndexing: true
 background:
@@ -21,6 +21,16 @@ pwa:
     - src: /images/icons/logo.ico
       type: image/x-icon
       sizes: any
+    # Android app icon (17/12/2026, user): the outline lion on a dark background; "maskable" lets the launcher crop it to
+    # its own shape instead of putting the transparent .ico on a white circle. Files in images/icons (not Ansible-managed)
+    - src: /images/icons/app-icon-192.png
+      type: image/png
+      sizes: 192x192
+      purpose: maskable
+    - src: /images/icons/app-icon-512.png
+      type: image/png
+      sizes: 512x512
+      purpose: maskable
 target: _blank
 layout:
   Home:
@@ -53,25 +63,25 @@ layout:
     header: true
     tab: Applications
     style: row
-    columns: 7
+    columns: 6
   Media Tools:
     disableCollapse: true
     header: true
     tab: Applications
     style: row
-    columns: 7
+    columns: 6
   Personal & Productivity:
     disableCollapse: true
     header: true
     tab: Applications
     style: row
-    columns: 7
+    columns: 6
   Utilities:
     disableCollapse: true
     header: true
     tab: Applications
     style: row
-    columns: 7
+    columns: 6
   3D Printing:
     disableCollapse: true
     header: true

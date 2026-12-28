@@ -1,10 +1,10 @@
 - logo:
-    icon: /images/icons/logo.png
+    icon: /images/icons/outline/lion-crest.svg
     href: https://{{HOMEPAGE_VAR_DOMAIN}}
     target: _blank
 - greeting:
     text_size: 4xl
-    text: The Lion's Den
+    text: Lion City Gaming
     href: https://gethomepage.dev/
     target: _blank
 - openweathermap:        # weather (Hub-style), same source as HA's weather.openweathermap; also drives the background mood (custom.js)

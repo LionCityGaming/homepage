@@ -91,6 +91,14 @@
     });
   }
 
+  // Plex card with nothing playing: Homepage's placeholder second row shows a lone "-"; custom.css hides it (16/12/2026)
+  function plexDash() {
+    document.querySelectorAll('li.service[data-name="Plex Media Server"] .service-card span').forEach((s) => {
+      if (s.textContent.trim() === "-") setData(s, "emptyDash", "1");
+      else if (s.dataset.emptyDash) delete s.dataset.emptyDash;
+    });
+  }
+
   function clock() {
     // two datetime widgets: the one showing a time is the big clock, the other the date capsule
     document.querySelectorAll(".information-widget-datetime").forEach((d) => {
@@ -477,7 +485,7 @@
 
   /* ---------- Gotify card "Received" (10/10/2026): Homepage only redraws a box when its data changes, so
      "3 min ago" froze between messages. Worked out here instead, from the count file (written every 15 s by
-     gotify-count on the Docker VM), re-read every 15 s ---------- */
+     extras/gotify-count.sh on the Docker host), re-read every 15 s ---------- */
   let gotifyDate = null;
   function gotifyAgo(ms) {
     // no "ago": the labels already say it ("Last Received", "Last Reading"); user 15/10/2026
@@ -559,7 +567,7 @@
   /* ---------- figures the user prefers plain (08/10/2026): Komodo and Proxmox write "running / total"
      ("49 / 49") and Seerr "open / all" issues ("0 / 0"), shown as just the first number (problems show in
      Komodo's Down/Unhealthy row);
-     SABnzbd's idle "0:00:00" Time Left shows as "–"; Audiobookshelf's two "Duration" labels say which, in hours, as does Palworld's uptime; Immich storage in GB.
+     SABnzbd's idle "0:00:00" Time Left shows as "–"; Audiobookshelf's two "Duration" labels say which, in hours; Immich storage in GB.
      Text nodes are edited in place so React keeps updating them ---------- */
   function editText(el, fn) {
     el.childNodes.forEach((n) => {
@@ -593,7 +601,7 @@
         if (up !== null && !isNaN(up)) { unifiUptime = [up, Date.now()]; unifiFigures(); }
       }).catch(() => {});
   }
-  /* Synology Server uptime in hours like UniFi and Palworld (15/10/2026): "4 Days" -> "109 hr", from the widget's own
+  /* Synology Server uptime in hours like UniFi (15/10/2026): "4 Days" -> "109 hr", from the widget's own
      system_info (up_time "108:33:48"), re-read every minute */
   let synoUptime = null;  // [seconds, when read]
   /* trend lines (16/10/2026): the last 24 hours of CPU and memory as a faint line along the bottom of those figures
@@ -674,7 +682,7 @@
     // Beszel: "13.52%" -> "14%", whole percentages like the other cards (user, 15/10/2026)
     document.querySelectorAll('li.service[data-name="Beszel"] .service-block-value')
       .forEach((el) => editText(el, (t) => t.replace(/^\s*(\d+(?:\.\d+)?)\s*%\s*$/, (m, n) => Math.round(+n) + "%")));
-    document.querySelectorAll('li.service[data-name="SABnzbd"] .service-block-value')
+    document.querySelectorAll('li.service:is([data-name="SABnzbd"], [data-name="nzbfast"]) .service-block-value')
       .forEach((el) => editText(el, (t) => (/^\s*0:00:00\s*$/.test(t) ? "–" : t)));
     document.querySelectorAll('li.service[data-name="Audiobookshelf"] .service-block').forEach((b) => {
       const label = b.querySelector(".service-block-label");
@@ -695,12 +703,6 @@
       if ((b.querySelector(".service-block-label")?.textContent || "").trim() !== "Server Cost") return;
       const value = b.querySelector(".service-block-value");
       if (value) editText(value, (t) => t.replace(/\$(\d+(?:\.\d+)?)/, (m, n) => "$" + (+n).toFixed(2)));
-    });
-    // Palworld uptime too ("15h26m" -> "15h")
-    document.querySelectorAll('li.service[data-name="Palworld"] .service-block').forEach((b) => {
-      const label = b.querySelector(".service-block-label");
-      const value = b.querySelector(".service-block-value");
-      if (label && value && label.textContent.trim() === "Uptime") editText(value, toHours);
     });
     // Immich storage in decimal units like drives and phones ("65.7 GiB" -> "70.5 GB")
     document.querySelectorAll('li.service[data-name="Immich"] .service-block-value').forEach((el) => editText(el, (t) => {
@@ -790,6 +792,36 @@
     applyFolds(readFolded());
   }
 
+  /* ---------- phone Apps fold (17/12/2026, user): tap the Apps heading (chevron) to fold or open the app tiles
+     on the Mobile tab; remembered in this browser ---------- */
+  const APPS_KEY = "homepage-apps-folded";  // "1" while folded
+  function appsFold() {
+    const g = [...document.querySelectorAll(".services-group")].find((x) => groupName(x) === "Apps");
+    const head = g && g.querySelector(".service-group-name");
+    if (!head) return;
+    let folded = false;
+    try { folded = localStorage.getItem(APPS_KEY) === "1"; } catch (e) { /* storage blocked: open */ }
+    if (!head.querySelector(".apps-fold")) {
+      const chev = document.createElement("button");
+      chev.type = "button";
+      chev.className = "apps-fold";
+      chev.setAttribute("aria-label", "Show or hide the apps");
+      chev.innerHTML = CHEVRON;
+      head.appendChild(chev);
+      head.classList.add("apps-fold-head");
+      head.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const next = !g.classList.contains("apps-folded");
+        try { localStorage.setItem(APPS_KEY, next ? "1" : "0"); } catch (err) { /* not remembered */ }
+        g.classList.toggle("apps-folded", next);
+        setAttr(chev, "aria-expanded", String(!next));
+      });
+    }
+    g.classList.toggle("apps-folded", folded);
+    setAttr(head.querySelector(".apps-fold"), "aria-expanded", String(!folded));
+  }
+
   /* ---------- notification banners (15/10/2026, Apple touches): a new Gotify message slides in at the top
      right like a macOS banner. Read every 15 s from the Gotify card's own widget through Homepage's proxy, so
      it works on every tab. The first read only notes the newest message; priority 0-3 stays quiet (as on the
@@ -864,12 +896,25 @@
   // the Dock's icon size at rest in px (the icons are drawn at 1.5 x and shown scaled); ?docksize=60 previews another
   const DOCK_SIZE = Math.min(96, Math.max(40, parseInt(PARAMS.get("docksize"), 10) || 64));  // 64 px (user 16/10/2026; was 52)
   root.style.setProperty("--ds", DOCK_SIZE + "px");
-  // the four apps used most (user 16/10/2026: "komodo, proxmox, home assistant, unifi"); was 11
+  // the four apps used most (user 16/10/2026: "komodo, proxmox, home assistant, unifi"); was 11. Outline icons 15/12/2026;
+  // colour icons (gradient on a tinted chip) on trial since 16/12/2026
   const DOCK = [
-    ["Komodo", APP("komodo"), "komodo"], ["Proxmox", APP("proxmox"), "proxmox"],
-    ["Home Assistant", APP("homeassistant"), "home-assistant"], ["UniFi", APP("unifi"), "ubiquiti-unifi"],
+    ["Komodo", APP("komodo"), "/images/icons/colour/komodo.svg"], ["Proxmox", APP("proxmox"), "/images/icons/colour/proxmox.svg"],
+    ["Home Assistant", APP("homeassistant"), "/images/icons/colour/home-assistant.svg"], ["UniFi", APP("unifi"), "/images/icons/colour/ubiquiti-unifi.svg"],
   ];
   const STACKS = ["Homelab", "Homelab Help", "Tools", "Reference", "Work & Admin", "Social & Media", "Shopping", "3D Printing"];
+  // each Stack's symbol and colour (16/12/2026): one outline symbol on a tinted chip with the app count, instead of four
+  // tiny app icons (server, lifebuoy, wrench, book, briefcase, chat, bag, cube; paths on a 24 grid)
+  const STACK_LOOK = {
+    "Homelab": ["#64d2ff", "M8.6 5.9L8.6 6.4L8.5 6.8L8.2 7.1L7.8 7.3L7.4 7.3L7 7.2L6.6 6.9L6.4 6.6L6.4 6.1L6.5 5.7L6.8 5.4L7.2 5.2L7.6 5.2L8 5.3L8.4 5.6Z M5.5 2.2L18.7 2.2L19.6 2.4L20.4 3.2L20.7 3.8L20.9 4.5L20.8 8.3L20.7 8.9L20.3 9.5L20.7 10.1L20.8 11.0L20.8 14.7L20.6 15.6L20.3 16.0L19.8 16.4L18.9 16.8L12.8 16.9L12.8 19.1L12.7 19.4L12.5 19.6L19.2 19.7L19.6 19.9L19.8 20.3L19.8 20.8L19.5 21.2L19 21.4L5 21.4L4.6 21.2L4.3 21.0L4.2 20.6L4.2 20.2L4.5 19.8L4.8 19.7L11.5 19.6L11.3 19.4L11.2 19.1L11.2 16.9L5 16.8L4.4 16.6L4 16.3L3.6 15.8L3.3 15.2L3.1 14.5L3.2 10.8L3.3 10.1L3.7 9.5L3.3 8.9L3.2 8.2L3.2 4.1L3.4 3.4L4 2.7L4.6 2.3Z M18.5 10.3L5.3 10.4L5 10.6L4.9 10.9L4.9 14.7L5.1 15.0L5.5 15.2L18.7 15.1L19 14.9L19.1 14.6L19.1 11.0L19 10.5Z M18.7 3.9L5.3 3.9L5 4.1L4.9 4.4L4.9 8.2L5.1 8.5L5.5 8.7L18.7 8.6L19 8.4L19.1 8.1L19.1 4.5L19 4.1Z M16.7 7.1L10.9 7.1L10.6 7.0L10.3 6.8L10.2 6.5L10.2 6.2L10.4 5.6L10.9 5.4L16.6 5.4L17.1 5.6L17.3 6.2L17.2 6.7Z M8.6 12.4L8.6 12.9L8.5 13.3L8.2 13.6L7.8 13.8L7.4 13.8L7 13.7L6.6 13.4L6.4 13.1L6.4 12.6L6.5 12.2L6.8 11.9L7.2 11.7L7.6 11.7L8 11.8L8.4 12.1Z M16.7 13.6L10.9 13.6L10.6 13.5L10.3 13.3L10.2 13.0L10.2 12.7L10.4 12.1L10.9 11.9L16.6 11.9L17.1 12.1L17.3 12.7L17.2 13.2Z"],
+    "Homelab Help": ["#ff9f0a", "M5.1 4.9L6.5 3.8L8.2 2.9L10.1 2.3L12 2.2L13.9 2.3L15.8 2.9L17.5 3.8L19 5.0L20.2 6.5L21.1 8.2L21.7 10.1L21.8 12.0L21.7 13.9L21.1 15.8L20.2 17.5L19 19.0L17.5 20.2L15.8 21.1L13.9 21.7L12 21.8L10.1 21.7L8.2 21.1L6.5 20.2L5 19.0L3.8 17.5L2.9 15.8L2.3 13.9L2.2 12.0L2.3 10.1L2.9 8.2L3.8 6.5Z M9.3 10.4L9 10.9L8.9 11.5L8.9 12.2L8.9 12.8L9.2 13.3L9.5 13.9L9.9 14.4L10.9 15.0L11.5 15.1L12.2 15.1L12.8 15.1L13.3 14.8L13.9 14.5L14.4 14.1L15 13.1L15.1 12.5L15.1 11.8L15.1 11.2L14.8 10.7L14.5 10.1L14.1 9.6L13.1 9.0L12.5 8.9L11.8 8.9L11.2 8.9L10.7 9.2L10.1 9.5Z M6.9 5.7L9.2 8.0L10.6 7.4L12 7.2L13.4 7.4L14.8 8.0L17.1 5.7L15.8 4.8L14.7 4.3L13.6 4.0L12 3.9L10.8 3.9L9.3 4.3L8.2 4.8Z M18.3 6.9L16 9.2L16.6 10.6L16.8 12.0L16.6 13.4L16 14.8L18.3 17.1L19.2 15.8L19.7 14.7L20 13.6L20.1 12.0L20 10.4L19.7 9.3L19.2 8.2Z M17.1 18.3L14.8 16.0L13.4 16.6L12 16.8L10.6 16.6L9.2 16.0L6.9 18.3L8.2 19.2L9.3 19.7L10.4 20.0L12 20.1L13.2 20.1L14.4 19.8L15.5 19.4Z M5.7 17.1L8 14.8L7.4 13.4L7.2 12.0L7.4 10.6L8 9.2L5.7 6.9L4.8 8.2L4.3 9.3L3.9 10.8L3.9 12.0L3.9 13.2L4.3 14.7L4.8 15.8Z"],
+    "Tools": ["#bf5af2", "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z", "line"],  // Lucide wrench (ISC), drawn as a stroke
+    "Reference": ["#ffd60a", "M8.8 3.7L12 5.1L15.4 3.7L21 3.6L21.3 3.7L21.7 4.0L21.9 4.5L21.9 18.5L21.7 18.9L21.5 19.2L21 19.4L15.7 19.4L12.4 21.2L12 21.4L11.6 21.2L8.3 19.4L2.9 19.3L2.6 19.2L2.3 19.0L2.1 18.5L2.1 4.5L2.2 4.2L2.5 3.8L2.9 3.7Z M8.9 17.8L11.2 19.0L11.2 6.6L8.3 5.3L3.9 5.3L3.9 17.6L8.5 17.6Z M20.1 17.6L20.1 5.3L15.7 5.3L12.8 6.6L12.8 19.0L15.3 17.7Z"],
+    "Work & Admin": ["#30d158", "M15.8 5.0L15.8 6.7L18.8 6.7L19.7 6.9L20.3 7.2L20.9 7.7L21.4 8.4L21.7 9.0L21.9 10.0L21.8 17.8L21.6 18.7L21.1 19.7L20.4 20.3L19.8 20.6L19.2 20.8L18.5 20.9L5.2 20.8L4.2 20.6L3.3 20.1L2.7 19.4L2.4 18.8L2.2 18.2L2.2 17.5L2.2 9.7L2.4 8.7L2.9 7.8L3.9 7.1L4.8 6.7L8.2 6.7L8.2 4.8L8.5 4.3L8.8 4.2L15.1 4.2L15.4 4.3L15.7 4.5Z M14.2 6.7L14.2 5.8L9.8 5.8L9.8 6.7Z M12.8 11.7L20.1 11.7L20.1 9.5L19.9 9.1L19.5 8.7L19.1 8.5L18.7 8.4L5.5 8.3L5 8.4L4.5 8.7L4.1 9.1L3.9 9.7L3.9 11.7L11.2 11.7L11.2 10.9L11.3 10.6L11.6 10.3L12 10.2L12.5 10.3L12.7 10.6L12.8 10.9Z M11.2 13.3L3.9 13.3L3.9 17.7L4.1 18.4L4.7 19.0L5.3 19.1L18.5 19.1L19.3 19.0L19.7 18.7L20 18.3L20.1 17.5L20.1 13.3L12.8 13.3L12.8 14.1L12.7 14.4L12.5 14.7L12 14.8L11.6 14.7L11.3 14.4L11.2 14.1Z"],
+    "Social & Media": ["#ff375f", "M9.1 10.3L9.1 10.7L8.9 11.1L8.6 11.4L8.2 11.6L7.8 11.6L7.4 11.4L7.1 11.1L6.9 10.7L6.9 10.3L7.1 9.9L7.4 9.6L7.8 9.4L8.2 9.4L8.6 9.6L8.9 9.9Z M13.1 10.3L13.1 10.7L12.9 11.1L12.6 11.4L12.2 11.6L11.8 11.6L11.4 11.4L11.1 11.1L10.9 10.7L10.9 10.3L11.1 9.9L11.4 9.6L11.8 9.4L12.2 9.4L12.6 9.6L12.9 9.9Z M17.1 10.3L17.1 10.7L16.9 11.1L16.6 11.4L16.2 11.6L15.8 11.6L15.4 11.4L15.1 11.1L14.9 10.7L14.9 10.3L15.1 9.9L15.4 9.6L15.8 9.4L16.2 9.4L16.6 9.6L16.9 9.9Z M2.3 6.0L4.9 3.4L5.3 3.2L18.5 3.2L18.8 3.2L21.6 5.9L21.8 6.3L21.9 14.5L21.8 14.8L21.6 15.1L18.8 17.8L18.5 17.9L10.3 17.9L6 21.2L5.6 21.3L5.1 21.3L4.8 20.9L4.7 20.5L5 17.7L2.4 15.1L2.2 14.7L2.1 6.5Z M20.1 6.9L18.1 4.8L5.9 4.8L3.9 6.9L3.9 14.1L5.9 16.1L6.3 16.2L6.7 16.5L6.8 17.0L6.6 18.5L9.5 16.3L9.8 16.2L18.1 16.1L20.1 14.1Z"],
+    "Shopping": ["#ff6b3d", "M16.3 7.2L19.2 7.2L19.5 7.3L19.8 7.8L20.8 20.9L20.8 21.3L20.7 21.5L20.3 21.8L20 21.9L4 21.9L3.5 21.7L3.2 21.3L3.2 20.9L4.2 7.9L4.3 7.5L4.6 7.3L4.9 7.2L7.7 7.2L8 6.4L8.3 5.8L8.6 5.3L9.3 4.6L10.4 4.0L11.4 3.7L11.9 3.7L13.2 3.8L14.1 4.2L14.7 4.6L15.4 5.3L15.7 5.8Z M9.5 7.2L14.5 7.2L14.1 6.4L13.6 5.9L12.7 5.4L12 5.4L11.3 5.4L10.4 5.9L9.9 6.4Z M18.2 8.8L5.8 8.8L4.9 20.1L19.1 20.1Z"],
+    "3D Printing": ["#5e5ce6", "M20.8 7.5L20.9 16.5L20.7 17.0L20.4 17.2L12.4 21.7L12 21.9L11.6 21.7L3.6 17.2L3.2 16.9L3.1 16.5L3.1 7.5L3.3 7.1L3.6 6.8L11.6 2.3L12 2.1L12.4 2.3L20.4 6.8L20.7 7.1Z M19.1 9.0L12.8 12.5L12.8 19.5L19.1 16.0Z M12 11.0L18.3 7.5L12 4.0L5.7 7.5Z M11.2 12.5L4.8 9.0L4.8 16.0L11.2 19.5Z"]
+  };
   // Homepage icon values: a full URL, a /images path, "si-<slug>" (Simple Icons, drawn black: inverted by the CSS)
   // or a dashboard-icons file name
   function iconSrc(icon) {
@@ -946,7 +991,8 @@
       if (!d) { bar.insertAdjacentHTML("beforeend", '<span class="hp-dock-sep"></span>'); return; }
       const a = item(d[0], "a");
       a.href = d[1]; a.target = "_blank"; a.rel = "noreferrer";
-      const img = document.createElement("img"); img.alt = ""; img.src = ICON_URL(d[2]);
+      const img = document.createElement("img"); img.alt = ""; img.src = iconSrc(d[2]);
+      if (d[2].includes("/icons/colour/")) a.classList.add("hp-chip");
       a.querySelector(".hp-dock-icon").appendChild(img);
       a.addEventListener("click", () => { delete a.dataset.bounce; void a.offsetWidth; a.dataset.bounce = "1"; });
       a.addEventListener("animationend", () => { delete a.dataset.bounce; });
@@ -1030,10 +1076,17 @@
         const b = item(name, "button");
         b.type = "button";
         b.classList.add("hp-dock-stack");
-        const mini = document.createElement("span");
-        mini.className = "hp-dock-folder";
-        links.slice(0, 4).forEach((l) => mini.appendChild(iconImg(l.icon)));
-        b.querySelector(".hp-dock-icon").appendChild(mini);
+        const look = STACK_LOOK[name];
+        if (look) {
+          b.classList.add("hp-chip");
+          b.querySelector(".hp-dock-icon").insertAdjacentHTML("beforeend", '<span class="hp-dock-sym' + (look[2] ? " " + look[2] : "") + '" style="--c:' + look[0] +
+            '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + look[1] + '"/></svg></span><span class="hp-dock-count">' + links.length + "</span>");
+        } else {
+          const mini = document.createElement("span");
+          mini.className = "hp-dock-folder";
+          links.slice(0, 4).forEach((l) => mini.appendChild(iconImg(l.icon)));
+          b.querySelector(".hp-dock-icon").appendChild(mini);
+        }
         b.addEventListener("click", (e) => { e.stopPropagation(); openStack(b, name, links); });
         bar.appendChild(b);
       });
@@ -1245,15 +1298,15 @@
         return pill({ group: "media", icon: ICON_URL("plex"), text: (s.state === "paused" ? "❚❚ " : "") + name + (who ? " · " + who : ""), pct: +s.progress_percent || 0,
           tip: (s.full_title || name) + " · " + (s.state || "playing") + " · " + (s.progress_percent || 0) + "%" + (s.player ? " · " + s.player : "") });
       })) },
-    // downloads: SABnzbd
-    downloads: { every: 15, read: () => proxy("group=Media%20Acquisition&service=SABnzbd&index=0&endpoint=queue").then((d) => {
+    // downloads: nzbfast (since 28/12/2026). SABnzbd needs its tile for this: with the tile back, add ["SABnzbd", ICON_URL("sabnzbd")]
+    downloads: { every: 15, read: () => Promise.all([["nzbfast", "/images/icons/colour/nzbfast.svg"]].map(([name, icon]) => proxy("group=Media%20Acquisition&service=" + name + "&index=0&endpoint=queue").then((d) => {
       const q = (d || {}).queue;
       if (!q || !(q.slots || []).length || !/downloading/i.test(q.status || "")) return [];
       const mb = parseFloat(q.mb), mbleft = parseFloat(q.mbleft), pct = mb > 0 ? Math.round((1 - mbleft / mb) * 100) : 0;
       const tl = String(q.timeleft || "").split(":").map(Number), mins = tl.length === 3 ? tl[0] * 60 + tl[1] + tl[2] / 60 : NaN;
-      return [pill({ group: "download", icon: ICON_URL("sabnzbd"), text: "Downloading" + (mins >= 0 ? " · " + shortTime(mins) : ""), pct,
-        tip: q.slots.length + (q.slots.length === 1 ? " download" : " downloads") + " · " + pct + "% · " + (q.speed || "") + "B/s" })];
-    }) },
+      return [pill({ group: "download", icon, text: "Downloading" + (mins >= 0 ? " · " + shortTime(mins) : ""), pct,
+        tip: name + ": " + q.slots.length + (q.slots.length === 1 ? " download" : " downloads") + " · " + pct + "% · " + (q.speed || "") + "B/s" })];
+    }))).then((all) => all.flat()) },
   };
   const LIVE_DEMO_ITEMS = [
     pill({ group: "down", icon: MDI("alert-circle"), mono: true, tone: "bad", text: "Immich Down", tip: "Down (Gatus): Immich" }),
@@ -1265,7 +1318,7 @@
     pill({ group: "home", icon: MDI("washing-machine"), mono: true, text: "Washer · Rinsing", tip: "Washer: Rinse" }),
     pill({ group: "media", icon: ICON_URL("plex"), text: "The Bear · S04E03 · Sam", pct: 38, tip: "The Bear - S04E03 · playing · 38%" }),
     pill({ group: "media", icon: ICON_URL("spotify"), text: "Please Please Please · Sabrina Carpenter", tip: "You · Please Please Please · Sabrina Carpenter" }),
-    pill({ group: "download", icon: ICON_URL("sabnzbd"), text: "Downloading · 3 min", pct: 64, tip: "1 download · 64% · 48 MB/s" }),
+    pill({ group: "download", icon: "/images/icons/colour/nzbfast.svg", text: "Downloading · 3 min", pct: 64, tip: "1 download · 64% · 48 MB/s" }),
   ];
   function livePoll() {
     if (!LIVE) return;
@@ -1491,6 +1544,7 @@
     sectionAccents();
     sortBookmarks();
     disks();
+    plexDash();
     clock();
     weather();
     collapseReleases();
@@ -1510,6 +1564,7 @@
     glideValues();
     unifiFigures();
     statsSwitch();
+    appsFold();
     dock();
     tabPill();
     dockRoom();
