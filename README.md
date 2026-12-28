@@ -72,7 +72,7 @@
 
 **Video tour** (3:17, with captions saying what each part shows): disk meters, Live Activities and trend lines, the glass lens gliding between tabs, every app at a glance, the icon set, status dots, the section folds, the Dock and a Stack, Home Assistant, exchange rates and news, glass search, notification banners, the calendars, this gameweek's results, downloads and releases, every wallpaper look, idle dimming and the phone view. A sharper copy is at [screenshots/tour.mp4](screenshots/tour.mp4).
 
-https://github.com/user-attachments/assets/d232b423-3a7f-46ff-8e88-a7dba1d809ad
+https://github.com/user-attachments/assets/88c5b5f0-dbdb-42a2-ae42-aab0de96e1e1
 
 **Applications**, with figures, and with every section folded:
 
