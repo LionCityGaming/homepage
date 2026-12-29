@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="134" height="40" viewBox="0 0 134 40" role="img" aria-label="Credits">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#363a46"/><stop offset="1" stop-color="#262a34"/></linearGradient></defs>
+<rect x=".5" y=".5" width="133" height="39" rx="12" fill="url(#g)" stroke="#565c6b"/>
+<rect x="8" y="8" width="24" height="24" rx="7" fill="#ff7eb6" fill-opacity=".2" stroke="#ff7eb6" stroke-opacity=".4"/>
+<path transform="translate(12 12) scale(.6667)" fill="#ff7eb6" d="M15,14C12.3,14 7,15.3 7,18V20H23V18C23,15.3 17.7,14 15,14M15,12A4,4 0 0,0 19,8A4,4 0 0,0 15,4A4,4 0 0,0 11,8A4,4 0 0,0 15,12M5,15L4.4,14.5C2.4,12.6 1,11.4 1,9.9C1,8.7 2,7.7 3.2,7.7C3.9,7.7 4.6,8 5,8.5C5.4,8 6.1,7.7 6.8,7.7C8,7.7 9,8.6 9,9.9C9,11.4 7.6,12.6 5.6,14.5L5,15Z"/>
+<text x="39" y="24.5" fill="#fff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">Credits</text>
+</svg>

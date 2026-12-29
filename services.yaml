@@ -632,7 +632,7 @@
 
     - Caddy (DMZ):
         icon: /images/icons/colour/caddy.svg
-        href: "https://{{HOMEPAGE_VAR_DOMAIN}}"
+        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/5"
         description: Internet-Facing Sites
         siteMonitor: "https://{{HOMEPAGE_VAR_DOMAIN}}"
         widget:
@@ -641,7 +641,7 @@
 
     - Caddy (Internal):
         icon: /images/icons/colour/caddy.svg
-        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/5"
+        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/173"
         description: Home & VPN-Only Sites
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2020/reverse_proxy/upstreams"
         widget:
@@ -715,17 +715,6 @@
           url: "{{HOMEPAGE_VAR_PROWLARR_URL}}"
           key: "{{HOMEPAGE_VAR_PROWLARR_API_KEY}}"
           fields: [numberOfGrabs, numberOfQueries]
-
-    # SABnzbd, the fallback downloader: uncomment to show it
-    #- SABnzbd:
-    #    icon: /images/icons/colour/sabnzbd.svg
-    #    href: "https://sabnzbd.{{HOMEPAGE_VAR_DOMAIN}}"
-    #    description: Usenet Downloads
-    #    siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8080"
-    #    widget:
-    #      type: sabnzbd
-    #      url: "{{HOMEPAGE_VAR_SABNZBD_URL}}"
-    #      key: "{{HOMEPAGE_VAR_SABNZBD_API_KEY}}"
 
     - nzbfast:
         icon: /images/icons/colour/nzbfast.svg
@@ -1014,6 +1003,17 @@
         description: Budget & Spending
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5006"
 
+    - Karakeep:
+        icon: /images/icons/colour/karakeep.svg
+        href: "https://karakeep.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Bookmarks & Notes
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3101/api/health"
+        widget:
+          type: karakeep
+          url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3101"
+          key: "{{HOMEPAGE_VAR_KARAKEEP_API_KEY}}"
+          fields: [bookmarks, favorites, lists, tags]
+
     - Paperless-GPT:
         icon: /images/icons/colour/paperless-ai.svg
         href: "https://paperless-gpt.{{HOMEPAGE_VAR_DOMAIN}}"
@@ -1122,6 +1122,12 @@
         href: "https://bentopdf.{{HOMEPAGE_VAR_DOMAIN}}"
         description: PDF Toolkit
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8280"
+
+    - ConvertX:
+        icon: /images/icons/colour/convertx.svg
+        href: "https://convertx.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: File Converter
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3100/healthcheck"  # not the front page: each visit there makes a database entry
 
     - degoog:
         icon: /images/icons/colour/degoog.svg
@@ -1270,7 +1276,7 @@
     - AI Text Remover:
         icon: /images/icons/colour/aitextremover.svg
         href: "https://snapedit.app/remove-text"
-        description: Erase Text from Images
+        description: Erase Text From Images
     - Claude:
         icon: /images/icons/colour/claude.svg
         href: "https://claude.ai/new"
@@ -1396,16 +1402,20 @@
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6875/login"
     - Caddy (DMZ):
         icon: /images/icons/colour/caddy.svg
-        href: "https://{{HOMEPAGE_VAR_DOMAIN}}"
+        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/5"
         siteMonitor: "https://{{HOMEPAGE_VAR_DOMAIN}}"
     - Caddy (Internal):
         icon: /images/icons/colour/caddy.svg
-        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/5"
+        href: "https://bookstack.{{HOMEPAGE_VAR_DOMAIN}}/link/173"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2020/reverse_proxy/upstreams"
     - Chaptarr:
         icon: /images/icons/colour/chaptarr.svg
         href: "https://chaptarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8789"
+    - ConvertX:
+        icon: /images/icons/colour/convertx.svg
+        href: "https://convertx.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3100/healthcheck"
     - CrowdSec:
         icon: /images/icons/colour/crowdsec.svg
         href: "https://crowdsec.{{HOMEPAGE_VAR_DOMAIN}}"
@@ -1461,6 +1471,10 @@
         icon: /images/icons/colour/kapowarr.svg
         href: "https://kapowarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:5656"
+    - Karakeep:
+        icon: /images/icons/colour/karakeep.svg
+        href: "https://karakeep.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:3101/api/health"
     - Komga:
         icon: /images/icons/colour/komga.svg
         href: "https://komga.{{HOMEPAGE_VAR_DOMAIN}}"
@@ -1518,11 +1532,6 @@
         icon: /images/icons/colour/radarr.svg
         href: "https://radarr.{{HOMEPAGE_VAR_DOMAIN}}"
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7878"
-    # SABnzbd, the fallback downloader: uncomment to show it
-    #- SABnzbd:
-    #    icon: /images/icons/colour/sabnzbd.svg
-    #    href: "https://sabnzbd.{{HOMEPAGE_VAR_DOMAIN}}"
-    #    siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8080"
     - Scrutiny:
         icon: /images/icons/colour/scrutiny.svg
         href: "https://scrutiny.{{HOMEPAGE_VAR_DOMAIN}}"

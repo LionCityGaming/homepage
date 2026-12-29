@@ -1,6 +1,6 @@
 - logo:
     icon: /images/icons/outline/lion-crest.svg
-    href: https://{{HOMEPAGE_VAR_DOMAIN}}
+    href: https://map.{{HOMEPAGE_VAR_DOMAIN}}  # any page you like; here it opens the network map (homelab-map)
     target: _blank
 - greeting:
     text_size: 4xl

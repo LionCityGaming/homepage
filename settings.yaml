@@ -57,31 +57,31 @@ layout:
     header: true
     tab: Applications
     style: row
-    columns: 6
+    columns: 8
   Media Acquisition:
     disableCollapse: true
     header: true
     tab: Applications
     style: row
-    columns: 6
+    columns: 8
   Media Tools:
     disableCollapse: true
     header: true
     tab: Applications
     style: row
-    columns: 6
+    columns: 8
   Personal & Productivity:
     disableCollapse: true
     header: true
     tab: Applications
     style: row
-    columns: 6
+    columns: 8
   Utilities:
     disableCollapse: true
     header: true
     tab: Applications
     style: row
-    columns: 6
+    columns: 8
   3D Printing:
     disableCollapse: true
     header: true

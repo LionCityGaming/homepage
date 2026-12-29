@@ -1676,116 +1676,49 @@ dialog:has(> input[placeholder="Search"]) { animation: mac-sheet-in 0.35s var(--
   #hp-notes { top: 10px; left: 10px; right: 10px; width: auto; }
 }
 
-/* 5. Dock (custom.js dock; on for everyone on desktop since 15/10/2026, ?dock=0 in the address hides it):
-   favourite apps in a frosted bar at the bottom, icons grow under the pointer, a label shows above, a click
-   bounces the icon like an app launching. Desktop only */
-#hp-dock {
-  position: fixed; left: 50%; bottom: 24px; z-index: 45; transform: translateX(-50%);  /* 24 px off the bottom (user 16/10/2026 with 64 px icons; was 18, first 10) */
-  display: flex; align-items: flex-end; gap: 6px; padding: 7px 9px; isolation: isolate;
+/* 5. Folder buttons (custom.js folders; ?dock=0 in the address hides them): the Bookmarks groups as a row of named
+   buttons just below the navigation bar, scrolling with the page (30/12/2026, user; they were a macOS Dock before). Eight
+   equal buttons with the server cards' own 8 px gap, so two sit exactly above each of Home's four server cards.
+   A click opens a frosted macOS "Grid" stack of the group's links below the button. Desktop only */
+#hp-folders { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; height: 44px; margin-top: 12px; }
+/* the row's place, kept from the start so the cards don't jump when it loads; 4 px less than tabs 42 + 12 + row 44, as the
+   cards' own margin is 16 */
+@media (pointer: fine) and (min-width: 1025px) { #tabs { height: 94px; } }
+.hp-folder {
+  display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; padding: 0 10px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--mac-label);
+  background: var(--std-glass); border: 0.5px solid var(--std-edge); border-radius: 14px; box-shadow: var(--lg-rim-soft);
+  transition: background-color 0.3s var(--mac-ease), border-color 0.3s var(--mac-ease), transform 0.3s var(--mac-spring);
 }
-/* Smooth magnification (15/10/2026, user: "a bit laggy"): nothing in the Dock changes size any more. Growing an
-   icon's width and height made the browser lay the Dock out again, redraw every squircle at its new size and redo
-   the blur on every mouse move. Now each icon is drawn once at its full magnified size (78 px) and shown scaled
-   down at rest; magnification only changes transforms (scale for the icon, a sideways shift for its neighbours,
-   a horizontal stretch for the frosted bar), which the graphics card handles. custom.js writes those transforms
-   once per frame while the pointer is over the Dock (data-mag, when transitions are off so nothing lags), only
-   for the parts that moved */
-.hp-dock-bg {
-  position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: 0.5px solid rgba(255, 255, 255, 0.16);
-      transition: transform 0.3s var(--mac-ease); will-change: transform;
+.hp-folder:hover { transform: scale(1.012); }
+.hp-folder:is(:hover, [data-open]) { background-color: var(--glass-hi); border-color: rgba(255, 255, 255, 0.30); }
+.hp-folder:active { transform: scale(0.975); transition-duration: 0.12s; }
+.hp-folder-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hp-folder-sym {
+  flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 24%;
+  background: color-mix(in srgb, var(--c) 17%, transparent); border: 1px solid color-mix(in srgb, var(--c) 33%, transparent);
 }
-/* room under the last row so the Dock never covers it, only on tabs that scroll anyway (custom.js dockRoom sets
-   data-dockroom): giving every tab the room made Home, which fits the screen exactly, scroll by 100 px */
-#hp-dock[data-nobar] .hp-dock-bg { display: none; }  /* ?dockbar=none preview: no frosted bar, icons only */
-html[data-dockroom] #inner_wrapper > div { height: auto; padding-bottom: calc(var(--ds, 52px) + 54px); }  /* the column is fixed at screen height and its rows overflow it; let it grow so the room lands after the last row */
-/* --ds: the icon size at rest (custom.js DOCK_SIZE sets it on <html>) */
-.hp-dock-item { position: relative; display: block; flex: none; width: var(--ds, 52px); height: var(--ds, 52px); pointer-events: none; }
-.hp-dock-icon {  /* the visible icon; it takes the pointer, so hover and clicks follow it where it has moved */
-  position: absolute; left: 50%; bottom: 0; width: calc(var(--ds, 52px) * 1.5); height: calc(var(--ds, 52px) * 1.5);
-  margin-left: calc(var(--ds, 52px) * -0.75); pointer-events: auto;
-  transform-origin: 50% 100%; transform: scale(0.6667);
-  transition: transform 0.3s var(--mac-ease); will-change: transform;
+.hp-folder-sym svg { width: 60%; height: 60%; fill: var(--c); }
+.hp-folder-sym.line svg { fill: none; stroke: var(--c); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1350px) {  /* narrow windows: smaller, so the longest names still fit */
+  .hp-folder { gap: 6px; padding: 0 4px; font-size: 12px; }
+  .hp-folder-sym { width: 20px; height: 20px; }
 }
-.hp-dock-icon::before {
-  content: ""; position: absolute; inset: 0;
-    -webkit-mask: var(--mac-squircle) center / 100% 100% no-repeat; mask: var(--mac-squircle) center / 100% 100% no-repeat;
-}
-.hp-dock-icon > img {
-  position: absolute; inset: 18%; width: 64%; height: 64%; object-fit: contain;
-  filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.35));
-}
-.hp-dock-item[data-bounce] { animation: mac-dock-bounce 0.9s var(--mac-ease); }
-@keyframes mac-dock-bounce {
-  0%, 50%, 100% { transform: translateY(0); }
-  25% { transform: translateY(-22px); }
-  75% { transform: translateY(-10px); }
-}
-.hp-dock-label {
-  position: absolute; left: 50%; bottom: calc(100% + 12px); white-space: nowrap;
-  transform: translateX(-50%);
-  padding: 4px 11px; font-size: 13px; font-weight: 500; pointer-events: none; opacity: 0;
-  /* no blur behind the label (15/10/2026): it moves with the magnification, so a blur had to be redone every frame;
-     at 90% the background looks the same without it */
-  color: var(--mac-label);
-  transition: opacity 0.15s var(--mac-ease), transform 0.3s var(--mac-ease);
-}
-.hp-dock-item:hover .hp-dock-label { opacity: 1; }
-.hp-dock-sep {
-  align-self: stretch; width: 0.5px; margin: 6px 4px; background: rgba(255, 255, 255, 0.22);
-  transition: transform 0.3s var(--mac-ease);
-}
-#hp-dock[data-mag] .hp-dock-bg, #hp-dock[data-mag] .hp-dock-icon, #hp-dock[data-mag] .hp-dock-sep { transition: none; }
-#hp-dock[data-mag] .hp-dock-label { transition: opacity 0.15s var(--mac-ease); }
-/* "full" Dock (every browser; ?dock=lite switches it off): the icons, labels and bar ease into place while the pointer moves,
-   like the first Dock, instead of following it frame by frame */
-#hp-dock[data-mag][data-full] .hp-dock-bg, #hp-dock[data-mag][data-full] .hp-dock-icon, #hp-dock[data-mag][data-full] .hp-dock-sep {
-  transition: transform 0.18s var(--mac-ease);
-}
-#hp-dock[data-mag][data-full] .hp-dock-label { transition: opacity 0.15s var(--mac-ease), transform 0.18s var(--mac-ease); }
-@media (pointer: coarse), (max-width: 1024px) { #hp-dock { display: none; } html[data-dockroom] #inner_wrapper > div { padding-bottom: 0; } }
-
-/* Dock Stacks (15/10/2026): each Bookmarks group as an iOS folder (its first four links
-   in a 2 x 2 grid on the squircle plate); a click opens a frosted macOS "Grid" stack above the Dock */
-button.hp-dock-item { padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: inherit; }
-a.hp-dock-item .hp-dock-icon, button.hp-dock-item .hp-dock-icon { cursor: pointer; }
-.hp-dock-folder {
-  position: absolute; inset: 17%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 9%;
-}
-.hp-dock-icon .hp-dock-folder img { position: static; inset: auto; width: 100%; height: 100%; object-fit: contain; filter: none; }
-/* colour icons and Stack symbols (16/12/2026): their own tinted chip is the plate, so the squircle plate is hidden */
-.hp-chip .hp-dock-icon::before { display: none; }
-.hp-chip .hp-dock-icon > img { inset: 2%; width: 96%; height: 96%; }
-.hp-dock-sym {
-  position: absolute; inset: 2%; display: flex; align-items: center; justify-content: center; border-radius: 24%;
-  background: color-mix(in srgb, var(--c) 17%, transparent); border: 1.5px solid color-mix(in srgb, var(--c) 33%, transparent);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
-.hp-dock-sym svg { width: 56%; height: 56%; fill: var(--c); filter: drop-shadow(0 1.5px 3px rgba(0, 0, 0, 0.35)); }
-.hp-dock-sym.line svg { fill: none; stroke: var(--c); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.hp-dock-count {  /* the Stack's app count, as a badge on the corner */
-  position: absolute; top: -4%; right: -4%; min-width: 27%; height: 27%; padding: 0 6%; border-radius: 999px;
-  display: flex; align-items: center; justify-content: center; font-size: calc(var(--ds, 52px) * 0.24); font-weight: 600;
-  color: #fff; background: rgba(58, 58, 60, 0.92); border: 1px solid rgba(255, 255, 255, 0.25);
-}
-.hp-dock-item[data-open]::after {  /* the "open" dot under an open Stack, like a running app */
-  content: ""; position: absolute; left: 50%; bottom: -5px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
-  background: rgba(255, 255, 255, 0.8);
-}
+@media (pointer: coarse), (max-width: 1024px) { #hp-folders { display: none; } }
 img.hp-mono { filter: invert(1) !important; }
 #hp-stack {
-  position: fixed; z-index: 46; bottom: calc(var(--ds, 52px) + 58px); max-width: calc(100vw - 24px); padding: 14px 14px 12px;
+  position: fixed; z-index: 46; max-width: calc(100vw - 24px); padding: 14px 14px 12px;
   border-radius: 22px; background: rgba(36, 36, 40, 0.62); border: 0.5px solid rgba(255, 255, 255, 0.16);
   -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
   box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14), 0 18px 48px rgba(0, 0, 0, 0.45);
-  transform-origin: var(--arrow, 50%) 100%; animation: mac-stack-in 0.4s var(--mac-spring);
+  transform-origin: var(--arrow, 50%) 0; animation: mac-stack-in 0.4s var(--mac-spring);
   transition: opacity 0.2s var(--mac-ease), transform 0.2s var(--mac-ease);
 }
-#hp-stack[data-out] { opacity: 0; transform: scale(0.92) translateY(8px); }
-@keyframes mac-stack-in { from { opacity: 0; transform: scale(0.85) translateY(16px); } }
-#hp-stack::after {  /* the little arrow pointing at the Stack's icon */
-  content: ""; position: absolute; left: calc(var(--arrow, 50%) - 9px); bottom: -9px; width: 18px; height: 9px;
-  background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%);
+#hp-stack[data-out] { opacity: 0; transform: scale(0.92) translateY(-8px); }
+@keyframes mac-stack-in { from { opacity: 0; transform: scale(0.85) translateY(-16px); } }
+#hp-stack::after {  /* the little arrow pointing at its button */
+  content: ""; position: absolute; left: calc(var(--arrow, 50%) - 9px); top: -9px; width: 18px; height: 9px;
+  background: inherit; clip-path: polygon(50% 0, 100% 100%, 0 100%);
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .hp-stack-title { padding: 0 6px 10px; font-size: 13px; font-weight: 600; color: var(--mac-label); text-align: center; }
@@ -1805,11 +1738,12 @@ img.hp-mono { filter: invert(1) !important; }
 .hp-stack-icon img { position: absolute; inset: 20%; width: 60%; height: 60%; object-fit: contain; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
 .hp-stack-name {
   max-width: 100%; font-size: 12px; line-height: 15px; font-weight: 500; text-align: center;
+  padding-bottom: 2px; margin-bottom: -2px;  /* room for the tails of g and p, which were cut off */
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 @media (pointer: coarse), (max-width: 1024px) { #hp-stack { display: none; } }
-/* Bookmarks tab hidden (15/10/2026, user: Dock option 2): its links live in the Dock's Stacks now. The groups stay
-   in services.yaml (the Stacks read them from there). html[data-dock] is only set while the Dock is showing, so
+/* Bookmarks tab hidden (15/10/2026, user: Dock option 2): its links live in the folder buttons' Stacks now. The groups stay
+   in services.yaml (the Stacks read them from there). html[data-dock] is only set while the buttons are showing, so
    ?dock=0 brings the tab back */
 html[data-dock] #myTab > :has(#Bookmarks-tab) { display: none !important; }
 
@@ -1931,7 +1865,7 @@ html[data-pill] #hp-tab-pill { transition: transform 0.3s cubic-bezier(0.25, 0.1
 
 /* Idle dimming for the OLED monitor (custom.js idleOn / idleWake, 16/10/2026, on for everyone on desktop after 10 minutes since 16/10/2026; ?idle=<seconds> or ?idle=0): after
    the set time without input the page fades to near black with a dim clock that drifts a little every minute, and
-   the page's own animations (wallpaper drift, weather, Dock) pause underneath it */
+   the page's own animations (wallpaper drift, weather) pause underneath it */
 #hp-idle {
   position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; cursor: none;
   background: #000000; opacity: 0; transition: opacity 1.5s var(--mac-ease);  /* fully black: the static page must send no light at all (at 94 % it still showed through) */
@@ -2030,22 +1964,15 @@ li.service .service-block[data-trend] {
     border-bottom: none !important;
   }
 }
-/* tab bar, Dock, Stacks, banners and capsules: clear lenses */
-/* tab bar and Dock in line with the cards and the top bar (17/10/2026, user: their colour was "not in line with the rest"):
+/* tab bar, Stacks, banners and capsules: clear lenses */
+/* tab bar in line with the cards and the top bar (17/10/2026, user: their colour was "not in line with the rest"):
    the same 40% tint, sheen, 0.16 hairline and soft rim (were a lighter 26% tint, a brighter 0.24/0.30 edge, a strong rim
-   and drop shadows). The Dock keeps a plain blur, as it floats over the cards when the page scrolls (its brightness and
-   colour boost, the main colour difference, is gone) and a soft shadow, as floating things have on macOS */
+   and drop shadows) */
 #myTab {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%), rgba(28, 28, 30, 0.40) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
   box-shadow: var(--lg-rim-soft) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;  /* no blur, like the cards: nothing passes under it */
-}
-.hp-dock-bg {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%), rgba(28, 28, 30, 0.40);
-  border-color: rgba(255, 255, 255, 0.16);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  box-shadow: var(--lg-rim-soft), 0 10px 28px rgba(0, 0, 0, 0.22);
 }
 /* (Stacks and banners: see STANDARD below) */
 /* even edges on standard-resolution screens (16/10/2026): a half-pixel border is drawn as one full pixel by Chrome but
@@ -2053,7 +1980,7 @@ li.service .service-block[data-trend] {
    hairline there looks the same in Chrome and even in Firefox; Retina screens keep the half-pixel hairline.
    Same rule in the HA panels (extras/home-assistant-glass-embed.js) */
 @media (max-resolution: 1.5dppx) {
-  :is(.service-card:not(:has(iframe)), .bookmark-text, #myTab, .hp-dock-bg, #hp-stack, .hp-note, .hp-live-pill),
+  :is(.service-card:not(:has(iframe)), .bookmark-text, #myTab, .hp-folder, #hp-stack, .hp-note, .hp-live-pill),
   .service-card:has(.glance) .service-block:not(:has(iframe)) { border-width: 1px !important; }
   /* the top bar's glass boxes too (17/10/2026: the weather/date/time box's right edge was the faint one) */
   .widget-container:has(.resource-usage),
@@ -2127,11 +2054,11 @@ li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media
    STANDARD (17/10/2026, user: "standardise EVERYTHING"): three tiers, each defined once here, so every surface on the
    page reads from the same few values. The HA panels (extras/home-assistant-glass-embed.js) and Glance (extras/glance-glass.css)
    already use tier 1 exactly. Deliberate exception: the tab selector (#hp-tab-pill), the raised "you are here" lens.
-   1. surfaces: cards, the top bar's boxes, the tab bar, the Dock: --std-glass, --std-edge, soft rim, 18 px corners on
-      cards, 14 px on the top bar's boxes, capsules for the tab bar and Live Activity-style controls
+   1. surfaces: cards, the top bar's boxes, the tab bar, the folder buttons: --std-glass, --std-edge, soft rim, 18 px
+      corners on cards, 14 px on the top bar's boxes and the folder buttons, capsules for the tab bar and Live Activity-style controls
    2. rows inside a surface (list rows, progress rows): Homepage's own 20% dark tint, 8 px corners (nested in the 18 px)
-   3. floating panels over the page (search, Stacks, banners, Dock tooltips): the same glass, denser (72%) and blurred so
-      their text stays readable over anything, the same edge and rim, a soft shadow, 18 px corners (tooltips 8 px)
+   3. floating panels over the page (search, Stacks, banners): the same glass, denser (72%) and blurred so
+      their text stays readable over anything, the same edge and rim, a soft shadow, 18 px corners
    ============================================================================================================ */
 :root {
   --std-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%);
@@ -2143,11 +2070,6 @@ li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media
 }
 /* 1. the boxes beside Glance had 16 px corners: 18 like every card */
 .service-card:has(.glance) .service-block:not(:has(iframe)) { border-radius: 18px !important; }
-/* the Dock's corners concentric with its icons (an app icon's squircle ~0.225 of its size, plus the 7 px the icons sit in
-   from the edge; was 0.46 of the icon size, rounder than the icons inside) */
-.hp-dock-bg { border-radius: calc(var(--ds, 52px) * 0.225 + 7px); }
-/* app icon plates: one sheen for the cards' icons and the Dock's (the Dock's was brighter) */
-.hp-dock-icon::before { background: var(--std-icon-plate); }
 /* 2. rows inside cards: one corner size (Homepage used 6 px here, 6.4 px there) */
 li.service .service-card :is(.rounded-md, .rounded-sm)[class*="bg-theme"] { border-radius: 8px !important; }
 /* 3. floating panels: one recipe (they had four tints, three edges and 20 / 22 px corners) */
@@ -2158,14 +2080,13 @@ li.service .service-card :is(.rounded-md, .rounded-sm)[class*="bg-theme"] { bord
   box-shadow: var(--std-float-shadow) !important;
   border-radius: 18px !important;
 }
-/* Dock tooltips: the same, without the blur (they move with the magnification, so a blur was redone every frame) and a
-   little denser to make up for it */
-.hp-dock-label {
-  background: var(--std-sheen), rgba(28, 28, 30, 0.90); border: 0.5px solid var(--std-edge);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22); border-radius: 8px;
+/* the folder dropdowns are clearer, so the cards behind them show through (30/12/2026, user; 72% and a 30 px blur before) */
+#hp-stack {
+  background: var(--std-sheen), rgba(28, 28, 30, 0.42) !important;
+  -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important;
 }
 @media (max-resolution: 1.5dppx) {
-  :is(dialog:has(> input[placeholder="Search"]), .hp-dock-label) { border-width: 1px !important; }
+  dialog:has(> input[placeholder="Search"]) { border-width: 1px !important; }
 }
 
 /* END LIQUID GLASS */
@@ -2187,7 +2108,7 @@ li.service .service-card :is(.rounded-md, .rounded-sm)[class*="bg-theme"] { bord
    Applications sections show 4 tiles per row. Wider screens (the 3440 px PC) are unchanged */
 @media (pointer: fine) and (min-width: 1025px) and (max-width: 1799px) {
   .services-group:has(:is(.home-assistant, .glance)) { flex-basis: 100% !important; max-width: 100% !important; }
-  .services-list:is(.lg\:grid-cols-6, .lg\:grid-cols-7) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .services-list:is(.lg\:grid-cols-7, .lg\:grid-cols-8) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
 /* Plex card with nothing playing (16/12/2026): Homepage fills the second row with a lone "-"; the row stays (the card keeps
    its height when a stream starts) but the dash is hidden (custom.js plexDash tags it) */

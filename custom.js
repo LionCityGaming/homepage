@@ -22,7 +22,7 @@
     // an address with ?something and no #tab (the ?mood= and ?dock= previews) opens with no tab selected and an
     // empty page; open the first tab then (15/10/2026)
     else if (!PHONE.matches && !activeTab()) document.querySelector('#myTab [role="tab"]')?.click();
-    // the Bookmarks tab is hidden since its links moved into the Dock's Stacks (15/10/2026): an old #bookmarks
+    // the Bookmarks tab is hidden since its links moved into the folder buttons (15/10/2026): an old #bookmarks
     // address goes to Home (add ?dock=0 to see the old tab again)
     else if (!PHONE.matches && activeTab() === "bookmarks" && PARAMS.get("dock") !== "0") document.getElementById("Home-tab")?.click();
     setData(root, "tab", activeTab());
@@ -215,7 +215,7 @@
      Without the parameter nothing changes */
   const PARAMS = new URLSearchParams(location.search);
   // the apps' domain, from the address Homepage is opened on (homepage.example.com -> example.com), so no domain is
-  // written in this file; used by the notification banners and the Dock
+  // written in this file; used by the notification banners and the folder buttons
   const DOMAIN = location.hostname.split(".").slice(-2).join(".");
   const APP = (name) => "https://" + name + "." + DOMAIN;
   const CYCLE = [["clear", "day", "Sun"], ["partly", "day", "Partly Cloudy · Day"], ["cloudy", "day", "Cloudy"],
@@ -567,7 +567,7 @@
   /* ---------- figures the user prefers plain (08/10/2026): Komodo and Proxmox write "running / total"
      ("49 / 49") and Seerr "open / all" issues ("0 / 0"), shown as just the first number (problems show in
      Komodo's Down/Unhealthy row);
-     SABnzbd's idle "0:00:00" Time Left shows as "–"; Audiobookshelf's two "Duration" labels say which, in hours; Immich storage in GB.
+     nzbfast's idle "0:00:00" Time Left shows as "–"; Audiobookshelf's two "Duration" labels say which, in hours; Immich storage in GB.
      Text nodes are edited in place so React keeps updating them ---------- */
   function editText(el, fn) {
     el.childNodes.forEach((n) => {
@@ -682,7 +682,7 @@
     // Beszel: "13.52%" -> "14%", whole percentages like the other cards (user, 15/10/2026)
     document.querySelectorAll('li.service[data-name="Beszel"] .service-block-value')
       .forEach((el) => editText(el, (t) => t.replace(/^\s*(\d+(?:\.\d+)?)\s*%\s*$/, (m, n) => Math.round(+n) + "%")));
-    document.querySelectorAll('li.service:is([data-name="SABnzbd"], [data-name="nzbfast"]) .service-block-value')
+    document.querySelectorAll('li.service[data-name="nzbfast"] .service-block-value')
       .forEach((el) => editText(el, (t) => (/^\s*0:00:00\s*$/.test(t) ? "–" : t)));
     document.querySelectorAll('li.service[data-name="Audiobookshelf"] .service-block').forEach((b) => {
       const label = b.querySelector(".service-block-label");
@@ -886,25 +886,21 @@
       }).catch(() => {});
   }
 
-  /* ---------- Dock (15/10/2026; on for everyone on desktop since the same day, ?dock=0 hides it and brings the
-     Bookmarks tab back): favourite apps, then the Bookmarks tab's groups as
-     macOS Stacks, in a frosted bar at the bottom. Icons grow under the pointer like the macOS Dock's magnification
-     and a label shows above. An app click bounces the icon while it opens in a new tab; a Stack click opens a
-     frosted grid of that group's links above the Dock (Esc or a click elsewhere closes it). The Stacks read the
-     groups live from Homepage (/api/services), so they always match services.yaml; only their names and order
-     are listed here ---------- */
-  // the Dock's icon size at rest in px (the icons are drawn at 1.5 x and shown scaled); ?docksize=60 previews another
-  const DOCK_SIZE = Math.min(96, Math.max(40, parseInt(PARAMS.get("docksize"), 10) || 64));  // 64 px (user 16/10/2026; was 52)
-  root.style.setProperty("--ds", DOCK_SIZE + "px");
-  // the four apps used most (user 16/10/2026: "komodo, proxmox, home assistant, unifi"); was 11. Outline icons 15/12/2026;
-  // colour icons (gradient on a tinted chip) on trial since 16/12/2026
-  const DOCK = [
-    ["Komodo", APP("komodo"), "/images/icons/colour/komodo.svg"], ["Proxmox", APP("proxmox"), "/images/icons/colour/proxmox.svg"],
-    ["Home Assistant", APP("homeassistant"), "/images/icons/colour/home-assistant.svg"], ["UniFi", APP("unifi"), "/images/icons/colour/ubiquiti-unifi.svg"],
-  ];
+  /* ---------- the lion opens the network map (30/12/2026): a new ?v= on every click, so the browser never shows an old
+     copy it kept (the picture's address stays the same when the map changes) ---------- */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a.information-widget-logo");
+    if (a) a.href = a.href.split("?")[0] + "?v=" + Date.now();
+  }, true);
+
+  /* ---------- folder buttons (30/12/2026, user; a macOS Dock from 15/10/2026 until then): the Bookmarks tab's groups as a
+     row of named buttons just below the navigation bar, desktop only; ?dock=0 hides them and brings the Bookmarks tab
+     back. A click opens a frosted grid of that group's links (a Stack) below the button; Esc, a click elsewhere or
+     scrolling closes it. The groups are read live from Homepage (/api/services), so they always match services.yaml;
+     only their names, order and symbols are listed here ---------- */
   const STACKS = ["Homelab", "Homelab Help", "Tools", "Reference", "Work & Admin", "Social & Media", "Shopping", "3D Printing"];
-  // each Stack's symbol and colour (16/12/2026): one outline symbol on a tinted chip with the app count, instead of four
-  // tiny app icons (server, lifebuoy, wrench, book, briefcase, chat, bag, cube; paths on a 24 grid)
+  // each group's symbol and colour: an outline symbol on a tinted chip (server, lifebuoy, wrench, book, briefcase, chat,
+  // bag, cube; paths on a 24 grid)
   const STACK_LOOK = {
     "Homelab": ["#64d2ff", "M8.6 5.9L8.6 6.4L8.5 6.8L8.2 7.1L7.8 7.3L7.4 7.3L7 7.2L6.6 6.9L6.4 6.6L6.4 6.1L6.5 5.7L6.8 5.4L7.2 5.2L7.6 5.2L8 5.3L8.4 5.6Z M5.5 2.2L18.7 2.2L19.6 2.4L20.4 3.2L20.7 3.8L20.9 4.5L20.8 8.3L20.7 8.9L20.3 9.5L20.7 10.1L20.8 11.0L20.8 14.7L20.6 15.6L20.3 16.0L19.8 16.4L18.9 16.8L12.8 16.9L12.8 19.1L12.7 19.4L12.5 19.6L19.2 19.7L19.6 19.9L19.8 20.3L19.8 20.8L19.5 21.2L19 21.4L5 21.4L4.6 21.2L4.3 21.0L4.2 20.6L4.2 20.2L4.5 19.8L4.8 19.7L11.5 19.6L11.3 19.4L11.2 19.1L11.2 16.9L5 16.8L4.4 16.6L4 16.3L3.6 15.8L3.3 15.2L3.1 14.5L3.2 10.8L3.3 10.1L3.7 9.5L3.3 8.9L3.2 8.2L3.2 4.1L3.4 3.4L4 2.7L4.6 2.3Z M18.5 10.3L5.3 10.4L5 10.6L4.9 10.9L4.9 14.7L5.1 15.0L5.5 15.2L18.7 15.1L19 14.9L19.1 14.6L19.1 11.0L19 10.5Z M18.7 3.9L5.3 3.9L5 4.1L4.9 4.4L4.9 8.2L5.1 8.5L5.5 8.7L18.7 8.6L19 8.4L19.1 8.1L19.1 4.5L19 4.1Z M16.7 7.1L10.9 7.1L10.6 7.0L10.3 6.8L10.2 6.5L10.2 6.2L10.4 5.6L10.9 5.4L16.6 5.4L17.1 5.6L17.3 6.2L17.2 6.7Z M8.6 12.4L8.6 12.9L8.5 13.3L8.2 13.6L7.8 13.8L7.4 13.8L7 13.7L6.6 13.4L6.4 13.1L6.4 12.6L6.5 12.2L6.8 11.9L7.2 11.7L7.6 11.7L8 11.8L8.4 12.1Z M16.7 13.6L10.9 13.6L10.6 13.5L10.3 13.3L10.2 13.0L10.2 12.7L10.4 12.1L10.9 11.9L16.6 11.9L17.1 12.1L17.3 12.7L17.2 13.2Z"],
     "Homelab Help": ["#ff9f0a", "M5.1 4.9L6.5 3.8L8.2 2.9L10.1 2.3L12 2.2L13.9 2.3L15.8 2.9L17.5 3.8L19 5.0L20.2 6.5L21.1 8.2L21.7 10.1L21.8 12.0L21.7 13.9L21.1 15.8L20.2 17.5L19 19.0L17.5 20.2L15.8 21.1L13.9 21.7L12 21.8L10.1 21.7L8.2 21.1L6.5 20.2L5 19.0L3.8 17.5L2.9 15.8L2.3 13.9L2.2 12.0L2.3 10.1L2.9 8.2L3.8 6.5Z M9.3 10.4L9 10.9L8.9 11.5L8.9 12.2L8.9 12.8L9.2 13.3L9.5 13.9L9.9 14.4L10.9 15.0L11.5 15.1L12.2 15.1L12.8 15.1L13.3 14.8L13.9 14.5L14.4 14.1L15 13.1L15.1 12.5L15.1 11.8L15.1 11.2L14.8 10.7L14.5 10.1L14.1 9.6L13.1 9.0L12.5 8.9L11.8 8.9L11.2 8.9L10.7 9.2L10.1 9.5Z M6.9 5.7L9.2 8.0L10.6 7.4L12 7.2L13.4 7.4L14.8 8.0L17.1 5.7L15.8 4.8L14.7 4.3L13.6 4.0L12 3.9L10.8 3.9L9.3 4.3L8.2 4.8Z M18.3 6.9L16 9.2L16.6 10.6L16.8 12.0L16.6 13.4L16 14.8L18.3 17.1L19.2 15.8L19.7 14.7L20 13.6L20.1 12.0L20 10.4L19.7 9.3L19.2 8.2Z M17.1 18.3L14.8 16.0L13.4 16.6L12 16.8L10.6 16.6L9.2 16.0L6.9 18.3L8.2 19.2L9.3 19.7L10.4 20.0L12 20.1L13.2 20.1L14.4 19.8L15.5 19.4Z M5.7 17.1L8 14.8L7.4 13.4L7.2 12.0L7.4 10.6L8 9.2L5.7 6.9L4.8 8.2L4.3 9.3L3.9 10.8L3.9 12.0L3.9 13.2L4.3 14.7L4.8 15.8Z"],
@@ -937,7 +933,7 @@
     if (!s) return;
     s.dataset.out = "1";
     setTimeout(() => s.remove(), 220);
-    document.querySelectorAll(".hp-dock-item[data-open]").forEach((b) => delete b.dataset.open);
+    document.querySelectorAll(".hp-folder[data-open]").forEach((b) => delete b.dataset.open);
   }
   function openStack(btn, name, links) {
     const was = btn.dataset.open;
@@ -966,145 +962,39 @@
       grid.appendChild(a);
     });
     document.body.appendChild(s);
-    // centred over its Dock icon, kept on screen
+    // just below its button, centred on it, kept on screen
     const r = btn.getBoundingClientRect(), w = s.offsetWidth;
     s.style.left = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + "px";
+    s.style.top = (r.bottom + 12) + "px";
     s.style.setProperty("--arrow", (r.left + r.width / 2 - parseFloat(s.style.left)) + "px");
   }
-  function dock() {
-    if (PARAMS.get("dock") === "0" || PHONE.matches || document.getElementById("hp-dock")) return;
+  function folders() {
+    const tabs = document.getElementById("tabs");
+    if (PARAMS.get("dock") === "0" || PHONE.matches || !tabs || document.getElementById("hp-folders")) return;
     root.dataset.dock = "1";
-    const bar = document.createElement("nav");
-    bar.id = "hp-dock";
-    bar.setAttribute("aria-label", "Dock");
-    bar.insertAdjacentHTML("afterbegin", '<span class="hp-dock-bg" aria-hidden="true"></span>');
-    // each item: a DOCK_SIZE slot holding the icon layer (drawn at 1.5 x, scaled) and its label
-    const item = (label, tag) => {
-      const el = document.createElement(tag);
-      el.className = "hp-dock-item";
-      el.setAttribute("aria-label", label);
-      el.insertAdjacentHTML("beforeend", '<span class="hp-dock-icon"></span><span class="hp-dock-label"></span>');
-      el.querySelector(".hp-dock-label").textContent = label;
-      return el;
-    };
-    DOCK.forEach((d) => {
-      if (!d) { bar.insertAdjacentHTML("beforeend", '<span class="hp-dock-sep"></span>'); return; }
-      const a = item(d[0], "a");
-      a.href = d[1]; a.target = "_blank"; a.rel = "noreferrer";
-      const img = document.createElement("img"); img.alt = ""; img.src = iconSrc(d[2]);
-      if (d[2].includes("/icons/colour/")) a.classList.add("hp-chip");
-      a.querySelector(".hp-dock-icon").appendChild(img);
-      a.addEventListener("click", () => { delete a.dataset.bounce; void a.offsetWidth; a.dataset.bounce = "1"; });
-      a.addEventListener("animationend", () => { delete a.dataset.bounce; });
-      bar.appendChild(a);
-    });
-    // magnification: each icon grows with closeness to the pointer (up to 1.5x within 140 px) and its neighbours
-    // move aside to make room, as on the Mac. Only transforms change (see the CSS), positions are measured once
-    // when the pointer comes in, and the work is done at most once per screen frame
-    let rest = null, barLeft = 0, barWidth = 0, px = null, raf = 0;
-    const measure = () => {
-      rest = [...bar.children].filter((k) => k.matches(".hp-dock-item, .hp-dock-sep")).map((k) => ({
-        el: k, icon: k.querySelector(".hp-dock-icon"), label: k.querySelector(".hp-dock-label"),
-        c: k.offsetLeft + k.offsetWidth / 2,
-      }));
-      barLeft = bar.getBoundingClientRect().left; barWidth = bar.offsetWidth;
-    };
-    // transforms are written straight onto the moving parts (no CSS variables: a variable change restyles the
-    // whole icon), and only when they changed, so a frame usually touches just the icons near the pointer
-    const put = (el, v) => { if (el && el.__t !== v) { el.__t = v; el.style.transform = v; } };
-    // Two modes (user 15/10/2026). "full" is the default in every browser (user: same Dock in Zen as in Chrome).
-    // "lite" (?dock=lite), the lighter one for a browser that struggles, e.g. Firefox-based ones where blur is costly: kept as
-    // cheap as possible: whole-pixel shifts and 0.005 scale steps (small pointer moves often change nothing), only the
-    // two labels nearest the pointer moved (the others are invisible), the bar's stretch (which redoes its blur) in
-    // 2 px steps, frames with the pointer under 1 px from the last skipped. "full": no rounding, every label follows,
-    // and the icons ease into place (data-full in the CSS) like the first Dock
-    const FULL = PARAMS.get("dock") !== "lite";
-    // the bar stretches with the icons in every browser (16/10/2026, user: back to the stretching bar after trying a
-    // fixed one in Zen); ?dockbar=fixed keeps it at its width, for a browser where the stretch is slow
-    const STRETCH = PARAMS.get("dockbar") !== "fixed";
-    if (PARAMS.get("dockbar") === "none") bar.dataset.nobar = "1";  // preview: icons with no frosted bar behind them
-    if (FULL) bar.dataset.full = "1";
-    let lastPx = null, shown = [];
-    const frame = () => {
-      raf = 0;
-      if (px === null || !rest) return;
-      if (!FULL && lastPx !== null && Math.abs(px - lastPx) < 1) return;
-      lastPx = px;
-      const reach = 140 * DOCK_SIZE / 52;  // how far magnification spreads, in step with the icon size
-      const extra = rest.map((r) => (r.icon ? DOCK_SIZE * 0.5 * Math.max(0, 1 - Math.abs(px - r.c) / reach) : 0));  // up to 1.5 x
-      const total = extra.reduce((a, b) => a + b, 0);
-      let before = 0;
-      rest.forEach((r, i) => {
-        const raw = before + extra[i] / 2 - total / 2;
-        const dx = FULL ? Math.round(raw * 10) / 10 : Math.round(raw);
-        before += extra[i];
-        if (!r.icon) { put(r.el, "translateX(" + dx + "px)"); return; }
-        const sc = FULL ? 1 + extra[i] / DOCK_SIZE : Math.round((1 + extra[i] / DOCK_SIZE) * 200) / 200;
-        put(r.icon, "translateX(" + dx + "px) scale(" + (sc * 0.6667).toFixed(4) + ")");
-        r.dx = dx; r.sc = sc; r.ex = extra[i];
-      });
-      // labels: in lite only the two icons nearest the pointer (the one under it shows its label; two covers the
-      // moment the pointer sits between them); labels that drop out go back to their resting place
-      const near = rest.filter((r) => r.icon && r.ex > 0).sort((x, y) => y.ex - x.ex).slice(0, FULL ? 99 : 2);
-      shown.forEach((r) => { if (!near.includes(r)) put(r.label, ""); });
-      near.forEach((r) => put(r.label, "translateX(calc(-50% + " + r.dx + "px)) translateY(" + (-DOCK_SIZE * (r.sc - 1)).toFixed(1) + "px)"));
-      shown = near;
-      if (STRETCH) {
-        const bw = FULL ? total : Math.round(total / 2) * 2;
-        put(bar.querySelector(".hp-dock-bg"), bw ? "scaleX(" + ((barWidth + bw) / barWidth).toFixed(4) + ")" : "");
-      }
-    };
-    bar.addEventListener("mouseenter", () => { measure(); bar.dataset.mag = "1"; });
-    bar.addEventListener("mousemove", (e) => {
-      if (!rest) { measure(); bar.dataset.mag = "1"; }
-      px = e.clientX - barLeft;
-      if (!raf) raf = requestAnimationFrame(frame);
-    });
-    bar.addEventListener("mouseleave", () => {
-      px = null; lastPx = null; shown = []; delete bar.dataset.mag;  // transitions back on: everything eases back to rest
-      [...bar.querySelectorAll(".hp-dock-icon, .hp-dock-label, .hp-dock-sep, .hp-dock-bg")].forEach((el) => { el.__t = ""; el.style.transform = ""; });
-      rest = null;
-    });
-    document.body.appendChild(bar);
-    // Stacks: iOS-folder icons (the group's first four links in a 2 x 2 grid)
+    const row = document.createElement("nav");
+    row.id = "hp-folders";
+    row.setAttribute("aria-label", "Bookmarks");
+    tabs.appendChild(row);  // after the tab list, so it scrolls with the page
     fetch("/api/services").then((r) => r.json()).then((groups) => {
-      bar.insertAdjacentHTML("beforeend", '<span class="hp-dock-sep"></span>');
       STACKS.forEach((name) => {
         const g = groups.find((x) => x.name === name);
         const links = ((g && g.services) || []).filter((l) => l.href);
         if (!links.length) return;
-        const b = item(name, "button");
+        const [colour, path, kind] = STACK_LOOK[name];
+        const b = document.createElement("button");
         b.type = "button";
-        b.classList.add("hp-dock-stack");
-        const look = STACK_LOOK[name];
-        if (look) {
-          b.classList.add("hp-chip");
-          b.querySelector(".hp-dock-icon").insertAdjacentHTML("beforeend", '<span class="hp-dock-sym' + (look[2] ? " " + look[2] : "") + '" style="--c:' + look[0] +
-            '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + look[1] + '"/></svg></span><span class="hp-dock-count">' + links.length + "</span>");
-        } else {
-          const mini = document.createElement("span");
-          mini.className = "hp-dock-folder";
-          links.slice(0, 4).forEach((l) => mini.appendChild(iconImg(l.icon)));
-          b.querySelector(".hp-dock-icon").appendChild(mini);
-        }
+        b.className = "hp-folder";
+        b.innerHTML = '<span class="hp-folder-sym ' + (kind || "") + '" style="--c:' + colour +
+          '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg></span><span class="hp-folder-name"></span>';
+        b.querySelector(".hp-folder-name").textContent = name;
         b.addEventListener("click", (e) => { e.stopPropagation(); openStack(b, name, links); });
-        bar.appendChild(b);
+        row.appendChild(b);
       });
     }).catch(() => {});
     document.addEventListener("click", (e) => { if (!e.target.closest("#hp-stack")) closeStack(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeStack(); });
-  }
-
-  /* ---------- room for the Dock (15/10/2026): only a tab that scrolls anyway gets 100 px under its last row, so the
-     Dock never covers it; a tab that fits the screen (Home) gets none, or it would scroll just for that room ---------- */
-  function dockRoom() {
-    const iw = document.getElementById("inner_wrapper");
-    if (!iw || !root.dataset.dock) return;
-    const has = !!root.dataset.dockroom;
-    const room = DOCK_SIZE + 54;  // as in the CSS
-    const need = iw.scrollHeight - (has ? room : 0) > iw.clientHeight + 1;  // the content's own height, without the room
-    // (on a tab that fits, the column's min-height keeps it at exactly the screen height, so no room is added)
-    if (need !== has) { if (need) root.dataset.dockroom = "1"; else delete root.dataset.dockroom; }
+    document.getElementById("inner_wrapper")?.addEventListener("scroll", closeStack, { passive: true });  // an open Stack stays put while its button scrolls away
   }
 
   /* ---------- sliding tab pill (15/10/2026, Apple touches): the grey "open tab" pill slides to the next tab with a
@@ -1298,7 +1188,7 @@
         return pill({ group: "media", icon: ICON_URL("plex"), text: (s.state === "paused" ? "❚❚ " : "") + name + (who ? " · " + who : ""), pct: +s.progress_percent || 0,
           tip: (s.full_title || name) + " · " + (s.state || "playing") + " · " + (s.progress_percent || 0) + "%" + (s.player ? " · " + s.player : "") });
       })) },
-    // downloads: nzbfast (since 28/12/2026). SABnzbd needs its tile for this: with the tile back, add ["SABnzbd", ICON_URL("sabnzbd")]
+    // downloads: nzbfast (since 28/12/2026).
     downloads: { every: 15, read: () => Promise.all([["nzbfast", "/images/icons/colour/nzbfast.svg"]].map(([name, icon]) => proxy("group=Media%20Acquisition&service=" + name + "&index=0&endpoint=queue").then((d) => {
       const q = (d || {}).queue;
       if (!q || !(q.slots || []).length || !/downloading/i.test(q.status || "")) return [];
@@ -1565,9 +1455,8 @@
     unifiFigures();
     statsSwitch();
     appsFold();
-    dock();
+    folders();
     tabPill();
-    dockRoom();
     trendDraw();
     liveRender();
     gwButton();
@@ -1647,6 +1536,6 @@
     setTimeout(() => showNote({ appid: 24, priority: 8, title: "Immich Is Down", message: "HTTP check failed 3 times in a row." }), 900);
   }, 1500);
   PHONE.addEventListener?.("change", run);
-  window.addEventListener("resize", () => { tabPill(); dockRoom(); });
+  window.addEventListener("resize", () => tabPill());
   window.addEventListener("load", run);
 })();

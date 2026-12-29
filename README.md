@@ -6,7 +6,7 @@
 <h1 align="center">Lion City Gaming</h1>
 <p align="center">
   <strong>A Liquid Glass <a href="https://gethomepage.dev">Homepage</a> dashboard for a self-hosted homelab</strong><br>
-  Clear glass cards in the style of macOS 26, a wallpaper that follows the time of day and the weather, live status boxes in the menu bar, a Dock with bookmark Stacks, and Home Assistant and Glance panels that match it exactly.
+  Clear glass cards in the style of macOS 26, a wallpaper that follows the time of day and the weather, live status boxes in the menu bar, bookmark folders as named buttons under the tabs, and Home Assistant and Glance panels that match it exactly.
 </p>
 
 <p align="center">
@@ -18,20 +18,20 @@
 
 ![The Home tab](screenshots/home.png)
 
-## Contents
-
-- [Features](#features)
-- [Screenshots](#screenshots)
-- [Tabs](#tabs)
-- [On phones](#on-phones)
-- [Address options](#address-options)
-- [Files](#files)
-- [Setup](#setup)
-- [Configuration](#configuration)
-- [Extras](#extras)
-- [Credits](#credits)
-- [Related](#related)
-- [License](#license)
+<p align="center">
+  <a href="#features"><img src="screenshots/contents/features.svg" width="134" height="40" alt="Features"></a>
+  <a href="#screenshots"><img src="screenshots/contents/screenshots.svg" width="134" height="40" alt="Screenshots"></a>
+  <a href="#tabs"><img src="screenshots/contents/tabs.svg" width="134" height="40" alt="Tabs"></a>
+  <a href="#on-phones"><img src="screenshots/contents/on-phones.svg" width="134" height="40" alt="Phones"></a>
+  <a href="#address-options"><img src="screenshots/contents/address-options.svg" width="134" height="40" alt="Options"></a>
+  <a href="#files"><img src="screenshots/contents/files.svg" width="134" height="40" alt="Files"></a>
+  <a href="#setup"><img src="screenshots/contents/setup.svg" width="134" height="40" alt="Setup"></a>
+  <a href="#configuration"><img src="screenshots/contents/configuration.svg" width="134" height="40" alt="Configuration"></a>
+  <a href="#extras"><img src="screenshots/contents/extras.svg" width="134" height="40" alt="Extras"></a>
+  <a href="#credits"><img src="screenshots/contents/credits.svg" width="134" height="40" alt="Credits"></a>
+  <a href="#related"><img src="screenshots/contents/related.svg" width="134" height="40" alt="Related"></a>
+  <a href="#license"><img src="screenshots/contents/license.svg" width="134" height="40" alt="License"></a>
+</p>
 
 ## Features
 
@@ -39,11 +39,11 @@
 
 - **Clear glass cards.** Every card is a see-through panel with a light tint, a faint sheen from top to bottom, a bright rim of light along its top edge and a fine hairline, with no blur behind it, so the wallpaper and the weather show through. On standard-resolution screens the hairline is a full pixel, so every browser draws both sides evenly.
 - **A glass lens for the open tab.** The tab bar is one glass capsule, and the open tab is a clear lens that glides to the tab you pick, its ends rounded to match.
-- **A clear menu bar.** The top bar has no band of its own and lines up with the tab bar: the lion at the left, the disks beside it on glass boxes with their names underneath, then Live Activities and one glass box for the weather, date and time on the right.
+- **A clear menu bar.** The top bar has no band of its own and lines up with the tab bar: the lion at the left (a link to any page you like, here a [network map that draws itself](https://github.com/LionCityGaming/homelab-map)), the disks beside it on glass boxes with their names underneath, then Live Activities and one glass box for the weather, date and time on the right.
 - **Apple type and icons.** Apple's San Francisco font on Macs and iPhones (Inter everywhere else) with Apple's text levels, and one corner size for cards and a smaller one inside them.
-- **One icon set.** Every app icon is drawn as an outline in its own brand colours, on a softly tinted chip in the macOS and iOS icon shape, so 103 different logos look like one family. [Browse or download them](icons/).
+- **One icon set.** Every app icon is drawn as an outline in its own brand colours, on a softly tinted chip in the macOS and iOS icon shape, so 105 different logos look like one family. [Browse or download them](icons/).
 - **Matching panels.** The Home Assistant dashboards and the Glance feed shown inside Homepage use the same tint, sheen, rim, hairline and corners, so they read as part of the page (see [Extras](#extras)).
-- **One standard look.** Three tiers, each defined once in the STANDARD block of `custom.css`: surfaces (cards, the menu bar's boxes, the tab bar, the Dock), rows inside cards, and floating panels (search, Stacks, banners).
+- **One standard look.** Three tiers, each defined once in the STANDARD block of `custom.css`: surfaces (cards, the menu bar's boxes, the tab bar, the folder buttons), rows inside cards, and floating panels (search, folders, banners).
 
 ### A living wallpaper
 
@@ -61,9 +61,9 @@
 
 ### Getting around
 
-- **A Dock.** A glass Dock at the bottom holds your most-used apps, then your bookmark groups as Stacks: one symbol and colour per group, with the number of links as a badge, that open a glass grid of the whole group. Icons grow under the pointer and bounce when you open one, and the Stacks read the bookmark groups straight from `services.yaml`. Desktop only.
+- **Bookmark folders as buttons.** Your bookmark groups sit right under the tabs as a full-width row of named buttons, each with its own symbol and colour, in line with the cards below. A click opens the whole group in a pane of extra-clear glass, so the page still shows behind it; Esc, a click elsewhere or a scroll closes it. The buttons read the groups straight from `services.yaml`. Desktop only.
 - **Stats you can fold.** Click a section heading on the Applications tab to fold its figures away, or use the All Stats switch to fold or open every section at once. Folded sections are remembered in the browser.
-- **Fits a laptop.** Below 1,800 px wide the Home Assistant panel and the news each take the full width, and the Applications sections show four cards per row, so names and figures stay readable.
+- **Fits a laptop.** Below 1,800 px wide the Home Assistant panel and the news each take the full width, and the Applications sections show four cards per row instead of eight, so names and figures stay readable.
 - **Glass search.** Start typing anywhere and the quick-launch search opens as a glass sheet over the page.
 - **Quiet status dots.** Healthy services hide their green dot until you hover them, so the ones that need attention stand out.
 - **Calm motion.** Cards grow a touch on hover and sink when clicked, the list cards and embedded panels keep still, and new tabs fade in once their content has settled, with fixed bar heights so nothing jumps. With your system set to reduce motion, cards still grow but without the spring.
@@ -96,13 +96,13 @@ https://github.com/user-attachments/assets/88c5b5f0-dbdb-42a2-ae42-aab0de96e1e1
 
 ![The menu bar](screenshots/topbar.png)
 
-**The Dock** with a bookmark Stack open, and **notification banners** (`?note=test`):
+**The bookmark folders**, with Tools open, and **notification banners** (`?note=test`):
 
-![The Dock with the Tools Stack open](screenshots/dock.png)
+![The folder buttons with the Tools folder open](screenshots/folders.png)
 
 ![Notification banners](screenshots/notifications.png)
 
-**The icon set:** 103 app icons in one outline style, as SVG. [See the full table](icons/) or [download the zip](https://github.com/LionCityGaming/homepage/raw/main/icons/homepage-icons.zip).
+**The icon set:** 105 app icons in one outline style, as SVG. [See the full table](icons/) or [download the zip](https://github.com/LionCityGaming/homepage/raw/main/icons/homepage-icons.zip).
 
 ![All the icons](screenshots/icons.png)
 
@@ -113,7 +113,7 @@ https://github.com/user-attachments/assets/88c5b5f0-dbdb-42a2-ae42-aab0de96e1e1
 | **Home** | Server cards (Proxmox, Proxmox Backup Server, Synology, Plex), a Home Assistant panel and a Glance news feed with exchange rates |
 | **Applications** | Every self-hosted app, grouped: Infrastructure, Networking & Security, Media Acquisition, Media Tools, Personal & Productivity, Utilities |
 | **Calendars** | Calendars, a to-do list, Premier League fixtures and table, recently downloaded films and episodes, and upcoming releases |
-| **Bookmarks** | Everyday links in eight groups. Hidden while the Dock is showing, as its links are the Dock's Stacks; `?dock=0` brings the tab back |
+| **Bookmarks** | Everyday links in eight groups. Hidden while the folder buttons show, as they hold the same links; `?dock=0` brings the tab back |
 | **Mobile** | A compact status view used automatically on phones (see [On phones](#on-phones)) |
 
 ## On phones
@@ -126,7 +126,7 @@ Phones get their own compact layout automatically, with no separate app or addre
 - Proxmox, Synology and Proxmox Backup Server as three server cards, each with its two key numbers
 - Every app as a small tile, three across, with its status dot always showing, so the page works as a quick health check. Tap the Apps heading to fold them away; the phone remembers it
 - The background still follows the time of day and the weather
-- Tabs, the Dock and Live Activities are left out: the Mobile tab is the whole page
+- Tabs, the folder buttons and Live Activities are left out: the Mobile tab is the whole page
 
 <br clear="right">
 
@@ -143,10 +143,7 @@ Add these to the Homepage address to preview or switch things. They combine with
 | `?live=0` | Live Activities off |
 | `?note=test` | Two sample notification banners (`?note=hold` keeps both on screen) |
 | `?idle=10` | Idle dimming after 10 seconds, to try it (`?idle=0` turns it off) |
-| `?dock=0` | No Dock, and the Bookmarks tab comes back |
-| `?dock=lite` | A lighter Dock, for a browser that struggles with the full one |
-| `?dockbar=fixed` | A Dock bar that keeps its width instead of stretching (`none` hides the bar) |
-| `?docksize=72` | Another Dock icon size (default 64) |
+| `?dock=0` | No folder buttons, and the Bookmarks tab comes back |
 
 ## Files
 
@@ -156,7 +153,7 @@ Add these to the Homepage address to preview or switch things. They combine with
 | `services.yaml` | Every service and its widgets |
 | `widgets.yaml` | The menu bar: lion, title, weather, date, time and disks |
 | `custom.css` | The whole look, grouped by part of the page, with the Liquid Glass layer at the end and each part's phone rules beside it |
-| `custom.js` | The Live Activities, idle dimming, the Dock and its Stacks, notification banners, the gliding tab lens, trend lines, weather moods, disk colours, the phone layout and small tidy-ups (tidier dates, one row per show in Media Releases, numbers that fit their cards) |
+| `custom.js` | The Live Activities, idle dimming, the folder buttons, notification banners, the gliding tab lens, trend lines, weather moods, disk colours, the phone layout and small tidy-ups (tidier dates, one row per show in Media Releases, numbers that fit their cards) |
 | `.env.example` | Every variable the config uses, with no values |
 | `icons/` | The outline icon set in colour (also as a zip, with a table of every icon), the lion and the app icons for phones |
 | `extras/` | Matching styles for Home Assistant and Glance, and small helpers for the Gotify, Gatus and Beszel cards |
@@ -199,7 +196,7 @@ Add these to the Homepage address to preview or switch things. They combine with
 
 **Gameweek results.** The button sits over the Premier League table card (the iframe with class `epl`), so keep that class or point `gwButton()` in `custom.js` at your own card. Fantasy Premier League says which gameweek is on and its match days; its API can't be read from a browser, so the Home Assistant card carries one more hidden widget (a `customapi` reading `https://fantasy.premierleague.com/api/event-status/`, index 7). ESPN's scoreboard for each of those days gives the scores, state and badges.
 
-**The Dock.** The apps are the `DOCK` list in `custom.js` (name, address, icon). The links use the domain Homepage itself is opened on, so `homepage.example.com` gives `komodo.example.com` and so on. The Stacks follow `STACKS`, your bookmark group names in the order you want them, and `DOCK_SIZE` sets the icon size. `STACK_LOOK` holds each group's symbol and colour; a group without one shows its first four icons instead.
+**The folder buttons.** They follow `STACKS` in `custom.js`: your bookmark group names from `services.yaml`, in the order you want them. `STACK_LOOK` holds each group's symbol and colour, so give every group in the list an entry there. However many you list share the width of the row equally.
 
 **Disks and currency.** The disk names that get their own icon and colour are the `DISKS` list in `custom.js`; rename them to match your labels. `custom.js` also shows Singapore dollar amounts as `$` instead of `SGD` (the `currency()` step); change or remove it for your own currency.
 
