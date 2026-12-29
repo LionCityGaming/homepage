@@ -72,7 +72,11 @@
 
 **LionCityGaming Homepage Tour** (3:14, a video with captions saying what each part shows): disk meters, Live Activities and trend lines, the glass lens gliding between tabs, every app at a glance, the icon set, status dots, the section folds, the bookmark folders, Home Assistant, exchange rates and news, glass search, the network map behind the lion, notification banners, the calendars, this gameweek's results, downloads and releases, every wallpaper look, idle dimming and the phone view. A sharper copy is at [screenshots/LionCityGaming-Homepage-Tour.mp4](screenshots/LionCityGaming-Homepage-Tour.mp4).
 
-https://github.com/user-attachments/assets/88c5b5f0-dbdb-42a2-ae42-aab0de96e1e1
+
+
+https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
+
+
 
 **Applications**, with figures, and with every section folded:
 
