@@ -13,28 +13,22 @@
 
 <table>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-1.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Copy the Files</strong><br>Put the <code>.yaml</code>, <code>.css</code> and <code>.js</code> files in your Homepage <code>config</code> folder.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-1.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>Put the <code>.yaml</code>, <code>.css</code> and <code>.js</code> files in your Homepage <code>config</code> folder.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-2.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill in what you use, and add <code>env_file: .env</code> to your compose file. Homepage swaps every <code>{{HOMEPAGE_VAR_...}}</code> in the YAML for the matching variable.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-2.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill it in, and add <code>env_file: .env</code> to your compose file.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-3.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>, and any empty groups from the <code>layout</code> in <code>settings.yaml</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-3.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>, and empty groups from <code>settings.yaml</code>.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-4.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Set Your Location & Disks</strong><br>Both are in <code>widgets.yaml</code>. Point the disks at folders mounted in the container (<code>/data</code> and <code>/usb</code> here).</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-4.svg" width="40" height="48" alt=""><strong>Set Your Location & Disks</strong><br>Both are in <code>widgets.yaml</code>. Point the disks at folders mounted in the container.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-5.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Add the Icons</strong><br>Mount a folder at <code>/app/public/images</code> (for example <code>./images:/app/public/images</code>) and copy the whole <code>icons</code> folder into it.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-5.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Mount <code>./images:/app/public/images</code>, then copy the whole <code>icons</code> folder into <code>images</code>.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-6.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-6.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
   </tr>
 </table>
 
@@ -48,28 +42,20 @@
 
 <table>
   <tr>
-    <td width="66"><img src="screenshots/chips/layout.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><code>settings.yaml</code></strong><br>Layout, tabs and theme</td>
-    <td width="66"><img src="screenshots/chips/services.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><code>services.yaml</code></strong><br>Every service and its widgets</td>
+    <td width="2000"><img align="left" src="screenshots/chips/layout.svg" width="40" height="48" alt=""><strong><code>settings.yaml</code></strong><br>Layout, tabs and theme</td>
+    <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><strong><code>services.yaml</code></strong><br>Every service and its widgets</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/menubar.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><code>widgets.yaml</code></strong><br>The menu bar: lion, title, weather, date, time and disks</td>
-    <td width="66"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><code>custom.css</code></strong><br>The whole look</td>
+    <td width="2000"><img align="left" src="screenshots/chips/menubar.svg" width="40" height="48" alt=""><strong><code>widgets.yaml</code></strong><br>The menu bar: weather, date, time, disks</td>
+    <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><strong><code>custom.css</code></strong><br>The whole look</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/code.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><code>custom.js</code></strong><br>Everything that moves or updates, and the phone layout</td>
-    <td width="66"><img src="screenshots/chips/key.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><code>.env.example</code></strong><br>Every variable the config uses, with no values</td>
+    <td width="2000"><img align="left" src="screenshots/chips/code.svg" width="40" height="48" alt=""><strong><code>custom.js</code></strong><br>All the movement, and the phone layout</td>
+    <td width="2000"><img align="left" src="screenshots/chips/key.svg" width="40" height="48" alt=""><strong><code>.env.example</code></strong><br>Every variable, with no values</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><a href="icons/"><code>icons/</code></a></strong><br>The icon set, also as a zip</td>
-    <td width="66"><img src="screenshots/chips/puzzle.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong><code>extras/</code></strong><br>Helpers and matching styles, see <a href="#extras">Extras</a></td>
+    <td width="2000"><img align="left" src="screenshots/chips/icons.svg" width="40" height="48" alt=""><strong><a href="icons/"><code>icons/</code></a></strong><br>The icon set, also as a zip</td>
+    <td width="2000"><img align="left" src="screenshots/chips/puzzle.svg" width="40" height="48" alt=""><strong><code>extras/</code></strong><br>Helpers and matching styles, see <a href="#extras">Extras</a></td>
   </tr>
 </table>
 
@@ -137,7 +123,7 @@ Both come from `extras/beszel-summary.py`, a small service that logs in to Besze
 </details>
 
 <details>
-<summary><img src="screenshots/chips/live.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Live Activities</strong></summary>
+<summary><img src="screenshots/chips/live.svg" width="28" height="34" align="absmiddle" alt=""> <strong>Live Activities</strong></summary>
 
 Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Homepage's own proxy, so no keys reach the browser.
 
@@ -148,7 +134,7 @@ Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Ho
 </details>
 
 <details>
-<summary><img src="screenshots/chips/gameweek.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Gameweek Results</strong></summary>
+<summary><img src="screenshots/chips/gameweek.svg" width="28" height="34" align="absmiddle" alt=""> <strong>Gameweek Results</strong></summary>
 
 The button sits over the Premier League table, the iframe with class `epl`. Keep that class, or point `gwButton()` in `custom.js` at your own card.
 
@@ -157,7 +143,7 @@ Fantasy Premier League says which gameweek is on. A browser can't read its API, 
 </details>
 
 <details>
-<summary><img src="screenshots/chips/folders.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Folder Buttons, Disks & Currency</strong></summary>
+<summary><img src="screenshots/chips/folders.svg" width="28" height="34" align="absmiddle" alt=""> <strong>Folder Buttons, Disks & Currency</strong></summary>
 
 All in `custom.js`:
 
@@ -173,27 +159,21 @@ Each file starts with its own instructions.
 
 <table>
   <tr>
-    <td width="66"><img src="icons/colour/home-assistant.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Glass for Home Assistant</strong><br><a href="extras/home-assistant-glass-embed.js"><code>home-assistant-glass-embed.js</code></a><br>For dashboards shown inside Homepage. Home Assistant itself looks unchanged.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-home-assistant.svg" width="40" height="48" alt=""><strong>Glass for Home Assistant</strong> <a href="extras/home-assistant-glass-embed.js"><code>home-assistant-glass-embed.js</code></a><br>For dashboards shown inside Homepage. Home Assistant itself looks unchanged.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/touch.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Touch Bounce</strong><br><a href="extras/home-assistant-touch-spring.js"><code>home-assistant-touch-spring.js</code></a><br>An iOS-style press and bounce for tiles on phones and wall tablets.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/touch.svg" width="40" height="48" alt=""><strong>Touch Bounce</strong> <a href="extras/home-assistant-touch-spring.js"><code>home-assistant-touch-spring.js</code></a><br>An iOS-style press and bounce for tiles on phones and wall tablets.</td>
   </tr>
   <tr>
-    <td width="66"><img src="icons/colour/glance.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Glass for Glance</strong><br><a href="extras/glance-glass.css"><code>glance-glass.css</code></a><br>The same look for <a href="https://github.com/glanceapp/glance">Glance</a>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-glance.svg" width="40" height="48" alt=""><strong>Glass for Glance</strong> <a href="extras/glance-glass.css"><code>glance-glass.css</code></a><br>The same look for <a href="https://github.com/glanceapp/glance">Glance</a>.</td>
   </tr>
   <tr>
-    <td width="66"><img src="icons/colour/beszel.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Beszel Summary</strong><br><a href="extras/beszel-summary.py"><code>beszel-summary.py</code></a><br>The card's second row and the trend lines.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-beszel.svg" width="40" height="48" alt=""><strong>Beszel Summary</strong> <a href="extras/beszel-summary.py"><code>beszel-summary.py</code></a><br>The card's second row and the trend lines.</td>
   </tr>
   <tr>
-    <td width="66"><img src="icons/colour/gotify.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Gotify Counts</strong><br><a href="extras/gotify-count.sh"><code>gotify-count.sh</code></a><br>When the newest message arrived, plus the real counts.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-gotify.svg" width="40" height="48" alt=""><strong>Gotify Counts</strong> <a href="extras/gotify-count.sh"><code>gotify-count.sh</code></a><br>When the newest message arrived, plus the real counts.</td>
   </tr>
   <tr>
-    <td width="66"><img src="icons/colour/gatus.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Gatus Servers</strong><br><a href="extras/gatus-servers.py"><code>gatus-servers.py</code></a><br>Each check's state by name.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-gatus.svg" width="40" height="48" alt=""><strong>Gatus Servers</strong> <a href="extras/gatus-servers.py"><code>gatus-servers.py</code></a><br>Each check's state by name.</td>
   </tr>
 </table>

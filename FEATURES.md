@@ -10,46 +10,32 @@
 
 <table>
   <tr>
-    <td width="66"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Liquid Glass</strong><br>See-through cards with a bright top edge, and a clear lens that glides to the open tab.</td>
-    <td width="66"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>A Living Wallpaper</strong><br>Night, dawn, day and dusk, with sun, clouds, rain, storms and stars from the forecast.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><strong>Liquid Glass</strong><br>See-through cards with a bright top edge</td>
+    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>A Living Wallpaper</strong><br>Follows the time of day and the weather</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Live Activities</strong><br>A service down, a door open, your team's match, the next meeting, the washer, Plex, Spotify or a download.</td>
-    <td width="66"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Bookmark Folders</strong><br>Your bookmark groups as named buttons under the tabs.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><strong>Live Activities</strong><br>Services down, doors open, matches, music</td>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><strong>Bookmark Folders</strong><br>Your bookmark groups, one click away</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>105 App Icons</strong><br>Outlines in each app's own colours. <a href="icons/">Browse them</a>.</td>
-    <td width="66"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass, with the styles in <a href="SETUP.md#extras">Extras</a>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/icons.svg" width="40" height="48" alt=""><strong>105 App Icons</strong><br>In their own colours. <a href="icons/">Browse them</a></td>
+    <td width="2000"><img align="left" src="screenshots/chips/panels.svg" width="40" height="48" alt=""><strong>Matching Panels</strong><br>Home Assistant and Glance, see <a href="SETUP.md#extras">Extras</a></td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/banners.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Notification Banners</strong><br>New Gotify messages slide in like on a Mac. Urgent ones stay until closed.</td>
-    <td width="66"><img src="screenshots/chips/gameweek.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Gameweek Results</strong><br>Every Premier League match of the week, live.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/banners.svg" width="40" height="48" alt=""><strong>Notification Banners</strong><br>Gotify messages that slide in like on a Mac</td>
+    <td width="2000"><img align="left" src="screenshots/chips/gameweek.svg" width="40" height="48" alt=""><strong>Gameweek Results</strong><br>Every Premier League match, live</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/trends.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Trend Lines & Disks</strong><br>The last 24 hours on the server cards. Disks turn amber at 75% and red at 90%.</td>
-    <td width="66"><img src="screenshots/chips/fold.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Sections That Fold</strong><br>Click a heading to hide its figures, or use one switch for all.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/trends.svg" width="40" height="48" alt=""><strong>Trend Lines & Disks</strong><br>24 hours of history, and low-space warnings</td>
+    <td width="2000"><img align="left" src="screenshots/chips/fold.svg" width="40" height="48" alt=""><strong>Sections That Fold</strong><br>Click a heading to hide its figures</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/search.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Glass Search</strong><br>Start typing anywhere to open it.</td>
-    <td width="66"><img src="screenshots/chips/quiet.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Quiet by Default</strong><br>Healthy apps hide their dot until you hover, and an idle page fades to a dim clock.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/search.svg" width="40" height="48" alt=""><strong>Glass Search</strong><br>Start typing anywhere to open it</td>
+    <td width="2000"><img align="left" src="screenshots/chips/quiet.svg" width="40" height="48" alt=""><strong>Quiet by Default</strong><br>Dots on hover, and a dim clock when idle</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/map.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>A Map Behind the Lion</strong><br>The logo opens any page you like, here a <a href="https://github.com/LionCityGaming/homelab-map">network map that draws itself</a>.</td>
-    <td width="66"><img src="screenshots/chips/devices.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Laptops & Phones</strong><br>Fewer cards per row on small screens, and phones get their own layout.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/map.svg" width="40" height="48" alt=""><strong>A Map Behind the Lion</strong><br>The logo opens any page, like a <a href="https://github.com/LionCityGaming/homelab-map">network map</a></td>
+    <td width="2000"><img align="left" src="screenshots/chips/devices.svg" width="40" height="48" alt=""><strong>Laptops & Phones</strong><br>Fewer cards per row, and a phone layout</td>
   </tr>
 </table>
 
@@ -57,12 +43,12 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top"><a href="screenshots/home.webp"><img src="screenshots/small/home.webp" alt="Home"></a><br><strong>Home</strong><br>Servers, a Home Assistant panel, news and exchange rates</td>
+    <td width="50%" valign="top"><a href="screenshots/home.webp"><img src="screenshots/small/home.webp" alt="Home"></a><br><strong>Home</strong><br>Servers, Home Assistant, news and currencies</td>
     <td width="50%" valign="top"><a href="screenshots/applications.webp"><img src="screenshots/small/applications.webp" alt="Applications"></a><br><strong>Applications</strong><br>Every app, in six groups</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="screenshots/calendars.webp"><img src="screenshots/small/calendars.webp" alt="Calendars"></a><br><strong>Calendars</strong><br>Calendars, a to-do list, the Premier League, recent downloads and upcoming releases</td>
-    <td width="50%" valign="top"><a href="screenshots/phones.webp"><img src="screenshots/small/phones.webp" alt="Mobile"></a><br><strong>Mobile</strong><br>Used automatically on phones: disks, servers, then every app with its status dot</td>
+    <td width="50%" valign="top"><a href="screenshots/calendars.webp"><img src="screenshots/small/calendars.webp" alt="Calendars"></a><br><strong>Calendars</strong><br>Events, to-dos, football and new releases</td>
+    <td width="50%" valign="top"><a href="screenshots/phones.webp"><img src="screenshots/small/phones.webp" alt="Mobile"></a><br><strong>Mobile</strong><br>Shown automatically on phones</td>
   </tr>
 </table>
 
@@ -74,27 +60,21 @@ Add these to the Homepage address to try things out. Combine them with `&`, for 
 
 <table>
   <tr>
-    <td width="66"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Weather</strong><br><code>?mood=clear</code> <code>partly</code> <code>cloudy</code> <code>rain</code> <code>storm</code>, or <code>?mood=cycle</code> to step through all eight looks</td>
+    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>Weather</strong><br><code>?mood=clear</code> <code>partly</code> <code>cloudy</code> <code>rain</code> <code>storm</code>, or <code>?mood=cycle</code> to step through all eight looks</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/moon.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Time of Day</strong><br><code>&amp;sky=day</code> <code>night</code> <code>dawn</code> <code>dusk</code>, together with a weather</td>
+    <td width="2000"><img align="left" src="screenshots/chips/moon.svg" width="40" height="48" alt=""><strong>Time of Day</strong><br><code>&amp;sky=day</code> <code>night</code> <code>dawn</code> <code>dusk</code>, together with a weather</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Live Activities</strong><br><code>?live=demo</code> shows samples, <code>?live=0</code> turns them off</td>
+    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><strong>Live Activities</strong><br><code>?live=demo</code> shows samples, <code>?live=0</code> turns them off</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/banners.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Notification Banners</strong><br><code>?note=test</code> shows two samples, <code>?note=hold</code> keeps them on screen</td>
+    <td width="2000"><img align="left" src="screenshots/chips/banners.svg" width="40" height="48" alt=""><strong>Notification Banners</strong><br><code>?note=test</code> shows two samples, <code>?note=hold</code> keeps them on screen</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/clock.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Idle Dimming</strong><br><code>?idle=10</code> dims after 10 seconds, <code>?idle=0</code> never dims</td>
+    <td width="2000"><img align="left" src="screenshots/chips/clock.svg" width="40" height="48" alt=""><strong>Idle Dimming</strong><br><code>?idle=10</code> dims after 10 seconds, <code>?idle=0</code> never dims</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Folder Buttons</strong><br><code>?dock=0</code> hides them and brings the Bookmarks tab back</td>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><strong>Folder Buttons</strong><br><code>?dock=0</code> hides them and brings the Bookmarks tab back</td>
   </tr>
 </table>

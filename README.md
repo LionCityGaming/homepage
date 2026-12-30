@@ -11,22 +11,16 @@
 
 <table>
   <tr>
-    <td width="66"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Liquid Glass</strong><br>Clear cards in the style of macOS 26</td>
-    <td width="66"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>A Living Wallpaper</strong><br>Follows the time of day and the weather</td>
+    <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><strong>Liquid Glass</strong><br>Clear cards in the style of macOS 26</td>
+    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>A Living Wallpaper</strong><br>Follows the time of day and the weather</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Live Activities</strong><br>Boxes that appear while something is happening</td>
-    <td width="66"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Folders & Search</strong><br>Bookmarks as buttons, search from anywhere</td>
+    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><strong>Live Activities</strong><br>Shows up only when something happens</td>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><strong>Folders & Search</strong><br>Bookmarks as buttons, instant search</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>105 App Icons</strong><br>One outline style, <a href="icons/">free to download</a></td>
-    <td width="66"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""></td>
-    <td width="352"><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass</td>
+    <td width="2000"><img align="left" src="screenshots/chips/icons.svg" width="40" height="48" alt=""><strong>105 App Icons</strong><br>One outline style, <a href="icons/">free to download</a></td>
+    <td width="2000"><img align="left" src="screenshots/chips/panels.svg" width="40" height="48" alt=""><strong>Matching Panels</strong><br>Home Assistant and Glance match too</td>
   </tr>
 </table>
 
@@ -69,24 +63,19 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 <table>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-1.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Copy the Files</strong><br>The <code>.yaml</code>, <code>.css</code> and <code>.js</code> files go in your Homepage <code>config</code> folder.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-1.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>The <code>.yaml</code>, <code>.css</code> and <code>.js</code> files go in your Homepage <code>config</code> folder.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-2.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Add the Icons</strong><br>Mount a folder at <code>/app/public/images</code> and copy the whole <code>icons</code> folder into it.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-2.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Mount <code>./images:/app/public/images</code>, then copy the whole <code>icons</code> folder into <code>images</code>.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-3.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill in what you use, and add <code>env_file: .env</code> to your compose file.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-3.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill it in, and add <code>env_file: .env</code> to your compose file.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-4.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-4.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>.</td>
   </tr>
   <tr>
-    <td width="66"><img src="screenshots/chips/step-5.svg" width="40" height="40" alt=""></td>
-    <td width="900"><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-5.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
   </tr>
 </table>
 
