@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="screenshots/home.webp"><img src="screenshots/banner.webp" alt="Lion City Gaming: a Liquid Glass dashboard for Homepage"></a>
+  <a href="screenshots/home.webp"><img src="screenshots/readme-banner.webp" alt="Lion City Gaming: A Liquid Glass Dashboard for Homepage"></a>
 </p>
 
 <p align="center">
