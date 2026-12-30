@@ -67,6 +67,12 @@ Three steps get it running: download it, set your address and start it. Then add
 
 <a href="SETUP.md"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
 
+## My Self-Hosted Apps
+
+Everything I run at home, with logos and links. The list updates itself when I add or remove an app.
+
+<a href="APPS.md"><img src="screenshots/buttons/self-hosted-apps.svg" width="162" height="40" alt="Self-Hosted Apps"></a>
+
 ## License & Credits
 
 Free to use, change and share under the [MIT license](LICENSE).
