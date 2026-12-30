@@ -1,6 +1,8 @@
-# Icons
+<p align="center">
+  <a href="../README.md"><img src="../screenshots/banner-icons.webp" alt="Icons: 105 App Icons in One Outline Style"></a>
+</p>
 
-105 app icons in one style: outlines in each app's own colours, as SVG, made for dark dashboards.
+Outlines in each app's own colours, as SVG, made for dark dashboards.
 
 <a href="https://github.com/LionCityGaming/homepage/raw/main/icons/homepage-icons.zip"><img src="../screenshots/buttons/download-icons.svg" width="174" height="40" alt="Download All Icons"></a>
 

@@ -59,11 +59,28 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## Setup
 
-1. Copy the `.yaml`, `.css` and `.js` files into your Homepage `config` folder.
-2. Mount a folder at `/app/public/images` in the Homepage container, and copy the whole `icons` folder into it.
-3. Copy `.env.example` to `.env`, fill in what you use, and add `env_file: .env` to your compose file.
-4. Delete the services you don't run from `services.yaml`.
-5. Run `docker compose up -d`.
+<table>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-1.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Copy the Files</strong><br>The <code>.yaml</code>, <code>.css</code> and <code>.js</code> files go in your Homepage <code>config</code> folder.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-2.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Add the Icons</strong><br>Mount a folder at <code>/app/public/images</code> and copy the whole <code>icons</code> folder into it.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-3.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill in what you use, and add <code>env_file: .env</code> to your compose file.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-4.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-5.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
+  </tr>
+</table>
 
 <a href="SETUP.md"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
 

@@ -1,8 +1,6 @@
 <p align="center">
-  <a href="README.md"><img src="logo.png" alt="Back to the README" width="90"></a>
+  <a href="README.md"><img src="screenshots/banner-features.webp" alt="Features: Everything This Dashboard Does"></a>
 </p>
-
-<h1 align="center">Features</h1>
 
 <p align="center">
   <a href="#tabs"><img src="screenshots/buttons/tabs.svg" width="134" height="40" alt="Tabs"></a>
@@ -43,24 +41,46 @@
 
 ## Tabs
 
-| Tab | What's on It |
-|---|---|
-| **Home** | Servers, a Home Assistant panel, news and exchange rates |
-| **Applications** | Every app, in six groups |
-| **Calendars** | Calendars, a to-do list, the Premier League, recent downloads and upcoming releases |
-| **Bookmarks** | Eight groups of links. Hidden while the folder buttons show, as they hold the same links |
-| **Mobile** | Used automatically on phones: three disks, three server cards, then every app as a tile with its status dot |
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="screenshots/home.webp"><img src="screenshots/small/home.webp" alt="Home"></a><br><strong>Home</strong><br>Servers, a Home Assistant panel, news and exchange rates</td>
+    <td width="50%" valign="top"><a href="screenshots/applications.webp"><img src="screenshots/small/applications.webp" alt="Applications"></a><br><strong>Applications</strong><br>Every app, in six groups</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="screenshots/calendars.webp"><img src="screenshots/small/calendars.webp" alt="Calendars"></a><br><strong>Calendars</strong><br>Calendars, a to-do list, the Premier League, recent downloads and upcoming releases</td>
+    <td width="50%" valign="top"><a href="screenshots/phones.webp"><img src="screenshots/small/phones.webp" alt="Mobile"></a><br><strong>Mobile</strong><br>Used automatically on phones: disks, servers, then every app with its status dot</td>
+  </tr>
+</table>
+
+There is a **Bookmarks** tab too, with the same links as the folder buttons. It stays hidden while they show.
 
 ## Address Options
 
 Add these to the Homepage address to try things out. Combine them with `&`, for example `?mood=rain&sky=night`.
 
-| Option | What It Does |
-|---|---|
-| `?mood=clear` `partly` `cloudy` `rain` `storm` | Shows that weather now |
-| `&sky=day` `night` `dawn` `dusk` | The time of day to show it at |
-| `?mood=cycle` | Steps through all eight looks |
-| `?live=demo` | Sample Live Activities (`?live=0` turns them off) |
-| `?note=test` | Two sample banners (`?note=hold` keeps them on screen) |
-| `?idle=10` | Dims after 10 idle seconds (`?idle=0` never dims) |
-| `?dock=0` | No folder buttons, and the Bookmarks tab comes back |
+<table>
+  <tr>
+    <td width="66"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Weather</strong><br><code>?mood=clear</code> <code>partly</code> <code>cloudy</code> <code>rain</code> <code>storm</code>, or <code>?mood=cycle</code> to step through all eight looks</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/moon.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Time of Day</strong><br><code>&amp;sky=day</code> <code>night</code> <code>dawn</code> <code>dusk</code>, together with a weather</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Live Activities</strong><br><code>?live=demo</code> shows samples, <code>?live=0</code> turns them off</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/banners.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Notification Banners</strong><br><code>?note=test</code> shows two samples, <code>?note=hold</code> keeps them on screen</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/clock.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Idle Dimming</strong><br><code>?idle=10</code> dims after 10 seconds, <code>?idle=0</code> never dims</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Folder Buttons</strong><br><code>?dock=0</code> hides them and brings the Bookmarks tab back</td>
+  </tr>
+</table>

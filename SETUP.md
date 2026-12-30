@@ -1,8 +1,6 @@
 <p align="center">
-  <a href="README.md"><img src="logo.png" alt="Back to the README" width="90"></a>
+  <a href="README.md"><img src="screenshots/banner-setup.webp" alt="Setup Guide: From a Plain Homepage to This One"></a>
 </p>
-
-<h1 align="center">Setup Guide</h1>
 
 <p align="center">
   <a href="#files"><img src="screenshots/buttons/files.svg" width="134" height="40" alt="Files"></a>
@@ -13,12 +11,32 @@
 
 ## Steps
 
-1. Copy the `.yaml`, `.css` and `.js` files into your Homepage `config` folder.
-2. Copy `.env.example` to `.env`, fill in what you use, and add `env_file: .env` to your compose file. Homepage swaps every `{{HOMEPAGE_VAR_...}}` in the YAML for the matching variable.
-3. Delete the services you don't run from `services.yaml`, and any empty groups from the `layout` in `settings.yaml`.
-4. In `widgets.yaml`, set your location, and point the disks at folders mounted in the container (`/data` and `/usb` here).
-5. Mount a folder at `/app/public/images` (for example `./images:/app/public/images`) and copy the whole `icons` folder into it.
-6. Run `docker compose up -d`.
+<table>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-1.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Copy the Files</strong><br>Put the <code>.yaml</code>, <code>.css</code> and <code>.js</code> files in your Homepage <code>config</code> folder.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-2.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill in what you use, and add <code>env_file: .env</code> to your compose file. Homepage swaps every <code>{{HOMEPAGE_VAR_...}}</code> in the YAML for the matching variable.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-3.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>, and any empty groups from the <code>layout</code> in <code>settings.yaml</code>.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-4.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Set Your Location & Disks</strong><br>Both are in <code>widgets.yaml</code>. Point the disks at folders mounted in the container (<code>/data</code> and <code>/usb</code> here).</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-5.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Add the Icons</strong><br>Mount a folder at <code>/app/public/images</code> (for example <code>./images:/app/public/images</code>) and copy the whole <code>icons</code> folder into it.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/step-6.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
+  </tr>
+</table>
 
 > [!TIP]
 > The weather needs a free [OpenWeatherMap](https://openweathermap.org/) key in `HOMEPAGE_VAR_OPENWEATHERMAP_API_KEY`. To do without one, swap the widget for Homepage's `openmeteo`.
@@ -28,23 +46,31 @@
 
 ## Files
 
-| File | What It Does |
-|---|---|
-| `settings.yaml` | Layout, tabs and theme |
-| `services.yaml` | Every service and its widgets |
-| `widgets.yaml` | The menu bar: lion, title, weather, date, time and disks |
-| `custom.css` | The whole look |
-| `custom.js` | Everything that moves or updates: Live Activities, folder buttons, banners, trend lines, weather and the phone layout |
-| `.env.example` | Every variable the config uses, with no values |
-| `icons/` | The icon set, also as a zip |
-| `extras/` | Helpers and matching styles, see [Extras](#extras) |
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/layout.svg" width="40" height="40" alt=""><br><strong><code>settings.yaml</code></strong><br>Layout, tabs and theme</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/services.svg" width="40" height="40" alt=""><br><strong><code>services.yaml</code></strong><br>Every service and its widgets</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/menubar.svg" width="40" height="40" alt=""><br><strong><code>widgets.yaml</code></strong><br>The menu bar: lion, title, weather, date, time and disks</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""><br><strong><code>custom.css</code></strong><br>The whole look</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/code.svg" width="40" height="40" alt=""><br><strong><code>custom.js</code></strong><br>Everything that moves or updates, and the phone layout</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/key.svg" width="40" height="40" alt=""><br><strong><code>.env.example</code></strong><br>Every variable the config uses, with no values</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""><br><strong><a href="icons/"><code>icons/</code></a></strong><br>The icon set, also as a zip</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/puzzle.svg" width="40" height="40" alt=""><br><strong><code>extras/</code></strong><br>Helpers and matching styles, see <a href="#extras">Extras</a></td>
+  </tr>
+</table>
 
 ## Cards
 
 These cards need something extra. Open the ones you use.
 
 <details>
-<summary><strong>UniFi & Two-Row Cards</strong></summary>
+<summary><img src="icons/colour/ubiquiti-unifi.svg" width="28" height="28" align="absmiddle" alt=""> <strong>UniFi & Two-Row Cards</strong></summary>
 
 UniFi, Komodo, Gotify, Gatus and Beszel show a second row from a second widget on the same card.
 
@@ -58,7 +84,7 @@ UniFi's second row comes from Home Assistant's UniFi Network integration, throug
 </details>
 
 <details>
-<summary><strong>Home Assistant</strong></summary>
+<summary><img src="icons/colour/home-assistant.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Home Assistant</strong></summary>
 
 All six figures are template helpers: Lights On, Aircons On, Fans On, People Home, Server Cost and HA Updates.
 
@@ -79,7 +105,7 @@ HA Updates counts the updates waiting:
 </details>
 
 <details>
-<summary><strong>Gotify</strong></summary>
+<summary><img src="icons/colour/gotify.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Gotify</strong></summary>
 
 The card shows the newest message, the app it came from and when it arrived.
 
@@ -89,21 +115,21 @@ The card shows the newest message, the app it came from and when it arrived.
 </details>
 
 <details>
-<summary><strong>Gatus</strong></summary>
+<summary><img src="icons/colour/gatus.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Gatus</strong></summary>
 
 The second row shows whether each server is up. Homepage can only pick Gatus checks by their position, which shifts when you add one, so `extras/gatus-servers.py` writes them to a file by name. Change the names under the card to your own checks.
 
 </details>
 
 <details>
-<summary><strong>Beszel & Trend Lines</strong></summary>
+<summary><img src="icons/colour/beszel.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Beszel & Trend Lines</strong></summary>
 
 Both come from `extras/beszel-summary.py`, a small service that logs in to Beszel with the widget's user. It serves the busiest system and the fullest disk at `/`, and 24 hours of CPU and memory at `/history`. Match the card names to your Beszel systems in `TREND_CARDS` in `custom.js`.
 
 </details>
 
 <details>
-<summary><strong>Live Activities</strong></summary>
+<summary><img src="screenshots/chips/live.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Live Activities</strong></summary>
 
 Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Homepage's own proxy, so no keys reach the browser.
 
@@ -114,7 +140,7 @@ Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Ho
 </details>
 
 <details>
-<summary><strong>Gameweek Results</strong></summary>
+<summary><img src="screenshots/chips/gameweek.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Gameweek Results</strong></summary>
 
 The button sits over the Premier League table, the iframe with class `epl`. Keep that class, or point `gwButton()` in `custom.js` at your own card.
 
@@ -123,7 +149,7 @@ Fantasy Premier League says which gameweek is on. A browser can't read its API, 
 </details>
 
 <details>
-<summary><strong>Folder Buttons, Disks & Currency</strong></summary>
+<summary><img src="screenshots/chips/folders.svg" width="28" height="28" align="absmiddle" alt=""> <strong>Folder Buttons, Disks & Currency</strong></summary>
 
 All in `custom.js`:
 
@@ -137,11 +163,29 @@ All in `custom.js`:
 
 Each file starts with its own instructions.
 
-| File | What It Does |
-|---|---|
-| `home-assistant-glass-embed.js` | The glass look for Home Assistant dashboards shown inside Homepage. Home Assistant itself looks unchanged |
-| `home-assistant-touch-spring.js` | An iOS-style press and bounce for tiles on phones and wall tablets |
-| `glance-glass.css` | The same look for [Glance](https://github.com/glanceapp/glance) |
-| `beszel-summary.py` | The Beszel card's second row and the trend lines |
-| `gotify-count.sh` | When Gotify's newest message arrived, plus its real counts |
-| `gatus-servers.py` | Each Gatus check's state by name |
+<table>
+  <tr>
+    <td width="66"><img src="icons/colour/home-assistant.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Glass for Home Assistant</strong><br><a href="extras/home-assistant-glass-embed.js"><code>home-assistant-glass-embed.js</code></a><br>For dashboards shown inside Homepage. Home Assistant itself looks unchanged.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/touch.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Touch Bounce</strong><br><a href="extras/home-assistant-touch-spring.js"><code>home-assistant-touch-spring.js</code></a><br>An iOS-style press and bounce for tiles on phones and wall tablets.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="icons/colour/glance.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Glass for Glance</strong><br><a href="extras/glance-glass.css"><code>glance-glass.css</code></a><br>The same look for <a href="https://github.com/glanceapp/glance">Glance</a>.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="icons/colour/beszel.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Beszel Summary</strong><br><a href="extras/beszel-summary.py"><code>beszel-summary.py</code></a><br>The card's second row and the trend lines.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="icons/colour/gotify.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Gotify Counts</strong><br><a href="extras/gotify-count.sh"><code>gotify-count.sh</code></a><br>When the newest message arrived, plus the real counts.</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="icons/colour/gatus.svg" width="40" height="40" alt=""></td>
+    <td width="900"><strong>Gatus Servers</strong><br><a href="extras/gatus-servers.py"><code>gatus-servers.py</code></a><br>Each check's state by name.</td>
+  </tr>
+</table>
