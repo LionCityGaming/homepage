@@ -12,7 +12,7 @@
   <a href="https://github.com/LionCityGaming/homepage/commits/main"><img src="https://img.shields.io/github/last-commit/LionCityGaming/homepage?style=flat-square&color=bf5af2" alt="Last Commit"></a>
 </p>
 
-![The Home tab](screenshots/home.png)
+![The Home tab](screenshots/home.webp)
 
 <p align="center">
   <a href="#screenshots"><img src="screenshots/contents/screenshots.svg" width="134" height="40" alt="Screenshots"></a>
@@ -33,29 +33,29 @@
 
 https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
-![The Applications tab](screenshots/applications.png)
+![The Applications tab](screenshots/applications.webp)
 
-![The Calendars tab](screenshots/calendars.png)
+![The Calendars tab](screenshots/calendars.webp)
 
-![The menu bar with sample Live Activities](screenshots/menu-bar.png)
+![The menu bar with sample Live Activities](screenshots/menu-bar.webp)
 
-![The phone view, top to bottom](screenshots/phones.png)
+![The phone view, top to bottom](screenshots/phones.webp)
 
 <details>
 <summary><strong>More Screenshots</strong></summary>
 <br>
 
-![Every section folded](screenshots/applications-folded.png)
+![Every section folded](screenshots/applications-folded.webp)
 
-![A bookmark folder open](screenshots/folders.png)
+![A bookmark folder open](screenshots/folders.webp)
 
-![This gameweek's matches](screenshots/gameweek.png)
+![This gameweek's matches](screenshots/gameweek.webp)
 
-![A clear night](screenshots/night.png)
+![A clear night](screenshots/night.webp)
 
-![Notification banners](screenshots/notifications.png)
+![Notification banners](screenshots/notifications.webp)
 
-![All the icons](screenshots/icons.png)
+![All the icons](screenshots/icons.webp)
 
 </details>
 
@@ -70,4 +70,4 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## License
 
-MIT. [Credits](CONFIGURATION.md#credits)
+[MIT](LICENSE). [Credits](CONFIGURATION.md#credits)

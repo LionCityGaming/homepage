@@ -4,7 +4,7 @@
 
 **[Download all of them (zip)](https://github.com/LionCityGaming/homepage/raw/main/icons/homepage-icons.zip)**, or open one below and save it.
 
-![All the icons](../screenshots/icons.png)
+![All the icons](../screenshots/icons.webp)
 
 To use them in Homepage, copy the files to a folder mounted under `/app/public/images`, restart Homepage once, and point a service at one: `icon: /images/icons/colour/plex.svg`.
 
