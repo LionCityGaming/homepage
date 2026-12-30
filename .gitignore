@@ -3,6 +3,7 @@
 
 # Allow specific files
 !README.md
+!APPS.md
 !FEATURES.md
 !SETUP.md
 !CREDITS.md
