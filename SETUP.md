@@ -22,7 +22,7 @@
     <td width="2000"><img align="left" src="screenshots/chips/step-3-remove.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <a href="services.yaml"><code>services.yaml</code></a>, and empty groups from <a href="settings.yaml"><code>settings.yaml</code></a>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-4-set.svg" width="40" height="48" alt=""><strong>Set Your Location & Disks</strong><br>Set both in <a href="widgets.yaml"><code>widgets.yaml</code></a>, and mount the disks in <a href="compose.yaml"><code>compose.yaml</code></a>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-4-set.svg" width="40" height="48" alt=""><strong>Set Your Name, Location & Disks</strong><br>In <a href="widgets.yaml"><code>widgets.yaml</code></a> and <a href="settings.yaml"><code>settings.yaml</code></a>. Then mount the disks in <a href="compose.yaml"><code>compose.yaml</code></a>.</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/step-5-icons.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Copy the whole <a href="icons/"><code>icons</code></a> folder into an <code>images</code> folder beside <code>compose.yaml</code>.</td>
@@ -37,6 +37,9 @@
 
 > [!TIP]
 > Already running Homepage? Add the `env_file` and `images` lines from [`compose.yaml`](compose.yaml) to your own compose file.
+
+> [!TIP]
+> Links open `https://app.your-domain`, and status checks use `HOMEPAGE_VAR_DOCKER_HOST` with each app's port. Change any that differ from yours in `services.yaml`.
 
 > [!NOTE]
 > The background photo isn't included: put your own at `images/backgrounds/mountain.jpg`. Homepage only serves pictures that were there when it started, so restart it after adding any.
@@ -76,16 +79,20 @@ These cards need something extra. Click the ones you use.
     <td width="2000"><img align="left" src="screenshots/chips/app-home-assistant.svg" width="40" height="48" alt=""><a href="cards/home-assistant.md"><strong>Home Assistant</strong></a><br>Six figures from template helpers</td>
   </tr>
   <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/embed.svg" width="40" height="48" alt=""><a href="cards/embedded-panels.md"><strong>Embedded Panels</strong></a><br>Other pages shown inside Homepage</td>
     <td width="2000"><img align="left" src="screenshots/chips/app-gotify.svg" width="40" height="48" alt=""><a href="cards/gotify.md"><strong>Gotify</strong></a><br>The newest message, app and time</td>
+  </tr>
+  <tr>
     <td width="2000"><img align="left" src="screenshots/chips/app-gatus.svg" width="40" height="48" alt=""><a href="cards/gatus.md"><strong>Gatus</strong></a><br>Each server's state, by name</td>
-  </tr>
-  <tr>
     <td width="2000"><img align="left" src="screenshots/chips/app-beszel.svg" width="40" height="48" alt=""><a href="cards/beszel.md"><strong>Beszel & Trend Lines</strong></a><br>Busiest system, and 24-hour graphs</td>
-    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><a href="cards/live-activities.md"><strong>Live Activities</strong></a><br>The boxes in the menu bar</td>
   </tr>
   <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><a href="cards/live-activities.md"><strong>Live Activities</strong></a><br>The boxes in the menu bar</td>
     <td width="2000"><img align="left" src="screenshots/chips/gameweek.svg" width="40" height="48" alt=""><a href="cards/gameweek-results.md"><strong>Gameweek Results</strong></a><br>Scores over the league table</td>
-    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><a href="cards/folders-disks-currency.md"><strong>Folder Buttons, Disks & Currency</strong></a><br>All set in <code>custom.js</code></td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><a href="cards/folder-buttons.md"><strong>Folder Buttons</strong></a><br>Your bookmarks, under the tabs</td>
+    <td width="2000"><img align="left" src="screenshots/chips/disk.svg" width="40" height="48" alt=""><a href="cards/disks-currency.md"><strong>Disks & Currency</strong></a><br>Your disk names and money</td>
   </tr>
 </table>
 
