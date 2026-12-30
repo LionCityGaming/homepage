@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">Lion City Gaming</h1>
-<p align="center">A Liquid Glass <a href="https://gethomepage.dev">Homepage</a> dashboard for a self-hosted homelab.</p>
+<p align="center">A Liquid Glass <a href="https://gethomepage.dev">Homepage</a> dashboard for a self-hosted homelab of 59 stacks and 90 containers.</p>
 
 ![The Home tab](screenshots/home.png)
 
