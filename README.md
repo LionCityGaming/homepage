@@ -22,7 +22,7 @@
   </tr>
 </table>
 
-<a href="CONFIGURATION.md#everything-it-does"><img src="screenshots/buttons/all-features.svg" width="134" height="40" alt="All Features"></a>
+<a href="FEATURES.md"><img src="screenshots/buttons/all-features.svg" width="134" height="40" alt="All Features"></a>
 
 ## Video Tour
 
@@ -65,10 +65,10 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 4. Delete the services you don't run from `services.yaml`.
 5. Run `docker compose up -d`.
 
-<a href="CONFIGURATION.md#setup-in-detail"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
+<a href="SETUP.md"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
 
 ## License & Credits
 
 Free to use, change and share under the [MIT license](LICENSE).
 
-The icons, fonts and data come from the projects listed in the [credits](CONFIGURATION.md#credits).
+The icons, fonts and data come from the projects listed in the [credits](CREDITS.md).
