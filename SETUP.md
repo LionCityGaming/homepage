@@ -42,20 +42,20 @@
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/layout.svg" width="40" height="48" alt=""><strong><code>settings.yaml</code></strong><br>Layout, tabs and theme</td>
-    <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><strong><code>services.yaml</code></strong><br>Every service and its widgets</td>
+    <td width="2000"><img align="left" src="screenshots/chips/layout.svg" width="40" height="48" alt=""><a href="settings.yaml"><strong><code>settings.yaml</code></strong></a><br>Layout, tabs and theme</td>
+    <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><a href="services.yaml"><strong><code>services.yaml</code></strong></a><br>Every service and its widgets</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/menubar.svg" width="40" height="48" alt=""><strong><code>widgets.yaml</code></strong><br>The menu bar: weather, date, time, disks</td>
-    <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><strong><code>custom.css</code></strong><br>The whole look</td>
+    <td width="2000"><img align="left" src="screenshots/chips/menubar.svg" width="40" height="48" alt=""><a href="widgets.yaml"><strong><code>widgets.yaml</code></strong></a><br>The menu bar: weather, date, time, disks</td>
+    <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><a href="custom.css"><strong><code>custom.css</code></strong></a><br>The whole look</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/code.svg" width="40" height="48" alt=""><strong><code>custom.js</code></strong><br>All the movement, and the phone layout</td>
-    <td width="2000"><img align="left" src="screenshots/chips/key.svg" width="40" height="48" alt=""><strong><code>.env.example</code></strong><br>Every variable, with no values</td>
+    <td width="2000"><img align="left" src="screenshots/chips/code.svg" width="40" height="48" alt=""><a href="custom.js"><strong><code>custom.js</code></strong></a><br>All the movement, and the phone layout</td>
+    <td width="2000"><img align="left" src="screenshots/chips/key.svg" width="40" height="48" alt=""><a href=".env.example"><strong><code>.env.example</code></strong></a><br>Every variable, with no values</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/icons.svg" width="40" height="48" alt=""><strong><a href="icons/"><code>icons/</code></a></strong><br>The icon set, also as a zip</td>
-    <td width="2000"><img align="left" src="screenshots/chips/puzzle.svg" width="40" height="48" alt=""><strong><code>extras/</code></strong><br>Helpers and matching styles, see <a href="#extras">Extras</a></td>
+    <td width="2000"><img align="left" src="screenshots/chips/puzzle.svg" width="40" height="48" alt=""><a href="extras/"><strong><code>extras/</code></strong></a><br>Helpers and matching styles</td>
   </tr>
 </table>
 
