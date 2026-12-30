@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/gethomepage/homepage/releases"><img src="https://img.shields.io/github/v/release/gethomepage/homepage?style=flat-square&label=Homepage&color=0a84ff" alt="Homepage"></a>
-  <a href="#license"><img src="https://img.shields.io/badge/License-MIT-30d158?style=flat-square" alt="License"></a>
+  <a href="#license--credits"><img src="https://img.shields.io/badge/License-MIT-30d158?style=flat-square" alt="License"></a>
   <a href="#screenshots"><img src="https://img.shields.io/badge/Services-59-ff9f0a?style=flat-square" alt="Services"></a>
   <a href="https://github.com/LionCityGaming/homepage/commits/main"><img src="https://img.shields.io/github/last-commit/LionCityGaming/homepage?style=flat-square&color=bf5af2" alt="Last Commit"></a>
 </p>
@@ -60,6 +60,6 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 [The steps in detail](CONFIGURATION.md#setup-in-detail)
 
-## License
+## License & Credits
 
-[MIT](LICENSE). [Credits](CONFIGURATION.md#credits)
+Free to use, change and share under the [MIT license](LICENSE). The icons, fonts and data come from the projects listed in the [credits](CONFIGURATION.md#credits).
