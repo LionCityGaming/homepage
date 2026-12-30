@@ -15,7 +15,7 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/). Everything i
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Download It</strong><br>Get the <a href="https://github.com/LionCityGaming/homepage/archive/refs/heads/main.zip">ZIP</a> and unpack it, or run <code>git clone https://github.com/LionCityGaming/homepage.git</code></td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Download It</strong><br>Get the <a href="https://github.com/LionCityGaming/homepage/archive/refs/heads/main.zip">ZIP</a> and unpack it, or run <code>git clone --depth 1 https://github.com/LionCityGaming/homepage</code></td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/step-2-fill.svg" width="40" height="48" alt=""><strong>Set Your Address</strong><br>Copy <a href=".env.example"><code>.env.example</code></a> to <code>.env</code>, then fill in its first setting: <code>your-server-ip:3000</code></td>

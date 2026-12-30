@@ -9,7 +9,6 @@
 !compose.yaml
 !all-cards.yaml
 !.env.example
-!logo.png
 !LICENSE
 
 !config/
