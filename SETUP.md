@@ -65,7 +65,7 @@ homepage/
 > - **Weather:** it needs a free [OpenWeatherMap](https://openweathermap.org/) key in `HOMEPAGE_VAR_OPENWEATHERMAP_API_KEY`. To do without one, swap the widget for Homepage's `openmeteo`.
 > - **Links:** they open `https://app.your-domain`, and status checks use `HOMEPAGE_VAR_DOCKER_HOST` with each app's port. Change any that differ from yours in `services.yaml`.
 > - **Names:** deleting cards is safe. If you rename or reorder them, update `custom.js` too: it finds cards by group and name, and their hidden widgets by position.
-> - **Pictures:** the background photo isn't included, so put your own at `images/backgrounds/mountain.jpg`. Restart Homepage after adding any picture.
+> - **Background:** no photo is included. Put your own at `images/backgrounds/<image>.jpg`, and set that name under `background` in `settings.yaml`. Restart Homepage after adding any picture.
 > - **Already running Homepage?** Add the `env_file` and `images` lines from [`compose.yaml`](compose.yaml) to your own compose file.
 
 ## Files

@@ -2,7 +2,7 @@ title: Lion City Gaming
 favicon: /images/icons/logo.ico
 disableIndexing: true
 background:
-  image: /images/backgrounds/mountain.jpg
+  image: "/images/backgrounds/<image>.jpg"  # your own photo in images/backgrounds
 theme: dark
 color: neutral
 headerStyle: clean
