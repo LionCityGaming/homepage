@@ -48,20 +48,28 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/layout.svg" width="40" height="40" alt=""><br><strong><code>settings.yaml</code></strong><br>Layout, tabs and theme</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/services.svg" width="40" height="40" alt=""><br><strong><code>services.yaml</code></strong><br>Every service and its widgets</td>
+    <td width="66"><img src="screenshots/chips/layout.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><code>settings.yaml</code></strong><br>Layout, tabs and theme</td>
+    <td width="66"><img src="screenshots/chips/services.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><code>services.yaml</code></strong><br>Every service and its widgets</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/menubar.svg" width="40" height="40" alt=""><br><strong><code>widgets.yaml</code></strong><br>The menu bar: lion, title, weather, date, time and disks</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""><br><strong><code>custom.css</code></strong><br>The whole look</td>
+    <td width="66"><img src="screenshots/chips/menubar.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><code>widgets.yaml</code></strong><br>The menu bar: lion, title, weather, date, time and disks</td>
+    <td width="66"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><code>custom.css</code></strong><br>The whole look</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/code.svg" width="40" height="40" alt=""><br><strong><code>custom.js</code></strong><br>Everything that moves or updates, and the phone layout</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/key.svg" width="40" height="40" alt=""><br><strong><code>.env.example</code></strong><br>Every variable the config uses, with no values</td>
+    <td width="66"><img src="screenshots/chips/code.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><code>custom.js</code></strong><br>Everything that moves or updates, and the phone layout</td>
+    <td width="66"><img src="screenshots/chips/key.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><code>.env.example</code></strong><br>Every variable the config uses, with no values</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""><br><strong><a href="icons/"><code>icons/</code></a></strong><br>The icon set, also as a zip</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/puzzle.svg" width="40" height="40" alt=""><br><strong><code>extras/</code></strong><br>Helpers and matching styles, see <a href="#extras">Extras</a></td>
+    <td width="66"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><a href="icons/"><code>icons/</code></a></strong><br>The icon set, also as a zip</td>
+    <td width="66"><img src="screenshots/chips/puzzle.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong><code>extras/</code></strong><br>Helpers and matching styles, see <a href="#extras">Extras</a></td>
   </tr>
 </table>
 

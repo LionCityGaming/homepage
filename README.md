@@ -11,14 +11,22 @@
 
 <table>
   <tr>
-    <td width="33%" valign="top"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""><br><strong>Liquid Glass</strong><br>Clear cards in the style of macOS 26</td>
-    <td width="33%" valign="top"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""><br><strong>A Living Wallpaper</strong><br>Follows the time of day and the weather</td>
-    <td width="33%" valign="top"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""><br><strong>Live Activities</strong><br>Boxes that appear while something is happening</td>
+    <td width="66"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Liquid Glass</strong><br>Clear cards in the style of macOS 26</td>
+    <td width="66"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>A Living Wallpaper</strong><br>Follows the time of day and the weather</td>
   </tr>
   <tr>
-    <td width="33%" valign="top"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""><br><strong>Folders & Search</strong><br>Bookmarks as buttons, search from anywhere</td>
-    <td width="33%" valign="top"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""><br><strong>105 App Icons</strong><br>One outline style, <a href="icons/">free to download</a></td>
-    <td width="33%" valign="top"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""><br><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass</td>
+    <td width="66"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Live Activities</strong><br>Boxes that appear while something is happening</td>
+    <td width="66"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Folders & Search</strong><br>Bookmarks as buttons, search from anywhere</td>
+  </tr>
+  <tr>
+    <td width="66"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>105 App Icons</strong><br>One outline style, <a href="icons/">free to download</a></td>
+    <td width="66"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass</td>
   </tr>
 </table>
 

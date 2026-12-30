@@ -10,32 +10,46 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""><br><strong>Liquid Glass</strong><br>See-through cards with a bright top edge, and a clear lens that glides to the open tab.</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""><br><strong>A Living Wallpaper</strong><br>Night, dawn, day and dusk, with sun, clouds, rain, storms and stars from the forecast.</td>
+    <td width="66"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Liquid Glass</strong><br>See-through cards with a bright top edge, and a clear lens that glides to the open tab.</td>
+    <td width="66"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>A Living Wallpaper</strong><br>Night, dawn, day and dusk, with sun, clouds, rain, storms and stars from the forecast.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""><br><strong>Live Activities</strong><br>A service down, a door open, your team's match, the next meeting, the washer, Plex, Spotify or a download.</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""><br><strong>Bookmark Folders</strong><br>Your bookmark groups as named buttons under the tabs.</td>
+    <td width="66"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Live Activities</strong><br>A service down, a door open, your team's match, the next meeting, the washer, Plex, Spotify or a download.</td>
+    <td width="66"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Bookmark Folders</strong><br>Your bookmark groups as named buttons under the tabs.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""><br><strong>105 App Icons</strong><br>Outlines in each app's own colours. <a href="icons/">Browse them</a>.</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""><br><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass, with the styles in <a href="SETUP.md#extras">Extras</a>.</td>
+    <td width="66"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>105 App Icons</strong><br>Outlines in each app's own colours. <a href="icons/">Browse them</a>.</td>
+    <td width="66"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass, with the styles in <a href="SETUP.md#extras">Extras</a>.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/banners.svg" width="40" height="40" alt=""><br><strong>Notification Banners</strong><br>New Gotify messages slide in like on a Mac. Urgent ones stay until closed.</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/gameweek.svg" width="40" height="40" alt=""><br><strong>Gameweek Results</strong><br>Every Premier League match of the week, live.</td>
+    <td width="66"><img src="screenshots/chips/banners.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Notification Banners</strong><br>New Gotify messages slide in like on a Mac. Urgent ones stay until closed.</td>
+    <td width="66"><img src="screenshots/chips/gameweek.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Gameweek Results</strong><br>Every Premier League match of the week, live.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/trends.svg" width="40" height="40" alt=""><br><strong>Trend Lines & Disks</strong><br>The last 24 hours on the server cards. Disks turn amber at 75% and red at 90%.</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/fold.svg" width="40" height="40" alt=""><br><strong>Sections That Fold</strong><br>Click a heading to hide its figures, or use one switch for all.</td>
+    <td width="66"><img src="screenshots/chips/trends.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Trend Lines & Disks</strong><br>The last 24 hours on the server cards. Disks turn amber at 75% and red at 90%.</td>
+    <td width="66"><img src="screenshots/chips/fold.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Sections That Fold</strong><br>Click a heading to hide its figures, or use one switch for all.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/search.svg" width="40" height="40" alt=""><br><strong>Glass Search</strong><br>Start typing anywhere to open it.</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/quiet.svg" width="40" height="40" alt=""><br><strong>Quiet by Default</strong><br>Healthy apps hide their dot until you hover, and an idle page fades to a dim clock.</td>
+    <td width="66"><img src="screenshots/chips/search.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Glass Search</strong><br>Start typing anywhere to open it.</td>
+    <td width="66"><img src="screenshots/chips/quiet.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Quiet by Default</strong><br>Healthy apps hide their dot until you hover, and an idle page fades to a dim clock.</td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><img src="screenshots/chips/map.svg" width="40" height="40" alt=""><br><strong>A Map Behind the Lion</strong><br>The logo opens any page you like, here a <a href="https://github.com/LionCityGaming/homelab-map">network map that draws itself</a>.</td>
-    <td width="50%" valign="top"><img src="screenshots/chips/devices.svg" width="40" height="40" alt=""><br><strong>Laptops & Phones</strong><br>Fewer cards per row on small screens, and phones get their own layout.</td>
+    <td width="66"><img src="screenshots/chips/map.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>A Map Behind the Lion</strong><br>The logo opens any page you like, here a <a href="https://github.com/LionCityGaming/homelab-map">network map that draws itself</a>.</td>
+    <td width="66"><img src="screenshots/chips/devices.svg" width="40" height="40" alt=""></td>
+    <td width="352"><strong>Laptops & Phones</strong><br>Fewer cards per row on small screens, and phones get their own layout.</td>
   </tr>
 </table>
 
