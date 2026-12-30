@@ -75,6 +75,10 @@ Changes in `config` show when you reload the page. After adding pictures, run `d
     <td width="2000"><img align="left" src="screenshots/chips/code.svg" width="40" height="48" alt=""><a href="config/custom.js"><strong><code>config/custom.js</code></strong></a><br>All the movement, and the phone layout</td>
   </tr>
   <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/bookmark.svg" width="40" height="48" alt=""><a href="config/bookmarks.yaml"><strong><code>config/bookmarks.yaml</code></strong></a><br>Empty on purpose, keep it</td>
+    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><a href="images/backgrounds"><strong><code>images/backgrounds/</code></strong></a><br>Your background photo goes here</td>
+  </tr>
+  <tr>
     <td width="2000"><img align="left" src="screenshots/chips/icons.svg" width="40" height="48" alt=""><a href="icons/"><strong><code>icons/</code></strong></a><br>The icon set, also as a zip</td>
     <td width="2000"><img align="left" src="screenshots/chips/puzzle.svg" width="40" height="48" alt=""><a href="extras/"><strong><code>extras/</code></strong></a><br>Helpers and matching styles</td>
   </tr>
