@@ -21,7 +21,7 @@ The details behind the [dashboard](README.md): what each file does, the cards th
 | `.env.example` | Every variable the config uses, with no values |
 | `icons/` | The outline icon set in colour (also as a zip, with a table of every icon), the lion and the app icons for phones |
 | `extras/` | Matching styles for Home Assistant and Glance, and small helpers for the Gotify, Gatus and Beszel cards |
-| `screenshots/` | The pictures and the video tour in the README, taken with sample data and personal details blurred |
+| `screenshots/` | The pictures and the video tour in the README |
 
 ## Tabs
 

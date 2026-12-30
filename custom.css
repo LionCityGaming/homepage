@@ -1206,8 +1206,9 @@ dialog:has(> input[placeholder="Search"]) .font-bold { font-weight: 600 !importa
   #widgets-wrap { padding: 0 23px !important; box-sizing: border-box !important; }
   #widgets-wrap > .widget-container[data-disk] { flex: 1 1 0 !important; min-width: 0 !important; }
   #widgets-wrap > .widget-container[data-disk] .information-widget-resource { margin: 0 !important; }
-  #widgets-wrap > .widget-container[data-disk="docker"] > div { align-self: flex-start !important; }
-  #widgets-wrap > .widget-container[data-disk="usb"] > div { align-self: flex-end !important; }
+  /* each disk is as wide as the card below it, its name lined up under the bar, as on the desktop */
+  #widgets-wrap > .widget-container[data-disk] > div { align-self: stretch !important; }
+  #widgets-wrap > .widget-container[data-disk] > div:last-child:not(:first-child) { margin: 3px 0 0 30px !important; padding: 0 !important; text-align: left !important; }
 }
 
 /* desktop: cards whose figure boxes don't fit (custom.js fitBlocks): tighter boxes first, then (if smaller

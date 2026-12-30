@@ -55,7 +55,7 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ![Every section folded](screenshots/applications-folded.png)
 
-**Calendars**, with the private ones blurred:
+**Calendars:**
 
 ![The Calendars tab](screenshots/calendars.png)
 
@@ -79,7 +79,7 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 **On phones:** the disks and servers up top, then every app as a tile with its status dot.
 
-<img src="screenshots/mobile.png" alt="The phone view" width="320">
+![The phone view, top to bottom](screenshots/phones.png)
 
 **The icon set:** [see the full table](icons/) or [download the zip](https://github.com/LionCityGaming/homepage/raw/main/icons/homepage-icons.zip).
 
