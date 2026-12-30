@@ -3,7 +3,14 @@
 </p>
 
 <h1 align="center">Lion City Gaming</h1>
-<p align="center">A Liquid Glass <a href="https://gethomepage.dev">Homepage</a> dashboard for a self-hosted homelab of 59 stacks and 90 containers.</p>
+<p align="center">A Liquid Glass <a href="https://gethomepage.dev">Homepage</a> dashboard for a self-hosted homelab.</p>
+
+<p align="center">
+  <a href="https://github.com/gethomepage/homepage/releases"><img src="https://img.shields.io/github/v/release/gethomepage/homepage?style=flat-square&label=Homepage&color=0a84ff" alt="Homepage"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-MIT-30d158?style=flat-square" alt="License"></a>
+  <a href="#screenshots"><img src="https://img.shields.io/badge/Services-59-ff9f0a?style=flat-square" alt="Services"></a>
+  <a href="https://github.com/LionCityGaming/homepage/commits/main"><img src="https://img.shields.io/github/last-commit/LionCityGaming/homepage?style=flat-square&color=bf5af2" alt="Last Commit"></a>
+</p>
 
 ![The Home tab](screenshots/home.png)
 
