@@ -268,7 +268,7 @@
             password: "{{HOMEPAGE_VAR_UNIFI_PASSWORD}}"
           # second row from Home Assistant's UniFi Network integration: clients per Wi-Fi network
           # (sensor.<ssid>_clients, rename to your SSIDs) and a template helper counting network
-          # devices that report "connected" (see README). state: entries work with a non-admin user.
+          # devices that report "connected" (see CONFIGURATION.md). state: entries work with a non-admin user.
           - type: homeassistant
             url: "{{HOMEPAGE_VAR_HOME_ASSISTANT_INTERNAL_URL}}"
             key: "{{HOMEPAGE_VAR_HOME_ASSISTANT_TOKEN}}"

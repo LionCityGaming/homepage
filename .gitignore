@@ -3,6 +3,7 @@
 
 # Allow specific files
 !README.md
+!CONFIGURATION.md
 !custom.css
 !custom.js
 !services.yaml
