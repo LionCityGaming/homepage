@@ -1,7 +1,5 @@
 # My Self-Hosted Apps
 
-The 67 apps I run at home. The list updates itself.
-
 <table>
 <tr><th>#</th><th align="left">App</th><th align="left">What It Does</th></tr>
 <tr><td align="right">1</td><td width="1000"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/actual-budget.svg" width="20" height="20" align="top" alt=""> <a href="https://actualbudget.org">Actual Budget</a></td><td width="1000">Budgeting<!-- actualbudget/actual-server --></td></tr>
