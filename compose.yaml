@@ -1,18 +1,18 @@
-# Example compose file. Put it in a folder of its own, with these beside it:
-#   .env      your details (copy .env.example)
-#   config/   the other .yaml files, custom.css and custom.js
-#   images/   the icons folder
+# Copy .env.example to .env, set HOMEPAGE_ALLOWED_HOSTS in it, then run: docker compose up -d
 services:
   homepage:
     image: ghcr.io/gethomepage/homepage:v2.11.0
     container_name: homepage
     env_file: .env
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS:?Copy .env.example to .env and set HOMEPAGE_ALLOWED_HOSTS in it}
     ports:
       - "3000:3000"
     volumes:
       - ./config:/app/config
       - ./images:/app/public/images
-      # The disks in widgets.yaml: change the left side to your own folders
+      - ./icons:/app/public/images/icons:ro
+      # More disks for the menu bar: change the left side to your own folder, and add the disk in config/widgets.yaml
       # - /mnt/data:/data:ro
       # - /mnt/usb:/usb:ro
     restart: unless-stopped

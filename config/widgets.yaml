@@ -1,0 +1,51 @@
+- logo:
+    icon: /images/icons/outline/lion-crest.svg
+    href: https://github.com/LionCityGaming/homelab-map  # any page you like, such as your own network map
+    target: _blank
+- greeting:
+    text_size: 4xl
+    text: Lion City Gaming
+    href: https://gethomepage.dev/
+    target: _blank
+- openmeteo:              # weather, no key needed; also sets the background (custom.js)
+    label: Singapore
+    latitude: 1.35
+    longitude: 103.82
+    units: metric
+    cache: 15
+    format:
+      maximumFractionDigits: 1
+- datetime:              # date capsule (Hub-style)
+    locale: en-sg
+    text_size: xl
+    format:
+      weekday: long
+      day: numeric
+      month: long
+    href: https://calendar.google.com/calendar/u/0/r
+    target: _blank
+- datetime:              # big time (Hub-style)
+    locale: en-sg
+    text_size: 4xl
+    format:
+      hour: 2-digit
+      minute: 2-digit
+      hour12: false
+    href: https://calendar.google.com/calendar/u/0/r
+    target: _blank
+- resources:
+    label: Docker VM
+    disk: /
+    href: https://proxmox.{{HOMEPAGE_VAR_DOMAIN}}
+    target: _blank
+# More disks: remove the # marks, and mount the folders in compose.yaml
+# - resources:
+#     label: NAS Storage
+#     disk: /data
+#     href: https://synology.{{HOMEPAGE_VAR_DOMAIN}}
+#     target: _blank
+# - resources:
+#     label: USB Backup
+#     disk: /usb
+#     href: https://synology.{{HOMEPAGE_VAR_DOMAIN}}
+#     target: _blank

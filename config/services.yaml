@@ -1,5 +1,5 @@
 ---
-# A small start: a few cards in each group. Delete what you don't run, and copy more from services.yaml, which has them all.
+# A small start: a few cards in each group. Delete what you don't run, and copy more from all-cards.yaml.
 # Keep the group names: settings.yaml and custom.js use them. If you delete every card in a group, delete the group too.
 
 # ---------- Home tab ----------

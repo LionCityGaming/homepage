@@ -1,4 +1,5 @@
 ---
+# Every card. Copy the ones you want into config/services.yaml, under the same group.
 # ============================================================
 # HOME - core servers
 # ============================================================

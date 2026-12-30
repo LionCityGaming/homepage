@@ -63,7 +63,7 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## Setup
 
-Copy the files, add the apps you run, fill in your details and start it. The guide takes you through it in six steps.
+Three steps get it running: download it, set your address and start it. Then add your own apps, one at a time.
 
 <a href="SETUP.md"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
 

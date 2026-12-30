@@ -12,7 +12,7 @@
     <td width="2000"><img align="left" src="screenshots/chips/font.svg" width="40" height="48" alt=""><strong>Fonts</strong><br>Apple's San Francisco, and <a href="https://rsms.me/inter/">Inter</a></td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>Weather</strong><br><a href="https://openweathermap.org/">OpenWeatherMap</a></td>
+    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>Weather</strong><br><a href="https://open-meteo.com/">Open-Meteo</a> and <a href="https://openweathermap.org/">OpenWeatherMap</a></td>
     <td width="2000"><img align="left" src="screenshots/chips/gameweek.svg" width="40" height="48" alt=""><strong>Football</strong><br>ESPN and <a href="https://fantasy.premierleague.com/">Fantasy Premier League</a></td>
   </tr>
 </table>

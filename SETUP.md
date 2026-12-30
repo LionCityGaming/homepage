@@ -9,88 +9,73 @@
   <a href="FEATURES.md"><img src="screenshots/buttons/all-features.svg" width="134" height="40" alt="All Features"></a>
 </p>
 
-## Steps
+## Get It Running
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/). Everything is already in the right folder.
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Download the Files</strong><br>Get the <a href="https://github.com/LionCityGaming/homepage/archive/refs/heads/main.zip">ZIP</a>, or run <code>git clone https://github.com/LionCityGaming/homepage.git</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Download It</strong><br>Get the <a href="https://github.com/LionCityGaming/homepage/archive/refs/heads/main.zip">ZIP</a> and unpack it, or run <code>git clone https://github.com/LionCityGaming/homepage.git</code></td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-2-icons.svg" width="40" height="48" alt=""><strong>Arrange the Folders</strong><br>Run the commands under <a href="#folders">Folders</a>, or move the files by hand to match the list there.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-2-fill.svg" width="40" height="48" alt=""><strong>Set Your Address</strong><br>Copy <a href=".env.example"><code>.env.example</code></a> to <code>.env</code>, then fill in its first setting: <code>your-server-ip:3000</code></td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-3-add.svg" width="40" height="48" alt=""><strong>Add What You Run</strong><br>Edit <code>config/services.yaml</code>. Copy more cards into it from the full <a href="services.yaml"><code>services.yaml</code></a>.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-4-fill.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Fill in <code>.env</code> for the cards you use. Only <code>HOMEPAGE_ALLOWED_HOSTS</code> is required.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-5-set.svg" width="40" height="48" alt=""><strong>Set Your Name, Location & Disks</strong><br>In <a href="widgets.yaml"><code>widgets.yaml</code></a> and <a href="settings.yaml"><code>settings.yaml</code></a>. Then mount the disks in <a href="compose.yaml"><code>compose.yaml</code></a>.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-6-start.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>, then open <code>http://your-server:3000</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-3-start.svg" width="40" height="48" alt=""><strong>Start It</strong><br>In that folder, run <code>docker compose up -d</code>, then open <code>http://your-server-ip:3000</code></td>
   </tr>
 </table>
 
-## Folders
+The dashboard opens with sample cards. They stay empty until you fill in their details.
 
-Run these inside the downloaded folder:
+## Make It Yours
 
-```sh
-mkdir -p config images
-cp settings.yaml widgets.yaml bookmarks.yaml custom.css custom.js config/
-cp services-starter.yaml config/services.yaml
-cp -r icons images/
-cp .env.example .env
-```
+Do these in any order, one at a time.
 
-Homepage then uses these. Edit the copies in `config`, not the originals:
+<table>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><strong>Your Apps</strong><br>Edit <a href="config/services.yaml"><code>config/services.yaml</code></a>. Copy more cards into it from <a href="all-cards.yaml"><code>all-cards.yaml</code></a>.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/key.svg" width="40" height="48" alt=""><strong>Logins & Keys</strong><br>Fill them in <code>.env</code>, then run <code>docker compose up -d</code> again.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/menubar.svg" width="40" height="48" alt=""><strong>Name, Weather & Disks</strong><br>All in <a href="config/widgets.yaml"><code>config/widgets.yaml</code></a>. The browser tab's name is in <a href="config/settings.yaml"><code>config/settings.yaml</code></a>.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>Background Photo</strong><br>Save it as <code>images/backgrounds/&lt;image&gt;.jpg</code>, and set that name in <a href="config/settings.yaml"><code>config/settings.yaml</code></a>.</td>
+  </tr>
+</table>
 
-```text
-homepage/
-├── compose.yaml
-├── .env
-├── config/
-│   ├── settings.yaml
-│   ├── services.yaml
-│   ├── widgets.yaml
-│   ├── bookmarks.yaml
-│   ├── custom.css
-│   └── custom.js
-└── images/
-    └── icons/
-```
+Changes in `config` show when you reload the page. After adding pictures, run `docker compose restart`.
 
 > [!NOTE]
 > **Good to Know**
-> - **Weather:** it needs a free [OpenWeatherMap](https://openweathermap.org/) key in `HOMEPAGE_VAR_OPENWEATHERMAP_API_KEY`. To do without one, swap the widget for Homepage's `openmeteo`.
-> - **Links:** they open `https://app.your-domain`, and status checks use `HOMEPAGE_VAR_DOCKER_HOST` with each app's port. Change any that differ from yours in `services.yaml`.
+> - **Links:** they open `https://app.your-domain`, and status checks use `HOMEPAGE_VAR_DOCKER_HOST` with each app's port. Change any that differ from yours.
 > - **Phones:** they show only the Servers and Apps groups, so add your apps there too.
-> - **Names:** deleting cards is safe, but delete a group once it has none left. If you rename or reorder them, update `custom.js` too: it finds cards by group and name, and their hidden widgets by position.
-> - **Background:** no photo is included. Put your own at `images/backgrounds/<image>.jpg`, and set that name under `background` in `settings.yaml`. Restart Homepage after adding any picture.
-> - **Already running Homepage?** Add the `env_file` and `images` lines from [`compose.yaml`](compose.yaml) to your own compose file.
+> - **Names:** deleting cards is safe, but delete a group once it has none left. If you rename or reorder cards, update `custom.js` too: it finds them by group and name, and their hidden widgets by position.
+> - **Already running Homepage?** Back up your `config` folder, copy this one over it, and add the `env_file` line and the two picture lines from [`compose.yaml`](compose.yaml) to your own compose file.
 
 ## Files
 
 <table>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/compose.svg" width="40" height="48" alt=""><a href="compose.yaml"><strong><code>compose.yaml</code></strong></a><br>Starts Homepage</td>
-    <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><a href="services-starter.yaml"><strong><code>services-starter.yaml</code></strong></a><br>A few cards to start with</td>
+    <td width="2000"><img align="left" src="screenshots/chips/key.svg" width="40" height="48" alt=""><a href=".env.example"><strong><code>.env.example</code></strong></a><br>Your address, logins and keys</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/layout.svg" width="40" height="48" alt=""><a href="settings.yaml"><strong><code>settings.yaml</code></strong></a><br>Layout, tabs and theme</td>
-    <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><a href="services.yaml"><strong><code>services.yaml</code></strong></a><br>Every card, to copy from</td>
+    <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><a href="config/services.yaml"><strong><code>config/services.yaml</code></strong></a><br>Your cards and links</td>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><a href="all-cards.yaml"><strong><code>all-cards.yaml</code></strong></a><br>Every card, to copy from</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/menubar.svg" width="40" height="48" alt=""><a href="widgets.yaml"><strong><code>widgets.yaml</code></strong></a><br>The menu bar: weather, date, time, disks</td>
-    <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><a href="custom.css"><strong><code>custom.css</code></strong></a><br>The whole look</td>
+    <td width="2000"><img align="left" src="screenshots/chips/menubar.svg" width="40" height="48" alt=""><a href="config/widgets.yaml"><strong><code>config/widgets.yaml</code></strong></a><br>The menu bar: name, weather, disks</td>
+    <td width="2000"><img align="left" src="screenshots/chips/layout.svg" width="40" height="48" alt=""><a href="config/settings.yaml"><strong><code>config/settings.yaml</code></strong></a><br>Layout, tabs and theme</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/code.svg" width="40" height="48" alt=""><a href="custom.js"><strong><code>custom.js</code></strong></a><br>All the movement, and the phone layout</td>
-    <td width="2000"><img align="left" src="screenshots/chips/key.svg" width="40" height="48" alt=""><a href=".env.example"><strong><code>.env.example</code></strong></a><br>Every variable, with no values</td>
+    <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><a href="config/custom.css"><strong><code>config/custom.css</code></strong></a><br>The whole look</td>
+    <td width="2000"><img align="left" src="screenshots/chips/code.svg" width="40" height="48" alt=""><a href="config/custom.js"><strong><code>config/custom.js</code></strong></a><br>All the movement, and the phone layout</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/icons.svg" width="40" height="48" alt=""><strong><a href="icons/"><code>icons/</code></a></strong><br>The icon set, also as a zip</td>
+    <td width="2000"><img align="left" src="screenshots/chips/icons.svg" width="40" height="48" alt=""><a href="icons/"><strong><code>icons/</code></strong></a><br>The icon set, also as a zip</td>
     <td width="2000"><img align="left" src="screenshots/chips/puzzle.svg" width="40" height="48" alt=""><a href="extras/"><strong><code>extras/</code></strong></a><br>Helpers and matching styles</td>
   </tr>
 </table>

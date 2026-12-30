@@ -1,0 +1,1 @@
+Put your background photo in this folder, and its name in config/settings.yaml.
