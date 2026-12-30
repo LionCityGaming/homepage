@@ -63,7 +63,7 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## Setup
 
-Copy the files, remove the apps you don't run, fill in your details and start it. The guide takes you through it in six steps.
+Copy the files, add the apps you run, fill in your details and start it. The guide takes you through it in six steps.
 
 <a href="SETUP.md"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
 

@@ -14,13 +14,13 @@
 
 # <img src="../screenshots/chips/folders.svg" width="40" height="48" align="absmiddle" alt=""> Folder Buttons
 
-Each group in [`bookmarks.yaml`](../bookmarks.yaml) is a button under the tabs. Swap the sample links for your own.
+Each button is a group of links in your `services.yaml`. Swap the sample links for your own.
 
 To rename, add or remove a group, change it in three places:
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="../screenshots/chips/folders.svg" width="40" height="48" alt=""><strong><code>bookmarks.yaml</code></strong><br>The group and its links</td>
+    <td width="2000"><img align="left" src="../screenshots/chips/folders.svg" width="40" height="48" alt=""><strong><code>services.yaml</code></strong><br>The group and its links</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="../screenshots/chips/layout.svg" width="40" height="48" alt=""><strong><code>settings.yaml</code></strong><br>Its place on the Bookmarks tab</td>

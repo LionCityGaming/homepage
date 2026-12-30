@@ -1,0 +1,279 @@
+---
+# A small start: a few cards in each group. Delete what you don't run, and copy more from services.yaml, which has them all.
+# Keep the group names: settings.yaml and custom.js use them. If you delete every card in a group, delete the group too.
+
+# ---------- Home tab ----------
+- Home:
+    - Proxmox Server:
+        icon: /images/icons/colour/proxmox.svg
+        href: "https://proxmox.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "https://{{HOMEPAGE_VAR_PROXMOX_IP}}:8006"
+        widget:
+          type: proxmox
+          url: "https://{{HOMEPAGE_VAR_PROXMOX_IP}}:8006"
+          username: "{{HOMEPAGE_VAR_PROXMOX_USERNAME}}"
+          password: "{{HOMEPAGE_VAR_PROXMOX_PASSWORD}}"
+
+    - Synology Server:
+        icon: /images/icons/colour/synology-dsm.svg
+        href: "https://synology.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "{{HOMEPAGE_VAR_SYNOLOGY_URL}}"
+        widget:
+          type: diskstation
+          url: "{{HOMEPAGE_VAR_SYNOLOGY_URL}}"
+          username: "{{HOMEPAGE_VAR_SYNOLOGY_USERNAME}}"
+          password: "{{HOMEPAGE_VAR_SYNOLOGY_PASSWORD}}"
+          fields: [uptime, resources.cpu, resources.mem]
+
+    - Plex Media Server:
+        icon: /images/icons/colour/plex.svg
+        id: plex2
+        href: "{{HOMEPAGE_VAR_TAUTULLI_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_TAUTULLI_URL}}"
+        widget:
+          type: tautulli
+          url: "{{HOMEPAGE_VAR_TAUTULLI_URL}}"
+          key: "{{HOMEPAGE_VAR_TAUTULLI_API_KEY}}"
+          showEpisodeNumber: true
+          expandOneStreamToTwoRows: true
+          enableUser: true
+
+# ---------- Applications tab ----------
+- Infrastructure:
+    - Scrutiny:
+        icon: /images/icons/colour/scrutiny.svg
+        href: "https://scrutiny.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Drive Health
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6090"
+        widgets:
+          - type: scrutiny
+            url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6090"
+
+- Networking & Security:
+    - Vaultwarden:
+        icon: /images/icons/colour/vaultwarden.svg
+        href: "https://vaultwarden.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Password Vault
+        siteMonitor: "https://{{HOMEPAGE_VAR_VAULTWARDEN_HOST}}:8000"
+
+- Media Acquisition:
+    - Radarr:
+        icon: /images/icons/colour/radarr.svg
+        href: "https://radarr.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Movie Downloads
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7878"
+        widget:
+          type: radarr
+          url: "{{HOMEPAGE_VAR_RADARR_URL}}"
+          key: "{{HOMEPAGE_VAR_RADARR_API_KEY}}"
+
+    - Sonarr:
+        icon: /images/icons/colour/sonarr-radarr.svg
+        href: "https://sonarr.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: TV Show Downloads
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8989"
+        widget:
+          type: sonarr
+          url: "{{HOMEPAGE_VAR_SONARR_URL}}"
+          key: "{{HOMEPAGE_VAR_SONARR_API_KEY}}"
+
+- Media Tools:
+    - Audiobookshelf:
+        icon: /images/icons/colour/audiobookshelf.svg
+        href: "https://abs.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Audiobooks & Podcasts
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:13378"
+        widget:
+          type: audiobookshelf
+          url: "{{HOMEPAGE_VAR_AUDIOBOOKSHELF_URL}}"
+          key: "{{HOMEPAGE_VAR_AUDIOBOOKSHELF_API_KEY}}"
+          fields: [podcasts, podcastsDuration, books, booksDuration]
+
+- Personal & Productivity:
+    - Immich:
+        icon: /images/icons/colour/immich.svg
+        href: "https://immich.{{HOMEPAGE_VAR_DOMAIN}}/photos"
+        description: Photo & Video Backup
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2283"
+        widget:
+          type: immich
+          url: "{{HOMEPAGE_VAR_IMMICH_URL}}"
+          key: "{{HOMEPAGE_VAR_IMMICH_API_KEY}}"
+          version: 2
+
+- Utilities:
+    - Speedtest Tracker:
+        icon: /images/icons/colour/speedtest-tracker.svg
+        href: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+        description: Internet Speed History
+        siteMonitor: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+        widget:
+          type: speedtest
+          url: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+          version: 2
+          key: "{{HOMEPAGE_VAR_SPEEDTEST_KEY}}"
+          bitratePrecision: 0
+
+# ---------- Calendars tab: upcoming releases, from the Radarr and Sonarr cards above (delete the ones you don't run here too) ----------
+- Upcoming:
+    - Media Releases:
+        icon: /images/icons/colour/prowlarr-radarr.svg
+        id: upcomingtv
+        description: Coming Soon!
+        widget:
+          type: calendar
+          showTime: false
+          maxEvents: 60
+          view: agenda
+          integrations:
+            - type: sonarr
+              service_group: Media Acquisition
+              service_name: Sonarr
+              color: cyan
+            - type: radarr
+              service_group: Media Acquisition
+              service_name: Radarr
+              color: amber
+
+# ---------- Folder buttons: sample links, swap them for your own (group names: see cards/folder-buttons.md) ----------
+- Homelab:
+    - Homepage Docs:
+        icon: /images/icons/colour/homepage.svg
+        href: https://gethomepage.dev/
+        description: Every Setting Explained
+    - GitHub:
+        icon: /images/icons/colour/github.svg
+        href: https://github.com/
+        description: Code & Releases
+
+- Homelab Help:
+    - r/selfhosted:
+        icon: /images/icons/colour/selfhosted.svg
+        href: https://www.reddit.com/r/selfhosted/
+        description: Self-Hosting Community
+    - Proxmox Scripts:
+        icon: /images/icons/colour/proxmox-helper-scripts.svg
+        href: https://community-scripts.org/
+        description: One-Line Installers
+
+- Tools:
+    - Excalidraw:
+        icon: /images/icons/colour/excalidraw.svg
+        href: https://excalidraw.com/
+        description: Quick Diagrams
+    - Photopea:
+        icon: /images/icons/colour/photopea.svg
+        href: https://www.photopea.com/
+        description: Photo Editor
+
+- Reference:
+    - Wikipedia:
+        icon: /images/icons/colour/wikipedia.svg
+        href: https://www.wikipedia.org/
+        description: Encyclopedia
+    - Allrecipes:
+        icon: /images/icons/colour/allrecipes.svg
+        href: https://www.allrecipes.com/
+        description: Recipes
+
+- Work & Admin:
+    - Gmail:
+        icon: /images/icons/colour/gmail.svg
+        href: https://mail.google.com/
+        description: Email
+    - Google Drive:
+        icon: /images/icons/colour/google-drive.svg
+        href: https://drive.google.com/
+        description: Files & Documents
+
+- Social & Media:
+    - YouTube:
+        icon: /images/icons/colour/youtube.svg
+        href: https://www.youtube.com/
+        description: Videos
+    - Reddit:
+        icon: /images/icons/colour/reddit.svg
+        href: https://www.reddit.com/
+        description: Communities
+
+- Shopping:
+    - Amazon:
+        icon: /images/icons/colour/amazon.svg
+        href: https://www.amazon.com/
+        description: Online Shop
+
+- 3D Printing:
+    - MakerWorld:
+        icon: /images/icons/colour/makerworld.svg
+        href: https://makerworld.com/
+        description: 3D Models
+    - Printables:
+        icon: /images/icons/colour/printables.svg
+        href: https://www.printables.com/
+        description: 3D Models
+
+# ---------- Phones: they show only these two groups, so add your apps here too ----------
+- Servers:
+    - Proxmox:
+        icon: /images/icons/colour/proxmox.svg
+        href: "https://proxmox.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "https://{{HOMEPAGE_VAR_PROXMOX_IP}}:8006"
+        widget:
+          type: proxmox
+          url: "https://{{HOMEPAGE_VAR_PROXMOX_IP}}:8006"
+          username: "{{HOMEPAGE_VAR_PROXMOX_USERNAME}}"
+          password: "{{HOMEPAGE_VAR_PROXMOX_PASSWORD}}"
+          fields: [resources.cpu, resources.mem]
+
+    - Synology:
+        icon: /images/icons/colour/synology-dsm.svg
+        href: "https://synology.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "{{HOMEPAGE_VAR_SYNOLOGY_URL}}"
+        widget:
+          type: diskstation
+          url: "{{HOMEPAGE_VAR_SYNOLOGY_URL}}"
+          username: "{{HOMEPAGE_VAR_SYNOLOGY_USERNAME}}"
+          password: "{{HOMEPAGE_VAR_SYNOLOGY_PASSWORD}}"
+          fields: [resources.cpu, resources.mem]
+
+- Apps:
+    - Audiobookshelf:
+        icon: /images/icons/colour/audiobookshelf.svg
+        href: "https://abs.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:13378"
+
+    - Immich:
+        icon: /images/icons/colour/immich.svg
+        href: "https://immich.{{HOMEPAGE_VAR_DOMAIN}}/photos"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:2283"
+
+    - Plex:
+        icon: /images/icons/colour/plex.svg
+        id: plex2
+        href: "{{HOMEPAGE_VAR_PLEX_URL}}"
+        siteMonitor: "{{HOMEPAGE_VAR_TAUTULLI_URL}}"
+
+    - Radarr:
+        icon: /images/icons/colour/radarr.svg
+        href: "https://radarr.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:7878"
+
+    - Scrutiny:
+        icon: /images/icons/colour/scrutiny.svg
+        href: "https://scrutiny.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6090"
+
+    - Sonarr:
+        icon: /images/icons/colour/sonarr-radarr.svg
+        href: "https://sonarr.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8989"
+
+    - Speedtest Tracker:
+        icon: /images/icons/colour/speedtest-tracker.svg
+        href: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "https://speedtest.{{HOMEPAGE_VAR_DOMAIN}}"
+
+    - Vaultwarden:
+        icon: /images/icons/colour/vaultwarden.svg
+        href: "https://vaultwarden.{{HOMEPAGE_VAR_DOMAIN}}"
+        siteMonitor: "https://{{HOMEPAGE_VAR_VAULTWARDEN_HOST}}:8000"

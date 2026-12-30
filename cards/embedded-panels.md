@@ -14,7 +14,7 @@
 
 # <img src="../screenshots/chips/embed.svg" width="40" height="48" align="absmiddle" alt=""> Embedded Panels
 
-Six cards show another page inside Homepage: five Home Assistant dashboards and [Glance](https://github.com/glanceapp/glance) for the news. Build your own, then put each page's full address in `.env`. Delete the cards you don't use from `services.yaml`.
+Six cards show another page inside Homepage: five Home Assistant dashboards and [Glance](https://github.com/glanceapp/glance) for the news. Build your own pages, copy the cards you want from the full [`services.yaml`](../services.yaml), and put each page's full address in `.env`.
 
 <table>
   <tr>
