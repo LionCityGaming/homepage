@@ -152,10 +152,10 @@ Phones get their own compact layout automatically, with no separate app or addre
 
 - [Homepage](https://github.com/gethomepage/homepage) by the gethomepage team
 - Fonts: Apple's San Francisco (the system font on Apple devices) and [Inter](https://rsms.me/inter/) from Google Fonts everywhere else
-- Icons: redrawn as outlines from [selfh.st icons](https://selfh.st/icons/), [Simple Icons](https://simpleicons.org/) and the apps' own logos, with [Material Design Icons](https://pictogrammers.com/library/mdi/) and a [Lucide](https://lucide.dev/) wrench. The logos and names belong to their owners
+- Icons: redrawn as outlines from [selfh.st icons](https://selfh.st/icons/) (used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed), [Simple Icons](https://simpleicons.org/) and the apps' own logos, with [Material Design Icons](https://pictogrammers.com/library/mdi/) and a [Lucide](https://lucide.dev/) wrench. The logos and names belong to their owners
 - The gold lion is the Lion City Gaming logo
 - Weather: [OpenWeatherMap](https://openweathermap.org/)
 - Scores and club badges: ESPN's public scoreboard
 - Gameweeks: [Fantasy Premier League](https://fantasy.premierleague.com/)
 
-MIT for the configuration, styles and scripts. Use it, change it, share it. The app logos in `icons/` remain their owners' trademarks.
+[MIT](LICENSE) for the configuration, styles and scripts. Use it, change it, share it. The [icons](icons/README.md#license) have their own terms, and the app logos remain their owners' trademarks.
