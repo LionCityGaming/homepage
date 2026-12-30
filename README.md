@@ -18,9 +18,11 @@
 
 [Everything it does](CONFIGURATION.md#everything-it-does)
 
-## Screenshots
+## Video Tour
 
 https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
+
+## Screenshots
 
 ![The Applications tab](screenshots/applications.webp)
 
