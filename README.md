@@ -63,4 +63,6 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## License & Credits
 
-Free to use, change and share under the [MIT license](LICENSE). The icons, fonts and data come from the projects listed in the [credits](CONFIGURATION.md#credits).
+Free to use, change and share under the [MIT license](LICENSE).
+
+The icons, fonts and data come from the projects listed in the [credits](CONFIGURATION.md#credits).
