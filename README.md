@@ -24,15 +24,15 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ![The Applications tab](screenshots/applications.webp)
 
-![The Calendars tab](screenshots/calendars.webp)
-
-![The menu bar with sample Live Activities](screenshots/menu-bar.webp)
-
 ![The phone view, top to bottom](screenshots/phones.webp)
 
 <details>
 <summary><strong>More Screenshots</strong></summary>
 <br>
+
+![The Calendars tab](screenshots/calendars.webp)
+
+![The menu bar with sample Live Activities](screenshots/menu-bar.webp)
 
 ![Every section folded](screenshots/applications-folded.webp)
 
