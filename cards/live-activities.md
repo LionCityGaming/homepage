@@ -18,7 +18,7 @@ Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Ho
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="../screenshots/chips/app-home-assistant.svg" width="40" height="96" alt=""><strong>Home Assistant</strong><br>Four hidden widgets on the card list what to watch: washer, doors, gate, blinds, sun, vacuum,<br>Spotify and calendars. Rename the entities to yours. A widget returns at most four readings,<br>and Spotify accounts are named <code>Spotify &lt;name&gt;</code>.</td>
+    <td width="2000"><img align="left" src="../screenshots/chips/app-home-assistant.svg" width="40" height="96" alt=""><strong>Home Assistant</strong><br>Four hidden widgets on the card list what to watch: washer, doors, gate, blinds, sun, vacuum,<br>Spotify and calendars. Use your own entities, but keep the labels.<br>A widget returns four readings at most, and Spotify accounts are named <code>Spotify &lt;name&gt;</code>.</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="../screenshots/chips/app-komodo.svg" width="40" height="72" alt=""><strong>Komodo</strong><br>Two hidden widgets list every stack and container, so a box can say which one is down.<br>Keep <code>params: {limit: 0}</code>, or Komodo only answers with the first 50.</td>
@@ -27,3 +27,9 @@ Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Ho
     <td width="2000"><img align="left" src="../screenshots/chips/gameweek.svg" width="40" height="48" alt=""><strong>Football</strong><br>Set your team in <code>LIVE_TEAM</code>. Scores and club badges come from ESPN.</td>
   </tr>
 </table>
+
+What the Home Assistant boxes expect:
+
+- **Doors and gate:** `on` means open or unlocked.
+- **Washer:** `Not Run` hides the box, and any state with `Completed` in it shows Washer Done.
+- **Blinds:** shown when they are open after sunset.

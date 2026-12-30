@@ -14,7 +14,29 @@
 
 # <img src="../screenshots/chips/app-home-assistant.svg" width="40" height="48" align="absmiddle" alt=""> Home Assistant
 
-All six figures are template helpers: Lights On, Aircons On, Fans On, People Home, Server Cost and HA Updates.
+The card shows six readings. `zone.home` is built in; make the other five as template sensor helpers with these names, or put your own names in `services.yaml`.
+
+<table>
+  <tr>
+    <td width="2000"><strong>Lights On</strong><br><code>sensor.lights_on</code></td>
+    <td width="2000"><strong>Aircons On</strong><br><code>sensor.aircons_on</code></td>
+    <td width="2000"><strong>Fans On</strong><br><code>sensor.fans_on</code></td>
+  </tr>
+  <tr>
+    <td width="2000"><strong>People Home</strong><br><code>zone.home</code></td>
+    <td width="2000"><strong>Server Cost</strong><br><code>sensor.server_cost_monthly</code></td>
+    <td width="2000"><strong>HA Updates</strong><br><code>sensor.ha_updates</code></td>
+  </tr>
+</table>
+
+Lights On, Aircons On, Fans On and HA Updates each count what is on or waiting, one helper per line. Light groups count as lights too:
+
+```jinja
+{{ states.light | selectattr('state', 'eq', 'on') | list | count }}
+{{ states.climate | rejectattr('state', 'in', ['off', 'unavailable', 'unknown']) | list | count }}
+{{ states.fan | selectattr('state', 'eq', 'on') | list | count }}
+{{ states.update | selectattr('state', 'eq', 'on') | list | count }}
+```
 
 Server Cost is the monthly cost of the servers' power. It needs a Statistics helper (`sensor.server_power_24h_average`, the mean of your power sensor over 24 hours) and your tariff in `input_number.electricity_tariff`:
 
@@ -24,8 +46,4 @@ Server Cost is the monthly cost of the servers' power. It needs a Statistics hel
 {{ (w / 1000 * 24 * 30 * t) | round(2) if w is not none and t is not none else none }}
 ```
 
-HA Updates counts the updates waiting:
-
-```jinja
-{{ states.update | selectattr('state', 'eq', 'on') | list | count }}
-```
+The background follows `weather.openweathermap`, read by a hidden widget on this card. Change it to your own weather entity. Without it, the background follows the weather in the menu bar.
