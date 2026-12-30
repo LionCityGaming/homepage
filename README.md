@@ -28,47 +28,28 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ![The Applications tab](screenshots/applications.webp)
 
-**On Phones**
-
-![The phone view, top to bottom](screenshots/phones.webp)
-
-<details>
-<summary><strong>More Screenshots</strong></summary>
-<br>
-
-**Calendars**
-
-![The Calendars tab](screenshots/calendars.webp)
-
 **Menu Bar & Live Activities**
 
 ![The menu bar with sample Live Activities](screenshots/menu-bar.webp)
 
-**Applications, Folded**
-
-![Every section folded](screenshots/applications-folded.webp)
-
-**Bookmark Folders**
-
-![A bookmark folder open](screenshots/folders.webp)
-
-**Gameweek Results**
-
-![This gameweek's matches](screenshots/gameweek.webp)
-
-**Home on a Clear Night**
-
-![A clear night](screenshots/night.webp)
-
-**Notification Banners**
-
-![Notification banners](screenshots/notifications.webp)
-
-**Icon Set**
-
-![All the icons](screenshots/icons.webp)
-
-</details>
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="screenshots/phones.webp"><img src="screenshots/small/phones.webp" alt="On Phones"></a><br><strong>On Phones</strong></td>
+    <td width="50%" align="center"><a href="screenshots/calendars.webp"><img src="screenshots/small/calendars.webp" alt="Calendars"></a><br><strong>Calendars</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="screenshots/folders.webp"><img src="screenshots/small/folders.webp" alt="Bookmark Folders"></a><br><strong>Bookmark Folders</strong></td>
+    <td width="50%" align="center"><a href="screenshots/gameweek.webp"><img src="screenshots/small/gameweek.webp" alt="Gameweek Results"></a><br><strong>Gameweek Results</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="screenshots/night.webp"><img src="screenshots/small/night.webp" alt="Home on a Clear Night"></a><br><strong>Home on a Clear Night</strong></td>
+    <td width="50%" align="center"><a href="screenshots/applications-folded.webp"><img src="screenshots/small/applications-folded.webp" alt="Applications, Folded"></a><br><strong>Applications, Folded</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="screenshots/notifications.webp"><img src="screenshots/small/notifications.webp" alt="Notification Banners"></a><br><strong>Notification Banners</strong></td>
+    <td width="50%" align="center"><a href="screenshots/icons.webp"><img src="screenshots/small/icons.webp" alt="Icon Set"></a><br><strong>Icon Set</strong></td>
+  </tr>
+</table>
 
 ## Setup
 
