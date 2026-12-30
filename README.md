@@ -9,6 +9,8 @@
   <a href="https://github.com/LionCityGaming/homepage/commits/main"><img src="https://img.shields.io/github/last-commit/LionCityGaming/homepage?style=flat-square&color=bf5af2" alt="Last Commit"></a>
 </p>
 
+<p align="center">My setup for <a href="https://gethomepage.dev/">Homepage</a>, the self-hosted dashboard, ready to copy and make your own.</p>
+
 <table>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/glass.svg" width="40" height="48" alt=""><strong>Liquid Glass</strong><br>Clear cards in the style of macOS 26</td>
@@ -61,23 +63,7 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## Setup
 
-<table>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>Put <a href="compose.yaml"><code>compose.yaml</code></a> in a new folder, and the <a href="SETUP.md#files">config files</a> in a <code>config</code> folder inside it.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-2-icons.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Copy the whole <a href="icons/"><code>icons</code></a> folder into an <code>images</code> folder beside <code>compose.yaml</code>.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-3-fill.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <a href=".env.example"><code>.env.example</code></a> to <code>.env</code> and fill it in. Only <code>HOMEPAGE_ALLOWED_HOSTS</code> is required.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-4-remove.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <a href="services.yaml"><code>services.yaml</code></a>.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-5-start.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
-  </tr>
-</table>
+Copy the files, remove the apps you don't run, fill in your details and start it. The guide takes you through it in six steps.
 
 <a href="SETUP.md"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
 

@@ -13,24 +13,52 @@
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>Put <a href="compose.yaml"><code>compose.yaml</code></a> in a new folder, and the <a href="#files">config files</a> in a <code>config</code> folder inside it.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Download the Files</strong><br>Get the <a href="https://github.com/LionCityGaming/homepage/archive/refs/heads/main.zip">ZIP</a>, or run <code>git clone https://github.com/LionCityGaming/homepage.git</code>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-2-fill.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <a href=".env.example"><code>.env.example</code></a> to <code>.env</code> and fill it in. Only <code>HOMEPAGE_ALLOWED_HOSTS</code> is required.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-2-icons.svg" width="40" height="48" alt=""><strong>Arrange the Folders</strong><br>Run the commands under <a href="#folders">Folders</a>, or move the files by hand to match the list there.</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/step-3-remove.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <a href="services.yaml"><code>services.yaml</code></a>, and empty groups from <a href="settings.yaml"><code>settings.yaml</code></a>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-4-set.svg" width="40" height="48" alt=""><strong>Set Your Name, Location & Disks</strong><br>In <a href="widgets.yaml"><code>widgets.yaml</code></a> and <a href="settings.yaml"><code>settings.yaml</code></a>. Then mount the disks in <a href="compose.yaml"><code>compose.yaml</code></a>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-4-fill.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Fill in <code>.env</code> for the cards you kept. Only <code>HOMEPAGE_ALLOWED_HOSTS</code> is required.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-5-icons.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Copy the whole <a href="icons/"><code>icons</code></a> folder into an <code>images</code> folder beside <code>compose.yaml</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-5-set.svg" width="40" height="48" alt=""><strong>Set Your Name, Location & Disks</strong><br>In <a href="widgets.yaml"><code>widgets.yaml</code></a> and <a href="settings.yaml"><code>settings.yaml</code></a>. Then mount the disks in <a href="compose.yaml"><code>compose.yaml</code></a>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-6-start.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-6-start.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>, then open <code>http://your-server:3000</code>.</td>
   </tr>
 </table>
+
+## Folders
+
+Run these inside the downloaded folder:
+
+```sh
+mkdir -p config images
+cp settings.yaml services.yaml widgets.yaml bookmarks.yaml custom.css custom.js config/
+cp -r icons images/
+cp .env.example .env
+```
+
+Homepage then uses these. Edit the copies in `config`, not the originals:
+
+```text
+homepage/
+├── compose.yaml
+├── .env
+├── config/
+│   ├── settings.yaml
+│   ├── services.yaml
+│   ├── widgets.yaml
+│   ├── bookmarks.yaml
+│   ├── custom.css
+│   └── custom.js
+└── images/
+    └── icons/
+```
 
 > [!NOTE]
 > **Good to Know**
