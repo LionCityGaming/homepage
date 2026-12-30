@@ -20,9 +20,9 @@
   function tabs() {
     if (PHONE.matches && activeTab() !== "mobile") document.getElementById("Mobile-tab")?.click();
     // an address with ?something and no #tab (the ?mood= and ?dock= previews) opens with no tab selected and an
-    // empty page; open the first tab then (15/10/2026)
+    // empty page; open the first tab then
     else if (!PHONE.matches && !activeTab()) document.querySelector('#myTab [role="tab"]')?.click();
-    // the Bookmarks tab is hidden since its links moved into the folder buttons (15/10/2026): an old #bookmarks
+    // the Bookmarks tab is hidden since its links moved into the folder buttons: an old #bookmarks
     // address goes to Home (add ?dock=0 to see the old tab again)
     else if (!PHONE.matches && activeTab() === "bookmarks" && PARAMS.get("dock") !== "0") document.getElementById("Home-tab")?.click();
     setData(root, "tab", activeTab());
@@ -85,13 +85,13 @@
       const rgb = pct > 90 ? "255, 69, 58" : pct > 75 ? "255, 159, 10" : disk[2];  // red above 90 %, amber above 75 %
       if (w.style.getPropertyValue("--bar-rgb") !== rgb) w.style.setProperty("--bar-rgb", rgb);
       setData(w, "disk", disk[1]);
-      // the name line is hidden (custom.css, 17/10/2026: the icons say which drive it is); it stays as the hover tooltip
+      // the name line is hidden (custom.css: the icons say which drive it is); it stays as the hover tooltip
       const name = w.querySelector(":scope > div:last-child")?.textContent.trim();
       if (name && w.title !== name) w.title = name;
     });
   }
 
-  // Plex card with nothing playing: Homepage's placeholder second row shows a lone "-"; custom.css hides it (16/12/2026)
+  // Plex card with nothing playing: Homepage's placeholder second row shows a lone "-"; custom.css hides it
   function plexDash() {
     document.querySelectorAll('li.service[data-name="Plex Media Server"] .service-card span').forEach((s) => {
       if (s.textContent.trim() === "-") setData(s, "emptyDash", "1");
@@ -123,7 +123,7 @@
     fxLayer();
   }
 
-  /* weather mood from Home Assistant's weather.openweathermap, the same reading the Nest Hubs use (15/10/2026).
+  /* weather mood from Home Assistant's weather.openweathermap, the same reading the Nest Hubs use.
      Homepage's own OpenWeatherMap widget asks a different OWM service and caches it, so it can disagree (it said
      "scattered clouds" while HA said rainy). The HA state arrives through the Home Assistant tile's third widget,
      which custom.css hides; if that fails, weather() falls back to the widget's text */
@@ -146,9 +146,8 @@
       }).catch(() => { haMood = haCond = haTemp = null; });
   }
 
-  /* top-bar weather from Home Assistant too (15/10/2026, user: "the weather on the top bar is always different from
-     ha"): the widget keeps its place and look, but its temperature, condition and icon are HA's. Whole degrees, like
-     HA's weather card (clock-weather-card show_decimal: false) and the Nest Hubs ("30°C"; user 15/10/2026); condition in Title Case; icon = the Material Design weather icon HA itself uses, drawn
+  /* top-bar weather from Home Assistant too: the widget keeps its place and look, but its temperature, condition and icon are HA's. Whole degrees, like
+     HA's weather card (clock-weather-card show_decimal: false) and the Nest Hubs ("30°C"); condition in Title Case; icon = the Material Design weather icon HA itself uses, drawn
      white over the widget's own (custom.css .hp-weather[data-ha-icon]). If HA can't be read, the widget is left as is */
   const HA_LABEL = {
     sunny: "Sunny", "clear-night": "Clear", partlycloudy: "Partly Cloudy", cloudy: "Cloudy", fog: "Fog", rainy: "Rainy",
@@ -172,7 +171,7 @@
     setData(w, "haIcon", icon);
   }
 
-  /* the three extra moods (15/10/2026, from the Nest Hub dashboards): stars on clear nights, drifting soft clouds
+  /* the three extra moods: stars on clear nights, drifting soft clouds
      (partly cloudy, cloudy and rain), a warm sun glow on clear days. One layer inside #background, so it sits
      behind the glass and drifts with the wallpaper; looks and timings are in custom.css */
   const FX_HTML = '<div id="hp-fx" aria-hidden="true"><i class="fx-sun"></i><i class="fx-stars fx-a"></i>' +
@@ -184,7 +183,7 @@
     rainLayer();
   }
 
-  /* rain drops (15/10/2026): built only while it rains or storms, removed after, so dry days cost nothing. The same
+  /* rain drops: built only while it rains or storms, removed after, so dry days cost nothing. The same
      drops every time (fixed seed); looks in custom.css (#hp-rain). 140 drops: the first 100 for rain, all 140 in a storm */
   function rainLayer() {
     const wet = root.dataset.weather === "rain" || root.dataset.weather === "storm";
@@ -210,7 +209,7 @@
     setData(root, "sky", preview()[1] || (h >= 22 || h < 5 ? "night" : h < 8 ? "dawn" : h < 17 ? "day" : "dusk"));
   }
 
-  /* mood preview (15/10/2026): add ?mood=clear|partly|cloudy|rain|storm (optionally &sky=day|night|dawn|dusk) to the
+  /* mood preview: add ?mood=clear|partly|cloudy|rain|storm (optionally &sky=day|night|dawn|dusk) to the
      Homepage address to see that mood now, or ?mood=cycle to step through all eight looks every 12 s with a caption.
      Without the parameter nothing changes */
   const PARAMS = new URLSearchParams(location.search);
@@ -353,8 +352,7 @@
 
   /* ---------- phones: an app tile's name shrinks until it fits its tile (12px down to 9px), so long
      names ("Audiobookshelf", "Free Games Claimer") show whole instead of ending in "..." ---------- */
-  /* ---------- money: "SGD 83.43" -> "$83.43" in widget figures (Wallos; Homepage prints the ISO code); plain "$"
-     everywhere since 08/10/2026 (was "S$", 07/10/2026) ---------- */
+  /* ---------- money: "SGD 83.43" -> "$83.43" in widget figures (Wallos; Homepage prints the ISO code); plain "$" everywhere ---------- */
   function currency() {
     document.querySelectorAll("li.service .service-block *").forEach((el) => {
       if (el.children.length) return;
@@ -369,7 +367,7 @@
       if (!name.clientWidth || (name.dataset.fitText === name.textContent && name.dataset.fitRoom === room)) return;  // hidden, or already fitted
       name.style.removeProperty("font-size");  // the phone CSS sets 12px !important, so the fitted size is !important too
       // measured on the text itself, with 4 px clear each side: a name exactly as wide as its tile (Channel Manager)
-      // read as spilling over the tile's edge (16/10/2026)
+      // read as spilling over the tile's edge
       const range = document.createRange();
       range.selectNodeContents(name);
       const textW = () => range.getBoundingClientRect().width;
@@ -385,7 +383,7 @@
      cards that fit are left alone ---------- */
   const FIT_MIN = 0.88;  // below this the figures read as too small next to the cards that fit
 
-  /* ---------- long card figures glide (16/10/2026, user): the Gotify card's Latest Message (was two lines) stays on
+  /* ---------- long card figures glide: the Gotify card's Latest Message stays on
      one line and, when too long, glides back and forth with a soft fade at
      the edge, like the Live Activity boxes (custom.css .hp-glide). The text node stays where Homepage put it:
      the glide is a text-indent animation, so Homepage can keep updating the value ---------- */
@@ -403,7 +401,7 @@
       v.classList.remove("hp-glide-on");
       const over = v.scrollWidth - v.clientWidth;
       if (over > 2) {
-        // past the end by the fade's width (the right 12%, custom.css), so the last letter stops clear of it (user 17/10/2026)
+        // past the end by the fade's width (the right 12%, custom.css), so the last letter stops clear of it
         v.style.setProperty("--shift", -(over + Math.ceil(v.clientWidth * 0.12)) + "px");
         v.style.setProperty("--glide", Math.max(2, over / 30).toFixed(1) + "s");  // about 30 px a second, like the Live Activities
         v.classList.add("hp-glide-on");
@@ -411,7 +409,7 @@
     }));
   }
 
-  /* ---------- top bar right box (17/10/2026): one glass shape behind the weather, date and time, drawn by
+  /* ---------- top bar right box: one glass shape behind the weather, date and time, drawn by
      #information-widgets-right::before from the weather's left edge (custom.css); this keeps that edge current as the
      Live Activities come and go or the window changes size ---------- */
   let rightBoxWatch = null;
@@ -465,16 +463,16 @@
   }
 
   /* ---------- Gotify card, Latest box: CrowdSec alerts arrive as "🚨 crowdsecurity/http-wordpress-scan";
-     show just "http-wordpress-scan" (08/10/2026) ---------- */
+     show just "http-wordpress-scan" ---------- */
   function gotifyLatest() {
     const card = document.querySelector('li.service[data-name="Gotify"]');
     if (!card) return;
-    const units = { second: "sec", minute: "min", hour: "hr" };  // "hr" and "min" everywhere (user 15/10/2026); days and longer stay whole words
+    const units = { second: "sec", minute: "min", hour: "hr" };  // "hr" and "min" everywhere; days and longer stay whole words
     card.querySelectorAll(".service-block-value").forEach((el) => {
       // edit the text node itself so React can still update it on the next refresh
       el.childNodes.forEach((n) => {
         if (n.nodeType !== 3) return;
-        // "12 minutes ago" -> "12 min" (the label says "Last Received"; 10/10/2026, "ago" dropped 15/10/2026)
+        // "12 minutes ago" -> "12 min" (the label says "Last Received")
         const short = n.nodeValue.replace(/^\s*🚨\s*crowdsecurity\//, "")
           .replace(/\b(\d+) (second|minute|hour)s? ago\b/, (m, num, u) => num + " " + units[u])
           .replace(/\b(\d+) (day|week|month|year)(s?) ago\b/, "$1 $2$3");
@@ -483,12 +481,12 @@
     });
   }
 
-  /* ---------- Gotify card "Received" (10/10/2026): Homepage only redraws a box when its data changes, so
+  /* ---------- Gotify card "Received": Homepage only redraws a box when its data changes, so
      "3 min ago" froze between messages. Worked out here instead, from the count file (written every 15 s by
      extras/gotify-count.sh on the Docker host), re-read every 15 s ---------- */
   let gotifyDate = null;
   function gotifyAgo(ms) {
-    // no "ago": the labels already say it ("Last Received", "Last Reading"); user 15/10/2026
+    // no "ago": the labels already say it ("Last Received", "Last Reading")
     const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
     if (s < 60) return "Now";
     const m = Math.floor(s / 60);
@@ -516,9 +514,9 @@
     }).catch(() => {});
   }
 
-  /* ---------- Scrutiny card "Last Reading" (15/10/2026): readings come once a day, so Homepage's own
+  /* ---------- Scrutiny card "Last Reading": readings come once a day, so Homepage's own
      "46 minutes ago" would freeze for hours on an open page. Worked out here like Gotify's Received, in the
-     same short style ("45 min", no "ago" since 15/10/2026), from the widget's own data via Homepage's proxy, re-read every 60 s ---------- */
+     same short style ("45 min", no "ago"), from the widget's own data via Homepage's proxy, re-read every 60 s ---------- */
   let scrutinyDate = null, scrutinyHot = null, scrutinyHours = null;
   function scrutinyReading() {
     if (scrutinyDate === null) return;
@@ -534,7 +532,7 @@
     if (scrutinyHot !== null) set("Hottest Drive", scrutinyHot + " °C");
     if (scrutinyHours !== null) set("Oldest Drive", scrutinyHours.toLocaleString("en") + " hr");
   }
-  /* all drives (15/10/2026): Proxmox NVMe + the NAS's four; archived drives left out like the widget's counts */
+  /* all drives: Proxmox NVMe + the NAS's four; archived drives left out like the widget's counts */
   let scrutinyAsked = false;  // a read is under way (the card can appear many times a second while the page builds)
   function scrutinyPoll() {
     if (!document.querySelector('li.service[data-name="Scrutiny"]') || scrutinyAsked) return;
@@ -553,7 +551,7 @@
       }).catch(() => {}).finally(() => { scrutinyAsked = false; });
   }
 
-  /* ---------- Technitium cards: the widget writes "58 (0.02%)"; show just the count (08/10/2026) ---------- */
+  /* ---------- Technitium cards: the widget writes "58 (0.02%)"; show just the count ---------- */
   function technitiumCounts() {
     document.querySelectorAll('li.service[data-name^="Technitium"] .service-block-value').forEach((el) => {
       el.childNodes.forEach((n) => {
@@ -564,7 +562,7 @@
     });
   }
 
-  /* ---------- figures the user prefers plain (08/10/2026): Komodo and Proxmox write "running / total"
+  /* ---------- plain figures: Komodo and Proxmox write "running / total"
      ("49 / 49") and Seerr "open / all" issues ("0 / 0"), shown as just the first number (problems show in
      Komodo's Down/Unhealthy row);
      nzbfast's idle "0:00:00" Time Left shows as "–"; Audiobookshelf's two "Duration" labels say which, in hours; Immich storage in GB.
@@ -584,7 +582,7 @@
     return Math.round((+m[1] || 0) * 24 + (+m[2] || 0) + (+m[3] || 0) / 60).toLocaleString("en") + " hr";
   }
 
-  /* UniFi card (15/10/2026, user): WAN "UP" -> "Up", and Uptime in whole hours ("58 hr") instead of "2.4 Days". The
+  /* UniFi card: WAN "UP" -> "Up", and Uptime in whole hours ("58 hr") instead of "2.4 Days". The
      exact uptime (seconds) comes from the UniFi data the widget itself reads (gw_system-stats), so the hours are not
      rounded from a tenth of a day; until it arrives, the widget's days are converted */
   let unifiUptime = null;  // [seconds, when read]
@@ -601,10 +599,10 @@
         if (up !== null && !isNaN(up)) { unifiUptime = [up, Date.now()]; unifiFigures(); }
       }).catch(() => {});
   }
-  /* Synology Server uptime in hours like UniFi (15/10/2026): "4 Days" -> "109 hr", from the widget's own
+  /* Synology Server uptime in hours like UniFi: "4 Days" -> "109 hr", from the widget's own
      system_info (up_time "108:33:48"), re-read every minute */
   let synoUptime = null;  // [seconds, when read]
-  /* trend lines (16/10/2026): the last 24 hours of CPU and memory as a faint line along the bottom of those figures
+  /* trend lines: the last 24 hours of CPU and memory as a faint line along the bottom of those figures
      on the Home tab's server cards, like the small charts in macOS's Activity Monitor widgets. The readings come from
      the beszel-summary helper's /history (Beszel's 20-minute readings, 72 a day) through the hidden third widget on the
      Beszel card, read every 10 minutes. Each line is a small SVG set as the figure block's background through a CSS
@@ -679,7 +677,7 @@
   function runningOnly() {
     document.querySelectorAll('li.service:is([data-name="Komodo"], [data-name="Proxmox Server"], [data-name="Seerr"], [data-name="Beszel"]) .service-block-value')
       .forEach((el) => editText(el, (t) => t.replace(/^\s*([\d,]+)\s*\/\s*[\d,]+\s*$/, "$1")));
-    // Beszel: "13.52%" -> "14%", whole percentages like the other cards (user, 15/10/2026)
+    // Beszel: "13.52%" -> "14%", whole percentages like the other cards
     document.querySelectorAll('li.service[data-name="Beszel"] .service-block-value')
       .forEach((el) => editText(el, (t) => t.replace(/^\s*(\d+(?:\.\d+)?)\s*%\s*$/, (m, n) => Math.round(+n) + "%")));
     document.querySelectorAll('li.service[data-name="nzbfast"] .service-block-value')
@@ -691,14 +689,14 @@
       const kind = { Podcasts: "Podcast Length", Books: "Book Length" }[prev.textContent.trim()];
       if (!kind) return;
       editText(label, (t) => (t.trim() === "Duration" ? kind : t));
-      // "1d3h" -> "27 hr": whole hours read better than days + hours (user, 08/10/2026)
+      // "1d3h" -> "27 hr": whole hours read better than days + hours
       const value = b.querySelector(".service-block-value");
       if (value) editText(value, toHours);
     });
     // Home Assistant card: HA states are lower case ("locked", "docked"); show them in Title Case like the rest
     document.querySelectorAll('li.service[data-name="Home Assistant"] .service-block-value')
       .forEach((el) => editText(el, (t) => t.replace(/^(\s*)([a-z])/, (m, s, c) => s + c.toUpperCase())));
-    // Server Cost always with two decimals ("$16.7/mo" -> "$16.70/mo": Home Assistant stores 16.70 as 16.7; user 16/10/2026)
+    // Server Cost always with two decimals ("$16.7/mo" -> "$16.70/mo": Home Assistant stores 16.70 as 16.7)
     document.querySelectorAll('li.service[data-name="Home Assistant"] .service-block').forEach((b) => {
       if ((b.querySelector(".service-block-label")?.textContent || "").trim() !== "Server Cost") return;
       const value = b.querySelector(".service-block-value");
@@ -714,7 +712,7 @@
     }));
   }
 
-  /* ---------- "All Stats" switch and section folds (08/10/2026): an iOS-style switch at the end of the
+  /* ---------- "All Stats" switch and section folds: an iOS-style switch at the end of the
      Infrastructure heading is on while every section shows its figures, and folds or opens them all at once;
      clicking a section's heading (chevron) folds just that section. Infrastructure always keeps its figures.
      Folded sections are remembered in this browser. Desktop only (phones have their own layout) ---------- */
@@ -792,7 +790,7 @@
     applyFolds(readFolded());
   }
 
-  /* ---------- phone Apps fold (17/12/2026, user): tap the Apps heading (chevron) to fold or open the app tiles
+  /* ---------- phone Apps fold: tap the Apps heading (chevron) to fold or open the app tiles
      on the Mobile tab; remembered in this browser ---------- */
   const APPS_KEY = "homepage-apps-folded";  // "1" while folded
   function appsFold() {
@@ -822,7 +820,7 @@
     setAttr(head.querySelector(".apps-fold"), "aria-expanded", String(!folded));
   }
 
-  /* ---------- notification banners (15/10/2026, Apple touches): a new Gotify message slides in at the top
+  /* ---------- notification banners: a new Gotify message slides in at the top
      right like a macOS banner. Read every 15 s from the Gotify card's own widget through Homepage's proxy, so
      it works on every tab. The first read only notes the newest message; priority 0-3 stays quiet (as on the
      phone); 8 and up stays until closed. Click opens Gotify. ?note=test shows a sample banner.
@@ -886,14 +884,14 @@
       }).catch(() => {});
   }
 
-  /* ---------- the lion opens the network map (30/12/2026): a new ?v= on every click, so the browser never shows an old
+  /* ---------- the lion opens the network map: a new ?v= on every click, so the browser never shows an old
      copy it kept (the picture's address stays the same when the map changes) ---------- */
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a.information-widget-logo");
     if (a) a.href = a.href.split("?")[0] + "?v=" + Date.now();
   }, true);
 
-  /* ---------- folder buttons (30/12/2026, user; a macOS Dock from 15/10/2026 until then): the Bookmarks tab's groups as a
+  /* ---------- folder buttons: the Bookmarks tab's groups as a
      row of named buttons just below the navigation bar, desktop only; ?dock=0 hides them and brings the Bookmarks tab
      back. A click opens a frosted grid of that group's links (a Stack) below the button; Esc, a click elsewhere or
      scrolling closes it. The groups are read live from Homepage (/api/services), so they always match services.yaml;
@@ -997,7 +995,7 @@
     document.getElementById("inner_wrapper")?.addEventListener("scroll", closeStack, { passive: true });  // an open Stack stays put while its button scrolls away
   }
 
-  /* ---------- sliding tab pill (15/10/2026, Apple touches): the grey "open tab" pill slides to the next tab with a
+  /* ---------- sliding tab pill: the grey "open tab" pill slides to the next tab with a
      spring, like an iOS / macOS segmented control, instead of jumping. One extra element at the end of the tab list;
      made again if Homepage ever redraws the list. Desktop only (phones have no tab bar) ---------- */
   let pillTarget = null, pillUntil = 0;  // the tab just pressed: Homepage marks it selected a moment later
@@ -1033,7 +1031,7 @@
     if (!root.dataset.pill) requestAnimationFrame(() => requestAnimationFrame(() => { root.dataset.pill = "1"; }));  // no slide on first paint
   }
 
-  /* ---------- Live Activities (16/10/2026, desktop; ?live=0 hides them, ?live=demo shows sample data): glass boxes in the
+  /* ---------- Live Activities (?live=0 hides them, ?live=demo shows sample data): glass boxes in the
      top bar just before the weather, there only while something is happening (two lines, the main part over the
      detail: custom.css). Built to grow: each source below reads its data (through Homepage's own proxy, so no keys reach
      the page; ESPN's public scoreboard directly) and returns items; add a source by adding a block to LIVE_SOURCES.
@@ -1078,10 +1076,10 @@
       const out = [];
       if (/^on$/i.test(v("Front Door"))) out.push(pill({ group: "warn", icon: MDI("door-open"), mono: true, tone: "warn", text: "Front Door Open", tip: "The front door is open" }));
       if (/^on$/i.test(v("Gate"))) out.push(pill({ group: "warn", icon: MDI("gate-open"), mono: true, tone: "warn", text: "Gate Unlocked", tip: "The gate lock reports unlocked" }));
-      // the one place for open-door warnings (16/10/2026: the HA panel now shows only a count), so the store room too
+      // the one place for open-door warnings, so the store room too
       if (/^on$/i.test(v("Store Room"))) out.push(pill({ group: "warn", icon: MDI("door-open"), mono: true, tone: "warn", text: "Store Room Open", tip: "The store room door is open" }));
       if (/^(open|opening)$/i.test(v("Blinds")) && /below/i.test(v("Sun"))) out.push(pill({ group: "warn", icon: MDI("blinds-open"), mono: true, tone: "warn", text: "Blinds Open", tip: "The blinds are still open after dark" }));
-      // the washer's stage only: it never reports its time left, and guessed times were often an hour out (user 16/10/2026)
+      // the washer's stage only: it never reports its time left, and guessed times were often an hour out
       const ws_ = v("Washer Status");
       if (ws_ && !/^(not run|unknown|unavailable)$/i.test(ws_)) {
         const done = /completed/i.test(ws_), first = ws_.split(" ")[0];
@@ -1110,7 +1108,7 @@
       return out;
     }) },
     // problems: services down (Gatus), scheduled jobs late or down (Healthchecks: the hidden third widget on the Gatus
-    // card; down = failed or never ran; 20/10/2026), containers and stacks not running or unhealthy, by name and with their state
+    // card; down = failed or never ran), containers and stacks not running or unhealthy, by name and with their state
     // (Komodo: the hidden third and fourth widgets on its tile list every stack and container; the summary's counts
     // catch anything the list misses), a drive failing (Scrutiny)
     problems: { every: 30, read: () => Promise.all([
@@ -1163,13 +1161,13 @@
         const home = teams.find((t) => t.homeAway === "home") || teams[0], away = teams.find((t) => t.homeAway === "away") || teams[1];
         const ab = (t) => (t.team || {}).abbreviation || "", ko = Date.parse(e.date), now = Date.now(), state = ((c.status || {}).type || {}).state;
         const score = ab(home) + " " + (home.score || 0) + "–" + (away.score || 0) + " " + ab(away);
-        // the two club badges either side of the text, home then away like the score (espnBadge; user 17/10/2026);
+        // the two club badges either side of the text, home then away like the score (espnBadge);
         // the football icon stays if a badge is missing
         const logo = (t) => espnBadge((t.team || {}).logo);
         const badges = logo(home) && logo(away) ? { icon: logo(home), mono: false, badge2: logo(away) } : {};
         const p = (o) => pill(Object.assign(o, badges));
         // the first line is always the score (or "EVE v CHE" before kick-off), centred between the badges; the match
-        // state goes on the second line: the minute, Half-Time, Kick-Off time, Full-Time (user 17/10/2026)
+        // state goes on the second line: the minute, Half-Time, Kick-Off time, Full-Time
         const st = ((c.status || {}).type || {}).name || "";
         const phase = { STATUS_HALFTIME: "Half-Time", STATUS_END_OF_REGULATION: "End of 90", STATUS_HALFTIME_ET: "Extra Time Half-Time", STATUS_SHOOTOUT: "Penalties" }[st];
         if (state === "in") out.push(p({ group: "sport", icon: MDI("soccer"), mono: true, tone: "live", text: score + " · " + (phase || (c.status || {}).displayClock || "Live"), tip: e.name + " · live" }));
@@ -1180,7 +1178,6 @@
       return out;
     }) },
     // media: Plex (Tautulli on the Home tab's Plex card), up to two streams; the second line ends with who is watching
-    // (Tautulli's friendly name for the Plex user; user 17/10/2026)
     plex: { every: 15, read: () => proxy("group=Home&service=Plex%20Media%20Server&index=0&endpoint=get_activity").then((d) =>
       ((((d || {}).response || {}).data || {}).sessions || []).slice(0, 2).map((s) => {
         const ep = s.media_type === "episode" && s.parent_media_index ? " · S" + String(s.parent_media_index).padStart(2, "0") + "E" + String(s.media_index).padStart(2, "0") : "";
@@ -1188,7 +1185,7 @@
         return pill({ group: "media", icon: ICON_URL("plex"), text: (s.state === "paused" ? "❚❚ " : "") + name + (who ? " · " + who : ""), pct: +s.progress_percent || 0,
           tip: (s.full_title || name) + " · " + (s.state || "playing") + " · " + (s.progress_percent || 0) + "%" + (s.player ? " · " + s.player : "") });
       })) },
-    // downloads: nzbfast (since 28/12/2026).
+    // downloads: nzbfast.
     downloads: { every: 15, read: () => Promise.all([["nzbfast", "/images/icons/colour/nzbfast.svg"]].map(([name, icon]) => proxy("group=Media%20Acquisition&service=" + name + "&index=0&endpoint=queue").then((d) => {
       const q = (d || {}).queue;
       if (!q || !(q.slots || []).length || !/downloading/i.test(q.status || "")) return [];
@@ -1243,7 +1240,7 @@
       const icon = document.createElement("span");
       icon.className = "hp-live-icon" + (it.mono ? " hp-live-mono" : "");
       if (it.mono) icon.style.setProperty("--live-icon", 'url("' + it.icon + '")'); else setBadge(icon, it.icon);
-      // two lines, like the drives beside them (17/10/2026): the main part over the detail, split at the first " · "
+      // two lines, like the drives beside them: the main part over the detail, split at the first " · "
       // ("Washer · Cooling", "Song · Artist", "ARS v CHE · 2-1 · 67'"); a plain warning stays one line
       const text = document.createElement("span");
       text.className = "hp-live-text";
@@ -1280,16 +1277,14 @@
     });
   }
 
-  /* ---------- this gameweek's Premier League matches (18/10/2026, user: "a way to show all of this gameweek's EPL
-     results"): a small "Gameweek 7" button in the empty top-left corner of the EPL table card (user: "tiny button
-     top-left"; it sat in the menu bar for the first hour), or the match Live Activity, opens a floating panel with every match
+  /* ---------- this gameweek's Premier League matches: a small "Gameweek 7" button in the empty top-left corner of the EPL table card, or the match Live Activity, opens a floating panel with every match
      of the gameweek by day: badges, score or kick-off time, and the state (the minute, HT, FT). Fantasy Premier League
      says which gameweek is on and its match days (hidden widget 7 on the Home Assistant card); ESPN's scoreboard for
      each of those days gives the rest. LIVE_TEAM's match is highlighted. Click outside, the button again or Esc closes
      it; while open it refreshes every minute ---------- */
   let gwTimer = 0, gwNum = 0;
   // the button: Homepage's side, over the table (the table itself is a Home Assistant page in a frame), lined up with
-  // the table's rows (15 px in) and centred on its column headings (measured 18/10/2026)
+  // the table's rows (15 px in) and centred on its column headings (measured)
   function gwButton() {
     const f = document.querySelector("iframe.epl");
     if (!f || !f.offsetWidth || PHONE.matches) return;
@@ -1300,7 +1295,7 @@
       b = document.createElement("button"); b.id = "hp-gw-btn"; b.type = "button";
       b.title = "Premier League: this gameweek's matches";
       b.innerHTML = '<span class="hp-gw-btn-icon"></span><span class="hp-gw-btn-text">' + (gwNum ? "Gameweek " + gwNum : "Gameweek") + "</span>";
-      // the Premier League lion (simple-icons, one colour, drawn white like the other icons; user 18/10/2026)
+      // the Premier League lion (simple-icons, one colour, drawn white like the other icons)
       b.firstChild.style.setProperty("--live-icon", 'url("https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/premierleague.svg")');
       card.appendChild(b);
       if (!gwNum) proxy("group=Infrastructure&service=Home%20Assistant&index=7").then((st) => {
@@ -1387,7 +1382,7 @@
   window.addEventListener("scroll", () => { if (document.getElementById("hp-gw")) gwClose(); }, { passive: true });
   document.addEventListener("click", (ev) => { if (ev.target.closest && ev.target.closest('#myTab [role="tab"]') && document.getElementById("hp-gw")) gwClose(); }, true);
 
-  /* ---------- idle dimming for the OLED monitor (16/10/2026; on for everyone on desktop since the same day, after 10
+  /* ---------- idle dimming for the OLED monitor (on desktop, after 10
      minutes; ?idle=<seconds> sets another time, e.g. ?idle=10 to try it, ?idle=0 switches it off):
      after that long without mouse, keyboard or touch, the page fades to near black with a dim clock that moves a
      little every minute (so nothing sits still on the panel), and the page's own animations pause. Any movement
@@ -1447,7 +1442,7 @@
     tcmNumbers();
     gotifyLatest();
     gotifyReceived();
-    if (scrutinyDate === null) scrutinyPoll();  // first read as soon as the card exists, not up to a minute later (16/10/2026)
+    if (scrutinyDate === null) scrutinyPoll();  // first read as soon as the card exists, not up to a minute later
     scrutinyReading();
     technitiumCounts();
     runningOnly();
@@ -1463,7 +1458,7 @@
     rightBox();  // after the Live Activities, which move the weather
   }
 
-  /* ---------- smooth loading (07/10/2026, Mac theme): a newly opened tab stays invisible while the
+  /* ---------- smooth loading: a newly opened tab stays invisible while the
      taggers above rearrange it (bookmark order, figure fitting), then fades in once; embedded pages
      (HA, Glance) fade in after they have loaded instead of flashing their loading screens.
      Revert: delete this block, its two calls below and the "smooth loading" rules in custom.css ---------- */
@@ -1480,7 +1475,7 @@
   function settled() {  // called after each run: reveal once the page has been quiet for 250 ms
     if (!root.dataset.settling) return;
     clearTimeout(settleQuiet);
-    settleQuiet = setTimeout(reveal, 100);  // 100 ms of quiet (was 250; user 15/10/2026: shorter fade-in)
+    settleQuiet = setTimeout(reveal, 100);  // 100 ms of quiet
   }
   function frames() {
     document.querySelectorAll("iframe:not([data-fade])").forEach((f) => {
@@ -1489,10 +1484,10 @@
       setTimeout(() => { if (f.dataset.fade === "wait") f.dataset.fade = "in"; }, 3000);
     });
   }
-  startSettling(800);  // first load: at most 0.8 s hidden (was 1.5 s)
+  startSettling(800);  // first load: at most 0.8 s hidden
   document.addEventListener("click", (e) => {
     const t = e.target.closest && e.target.closest('#myTab [role="tab"]');
-    if (t && t.getAttribute("aria-selected") !== "true") startSettling(400);  // tab switch: at most 0.4 s (was 1 s)
+    if (t && t.getAttribute("aria-selected") !== "true") startSettling(400);  // tab switch: at most 0.4 s
   }, true);
   window.addEventListener("hashchange", () => startSettling(400));
   // the tab pill starts sliding on pointer-down, before Homepage redraws the new tab (that redraw would otherwise

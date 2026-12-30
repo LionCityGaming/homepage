@@ -25,7 +25,7 @@
   --accent-color-dim: rgba(10, 132, 255, 0.35);
   --card-border: 0.5px solid rgba(255, 255, 255, 0.10);
   --border-radius: 20px;
-  /* Apple's own San Francisco on Macs and iPhones (-apple-system / BlinkMacSystemFont), Inter everywhere else (15/10/2026; was Inter first) */
+  /* Apple's own San Francisco on Macs and iPhones (-apple-system / BlinkMacSystemFont), Inter everywhere else */
   --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-primary: 10 132 255;
   --color-accent: 100 210 255;
@@ -106,7 +106,7 @@ html::after {
   background: radial-gradient(120% 80% at 50% 0%, rgba(200, 220, 255, 0.35), transparent 70%);
 }
 
-/* rain (15/10/2026, replaces one striped texture that slid and visibly jumped back every 0.9 s): separate drops
+/* rain: separate drops
    from custom.js (#hp-rain), each falling from above the screen to below it at its own speed and time, so no restart
    is ever seen. Two depths: near drops longer, brighter and faster, far drops short and dim (100 drops, 140 in a storm). The layer sits ABOVE the
    glass (like rain on a window), so the cards never re-blur for it and the drops can move at full frame rate. Only
@@ -127,7 +127,7 @@ html[data-weather="rain"] #hp-rain i.fx-storm { display: none; }
   to   { transform: translate(-32vh, 125vh) rotate(12deg); }
 }
 
-/* three more moods (15/10/2026, from the Nest Hub dashboards; custom.js adds the #hp-fx layer inside #background,
+/* three more moods (custom.js adds the #hp-fx layer inside #background,
    so it sits behind the glass and drifts with the wallpaper):
    stars = clear or partly cloudy nights; sun = a warm glow top right on clear (and, fainter, partly cloudy) days;
    clouds = soft shapes drifting across when partly cloudy, cloudy or raining. Gradients only (no blur filters), and
@@ -427,7 +427,7 @@ html[data-sky="night"] #hp-fx .fx-cloud { filter: brightness(0.7); }
 }
 
 /* BookStack card: three one-figure widgets (Shelves, Books, Pages; one API call each) shown as one row of
-   figures like every other card (08/10/2026) */
+   figures like every other card */
 li.service[data-name="BookStack"] .service-card { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 li.service[data-name="BookStack"] .service-card > :not(.service-container) { grid-column: 1 / -1; }
 
@@ -723,7 +723,7 @@ li.service[data-name="BookStack"] .service-card > :not(.service-container) { gri
   font-weight: 600;
   color: rgba(235, 235, 245, 0.75);
 }
-/* Tabs as a segmented control (07/10/2026): one track, the open tab marked by the moving glass pill (#hp-tab-pill) */
+/* Tabs as a segmented control: one track, the open tab marked by the moving glass pill (#hp-tab-pill) */
 #myTab {
   gap: 4px !important;
   padding: 4px !important;
@@ -866,7 +866,7 @@ li.service[data-name="BookStack"] .service-card > :not(.service-container) { gri
     transform: translateY(-50%) !important;
     margin: 0 !important;
   }
-  #widgets-wrap > .information-widget-greeting { flex: 1 1 0 !important; min-width: 0; }  /* 58 px crest + 30 px (16/10/2026) */
+  #widgets-wrap > .information-widget-greeting { flex: 1 1 0 !important; min-width: 0; }  /* 58 px crest + 30 px */
   #widgets-wrap > .widget-container:has(.information-widget-resource) {
     flex: none !important;
     margin: 0 14px !important;
@@ -990,31 +990,31 @@ li.bookmark > a:hover {
   border-color: var(--accent-color);
   box-shadow: var(--hover-shadow);
   /* same transform as at rest (translateZ(0), the cards' own graphics layer): "none" here dropped the layer while the
-     pointer was over a panel, and the panel redrew a fraction of a pixel off (user 16/10/2026: "tiny shift" on hover) */
+     pointer was over a panel, and the panel redrew a fraction of a pixel off */
   transform: translateZ(0);
 }
 .service-card:has(iframe)::before { display: none; }
 .service-card:has(iframe) iframe { position: relative; z-index: 1; }
 .service-card:has(iframe) .service-container { margin-top: 0; padding-top: 0; }
 iframe { width: 100%; border: 0; background-color: transparent; }
-.home-assistant { height: 1029px; margin: -25px 0 -74px; }   /* -74px bottom: the frame's spare space below the panel must not make its column taller than Glance's, or the whole page scrolls */   /* was 925px; +104 when the panel was stretched to end level with Glance at 3440 wide (22/12/2026) */
-.glance { height: 1095px; margin: -3.5px 0 -20px; }   /* top was -7px: Glance's first cards sat 3.5px above HA's (22/12/2026) */
-/* HA and Glance frames are wider than their Homepage card (22/12/2026): HA by 58px, Glance by 48px.
+.home-assistant { height: 1029px; margin: -25px 0 -74px; }   /* -74px bottom: the frame's spare space below the panel must not make its column taller than Glance's, or the whole page scrolls */
+.glance { height: 1095px; margin: -3.5px 0 -20px; }
+/* HA and Glance frames are wider than their Homepage card: HA by 58px, Glance by 48px.
    The card centres the frame, so each side sticks out by half, which cancels the card's inset plus the
    page's own side padding (HA 20px, Glance 15px): the panels' outer edges line up with the cards above,
-   less 4px each side (user: a little gap; HA 58px and Glance 48px is the exact line-up).
+   less 4px each side (HA 58px and Glance 48px is the exact line-up).
    No side margins: a margin moves the frame off centre. */
 .home-assistant { width: calc(100% + 50px) !important; }
 .glance { width: calc(100% + 40px) !important; }
 /* the cards' paint containment (contain: layout style paint) clips whatever sticks out of the card,
    which cut off the panels' outer card edges: these two cards keep layout + style containment only */
 .service-card:has(:is(.home-assistant, .glance)) { contain: layout style !important; }
-/* Glance frame height follows its content at every screen width (19/12/2026). The frame is
+/* Glance frame height follows its content at every screen width. The frame is
    (screen width - 116px) / 2 + 48px wide; Glance's card and poster counts step at set widths, and between
    steps its height grows in a straight line, so each range gets its own formula, fitted from a
    0.5 px-accurate sweep of Glance at 380-1800 px. Includes Glance's 12px bottom padding plus 6px
    spare: a frame even 2px short scrolls on its own. Re-measure if Glance's rows or card sizes change.
-   22/12/2026: the frame grew 48px, the same width the old formulas gave a screen 96px wider, so every
+   The frame is 48px wider, the same width the old formulas gave a screen 96px wider, so every
    breakpoint moved down 96px and every constant gained 0.96 x its vw figure. */
 @media (min-width: 940px) { .glance { height: calc(331.40px + 56.67vw); } }
 @media (min-width: 1140px) { .glance { height: calc(339.64px + 56.92vw); } }
@@ -1023,8 +1023,7 @@ iframe { width: 100%; border: 0; background-color: transparent; }
 @media (min-width: 2300px) { .glance { height: calc(359.43px + 22.32vw); } }
 @media (min-width: 2700px) { .glance { height: calc(361.90px + 19.69vw); } }
 @media (min-width: 3097px) { .glance { height: calc(364.46px + 17.15vw); } }
-/* earlier: 850 → 820 on 06/10/2026 (Glance rows tightened), 820 → 836 on 07/10/2026 (its two row gaps 10 → 18px); top margin -5 → -7px on 09/10/2026: the video cards end level with the HA panel's vacuum card ON THE USER'S SCREEN (the docs-render headless render draws Glance ~20px differently, so judge this by the user's screenshot) */
-.todo { height: 521px; margin: -28px 0 0; }   /* half the column each with .epl-calendar since 21/12/2026 (was 249 / 794) */
+.todo { height: 521px; margin: -28px 0 0; }   /* half the column each with .epl-calendar */
 .ha-calendar { height: 1054px; margin-top: -28px; pointer-events: none; }
 .epl-calendar { height: 522px; margin: 0; pointer-events: none; }   /* .todo + this = 1043px, so the column lines up with its neighbours; the card hides the matches that do not fit */
 .epl { height: 1056px; margin: -28px -80px 0; }
@@ -1069,8 +1068,7 @@ iframe { width: 100%; border: 0; background-color: transparent; }
   border-color: transparent !important;
   box-shadow: none !important;
 }
-/* EPL Calendar: its Homepage label used to sit hidden under the opaque iframe; now that the frame
-   is see-through it overlapped the dates, so hide it */
+/* EPL Calendar: its Homepage label would show through the see-through frame, so hide it */
 .service-card:has(.epl-calendar) .service-title { display: none; }
 /* with the label gone the frame needs no negative margin (which got it clipped); move the card
    instead */
@@ -1201,7 +1199,7 @@ dialog:has(> input[placeholder="Search"]) .font-bold { font-weight: 600 !importa
 /* phones: the disk row spans exactly the card grid below it, 26px from each edge (layout-groups 16px +
    group 4px + list 6px; each disk keeps its own 3px side margin, so the row is padded 23px), first disk
    flush left, last flush right, middle centred; before, the three disks split the full width, so they
-   only lined up with the cards at one screen width (07/10/2026) */
+   only lined up with the cards at one screen width */
 @media (pointer: coarse), (max-width: 1024px) {
   #widgets-wrap { padding: 0 23px !important; box-sizing: border-box !important; }
   #widgets-wrap > .widget-container[data-disk] { flex: 1 1 0 !important; min-width: 0 !important; }
@@ -1212,12 +1210,12 @@ dialog:has(> input[placeholder="Search"]) .font-bold { font-weight: 600 !importa
 }
 
 /* desktop: cards whose figure boxes don't fit (custom.js fitBlocks): tighter boxes first, then (if smaller
-   figures still don't fit) two rows of figures, each box half the card wide (07/10/2026) */
+   figures still don't fit) two rows of figures, each box half the card wide */
 .service-container.fit-tight > .service-block { margin: 4px 2px !important; padding: 4px 2px !important; }
 .service-container.fit-wrap { flex-wrap: wrap !important; }
 .service-container.fit-wrap > .service-block { flex: 1 1 40% !important; }
 
-/* Gotify card (user, 26/12/2026): Latest Message across the whole first row, then From and Last Received under it in two
+/* Gotify card: Latest Message across the whole first row, then From and Last Received under it in two
    equal columns. A title too long for the row stays on one line and glides (.hp-glide below) */
 li.service[data-name="Gotify"] .service-container { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 li.service[data-name="Gotify"] .service-container > .service-block { min-width: 0 !important; }
@@ -1225,7 +1223,7 @@ li.service[data-name="Gotify"] .service-container > .service-block:first-child {
 li.service[data-name="Gotify"] .service-block-value {
   width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Stats switch (custom.js statsSwitch, 08/10/2026): iOS-style switch at the end of the Infrastructure
+/* Stats switch (custom.js statsSwitch): iOS-style switch at the end of the Infrastructure
    heading folds or unfolds all the other Applications sections at once (Infrastructure keeps its figures) */
 .service-group-name:has(.stats-switch) { display: flex !important; align-items: center; width: 100%; }
 .stats-switch {
@@ -1244,7 +1242,7 @@ li.service[data-name="Gotify"] .service-block-value {
 .stats-switch[aria-checked="true"] .stats-switch-track { background: #30d158; }
 .stats-switch[aria-checked="true"] .stats-switch-knob { transform: translateX(14px); }
 .stats-switch:focus-visible { outline: 2px solid #0a84ff; outline-offset: 2px; border-radius: 6px; }
-/* no-figures-compact (08/10/2026, user trial): in the Applications sections, a card without figures keeps its
+/* no-figures-compact: in the Applications sections, a card without figures keeps its
    compact height instead of stretching to the row (top-aligned, so icons and names still line up with the
    cards beside it); it reads as "nothing to show". To revert, delete these two rules */
 .services-group.stats-optional li.service:not(:has(.service-container)) { align-self: start; }
@@ -1266,7 +1264,7 @@ li.service[data-name="Gotify"] .service-block-value {
   .stats-fold-head { cursor: auto; }
   .services-group.stats-folded li.service .service-container { display: revert !important; }
 }
-/* phone Apps fold (custom.js appsFold, 17/12/2026): the chevron turns like the desktop section folds; folded hides the tiles */
+/* phone Apps fold (custom.js appsFold): the chevron turns like the desktop section folds; folded hides the tiles */
 .apps-fold-head { cursor: pointer; display: flex; align-items: center; }
 .apps-fold {
   display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; margin-left: 6px;
@@ -1278,7 +1276,7 @@ li.service[data-name="Gotify"] .service-block-value {
 .services-group.apps-folded .services-list { display: none !important; }
 
 /* ================================================================================================
-   MAC THEME (07/10/2026): macOS look. 1 wallpaper + glass, 2 fonts, 3 text levels, 4 macOS
+   MAC THEME: macOS look. 1 wallpaper + glass, 2 fonts, 3 text levels, 4 macOS
    segmented control, 5 one corner scale, 6 stats as widget numbers, 7 top bar as a menu bar.
    It builds on the rules above, and the blocks after it build on it.
    ================================================================================================ */
@@ -1294,7 +1292,7 @@ li.service[data-name="Gotify"] .service-block-value {
 }
 
 /* 1. wallpaper: macOS-style colour fields (day = default; dawn, dusk and night follow the time of
-   day as before), strong enough to show through the glass */
+   day), strong enough to show through the glass */
 html, body, #background { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIHNsaWNlIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImcwIiBjeD0iMTIlIiBjeT0iOCUiIHI9IjYyJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGE4NGZmIiBzdG9wLW9wYWNpdHk9IjAuNjIiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiMwYTg0ZmYiIHN0b3Atb3BhY2l0eT0iMC4yNzkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYTg0ZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMSIgY3g9IjkwJSIgY3k9IjkyJSIgcj0iNjIlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiZjVhZjIiIHN0b3Atb3BhY2l0eT0iMC41MiIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2JmNWFmMiIgc3RvcC1vcGFjaXR5PSIwLjIzNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JmNWFmMiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImcyIiBjeD0iNzglIiBjeT0iMTIlIiByPSI0MiUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzY0ZDJmZiIgc3RvcC1vcGFjaXR5PSIwLjMiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiM2NGQyZmYiIHN0b3Atb3BhY2l0eT0iMC4xMzUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2NGQyZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMyIgY3g9IjI4JSIgY3k9IjEwMCUiIHI9IjQ4JSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmYzNzVmIiBzdG9wLW9wYWNpdHk9IjAuMjIiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiNmZjM3NWYiIHN0b3Atb3BhY2l0eT0iMC4wOTkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjM3NWYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnNCIgY3g9IjU1JSIgY3k9IjU1JSIgcj0iNTUlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ZTVjZTYiIHN0b3Atb3BhY2l0eT0iMC4zNSIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iIzVlNWNlNiIgc3RvcC1vcGFjaXR5PSIwLjE1OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzVlNWNlNiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0iIzBhMGQxYyIvPjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjZzApIi8+PHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNnMSkiLz48cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2cyKSIvPjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjZzMpIi8+PHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNnNCkiLz48L3N2Zz4=") !important; }
 html[data-sky="night"], html[data-sky="night"] body, html[data-sky="night"] #background { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIHNsaWNlIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImcwIiBjeD0iMTQlIiBjeT0iOCUiIHI9IjY1JSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWUzYThhIiBzdG9wLW9wYWNpdHk9IjAuNTUiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiMxZTNhOGEiIHN0b3Atb3BhY2l0eT0iMC4yNDgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTNhOGEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMSIgY3g9Ijg4JSIgY3k9Ijk0JSIgcj0iNjIlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1ZTVjZTYiIHN0b3Atb3BhY2l0eT0iMC40Ii8+PHN0b3Agb2Zmc2V0PSIwLjU1IiBzdG9wLWNvbG9yPSIjNWU1Y2U2IiBzdG9wLW9wYWNpdHk9IjAuMTgwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNWU1Y2U2IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZzIiIGN4PSI3NSUiIGN5PSIxNSUiIHI9IjQwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGE4NGZmIiBzdG9wLW9wYWNpdHk9IjAuMTgiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiMwYTg0ZmYiIHN0b3Atb3BhY2l0eT0iMC4wODEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYTg0ZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMyIgY3g9IjMwJSIgY3k9IjEwMCUiIHI9IjQ1JSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYmY1YWYyIiBzdG9wLW9wYWNpdHk9IjAuMTYiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiNiZjVhZjIiIHN0b3Atb3BhY2l0eT0iMC4wNzIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiZjVhZjIiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9IiMwNTA2MGQiLz48cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2cwKSIvPjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjZzEpIi8+PHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNnMikiLz48cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2czKSIvPjwvc3ZnPg==") !important; }
 html[data-sky="dawn"], html[data-sky="dawn"] body, html[data-sky="dawn"] #background { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIHZpZXdCb3g9IjAgMCAxOTIwIDEwODAiIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIHNsaWNlIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImcwIiBjeD0iMTAlIiBjeT0iOTUlIiByPSI2MiUiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmOWYwYSIgc3RvcC1vcGFjaXR5PSIwLjQiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiNmZjlmMGEiIHN0b3Atb3BhY2l0eT0iMC4xODAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjlmMGEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMSIgY3g9Ijg1JSIgY3k9IjkwJSIgcj0iNTglIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjM3NWYiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2ZmMzc1ZiIgc3RvcC1vcGFjaXR5PSIwLjE1MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmMzc1ZiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9ImcyIiBjeD0iMjAlIiBjeT0iNSUiIHI9IjYwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGE4NGZmIiBzdG9wLW9wYWNpdHk9IjAuNDIiLz48c3RvcCBvZmZzZXQ9IjAuNTUiIHN0b3AtY29sb3I9IiMwYTg0ZmYiIHN0b3Atb3BhY2l0eT0iMC4xODkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYTg0ZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnMyIgY3g9IjcwJSIgY3k9IjIwJSIgcj0iNDUlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiZjVhZjIiIHN0b3Atb3BhY2l0eT0iMC4yMiIvPjxzdG9wIG9mZnNldD0iMC41NSIgc3RvcC1jb2xvcj0iI2JmNWFmMiIgc3RvcC1vcGFjaXR5PSIwLjA5OSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2JmNWFmMiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0iIzBkMGExNCIvPjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjZzApIi8+PHJlY3Qgd2lkdGg9IjE5MjAiIGhlaWdodD0iMTA4MCIgZmlsbD0idXJsKCNnMSkiLz48cmVjdCB3aWR0aD0iMTkyMCIgaGVpZ2h0PSIxMDgwIiBmaWxsPSJ1cmwoI2cyKSIvPjxyZWN0IHdpZHRoPSIxOTIwIiBoZWlnaHQ9IjEwODAiIGZpbGw9InVybCgjZzMpIi8+PC9zdmc+") !important; }
@@ -1335,19 +1333,18 @@ body { letter-spacing: -0.011em; }
   #myTab {
     background: rgba(118, 118, 128, 0.24) !important;
     border: 0.5px solid rgba(255, 255, 255, 0.06) !important;
-    /* a capsule (17/10/2026, user): its ends now run parallel to the moving selector's, which is a capsule 4 px inside
-       (selector 17 px curve + 4 px = 21 px = half the 42 px bar); was 12 px corners */
+    /* a capsule: its ends run parallel to the moving selector's, which is a capsule 4 px inside
+       (selector 17 px curve + 4 px = 21 px = half the 42 px bar) */
     border-radius: 999px !important;
     padding: 3px !important;
     gap: 3px !important;
     box-shadow: none !important;
-    /* 23 px to the content below, the same as from the top bar's contents above (17/10/2026, user; was 42 px on Home,
-       46 px on tabs that start with a heading) */
+    /* 23 px to the content below, the same as from the top bar's contents above */
     margin-bottom: 7px !important;
   }
   #myTab [id$="-tab"] {
     min-height: 34px !important;
-    border-radius: 999px !important;  /* capsules like the selector (was 9 px) */
+    border-radius: 999px !important;  /* capsules like the selector */
     font-size: 13px !important;
     font-weight: 600 !important;
     color: var(--mac-label) !important;
@@ -1363,10 +1360,9 @@ body { letter-spacing: -0.011em; }
     /* fixed height: the disk widgets re-render on every tab switch and briefly changed the bar's height
        (52 <-> 73 px), bouncing the whole page by 21 px; 72 px leaves an even ~12 px above and below the drives; no negative side margins (they made the page
        16 px wider than the window: a horizontal scrollbar in Firefox/Zen) */
-    /* 18 px above, none below (16/10/2026, user: with the bar's band gone its contents sat 5 px from the top of the window
-       but 41 px above the tabs): now 23 px each side, and the tabs stay where they were */
+    /* 18 px above, none below: 23 px each side */
     margin: 18px 0 0 !important;
-    /* 36 px each side: the crest and the clock line up with the tab bar's ends below (user 16/10/2026; was 18 px, wider than the tabs) */
+    /* 36 px each side: the crest and the clock line up with the tab bar's ends below */
     padding: 0 36px !important;
     height: 72px !important;
     min-height: 72px !important;
@@ -1436,8 +1432,7 @@ html[data-settling] :is(.services-group, .bookmark-group) { opacity: 0 !importan
 iframe { transition: opacity 0.35s ease-out; }
 iframe[data-fade="wait"] { opacity: 0 !important; }
 
-/* smooth loading, part 2 (07/10/2026, Firefox/Zen stutter; the user wants every effect kept, so they
-   are made cheaper instead of removed): the wallpaper still drifts but in 4 sub-pixel steps a second
+/* smooth loading, part 2: the wallpaper still drifts but in 4 sub-pixel steps a second
    instead of 60 frames, so the glass cards re-blur 4 times a second, not on every frame; the drift
    holds still while a tab is appearing; the glass blur is 20px (looks the same over this smooth
    wallpaper, about half the work). The Calendars lists stay hidden until their data has arrived and
@@ -1455,7 +1450,7 @@ iframe[data-fade="wait"] { opacity: 0 !important; }
 :is(#tautulli_recent_movies, #tautulli_recent_shows, #upcomingtv) { transition: opacity 0.25s ease-out; }
 :is(#tautulli_recent_movies, #tautulli_recent_shows, #upcomingtv):not([data-ready]) { opacity: 0; }
 
-/* consistency pass (07/10/2026, measured with a style audit): Apple text levels everywhere. Primary text
+/* consistency pass: Apple text levels everywhere. Primary text
    white (Homepage's own lists used Tailwind's off-white #e5e5e5 and 92% white), list dates and other
    labels 60% grey */
 .service-card { color: #ffffff !important; }
@@ -1463,16 +1458,14 @@ iframe[data-fade="wait"] { opacity: 0 !important; }
 :is(#tautulli_recent_movies, #tautulli_recent_shows, #upcomingtv) .flex.flex-row.text-right > :first-child { color: rgba(235, 235, 245, 0.60) !important; }  /* the date column only */
 :is(#tautulli_recent_movies, #tautulli_recent_shows) .flex.flex-row.text-right > :not(:first-child) { color: #ffffff !important; }  /* titles white (they share the dates' bold class) */
 
-/* section colours retired (07/10/2026, user: "remove"): with the white Mac hover the coloured dots no longer
-   matched anything. Headings are plain grey like a macOS sidebar, bookmark icon tiles neutral glass, bookmark
-   hover the same white edge as the app cards. (custom.js still tags the sections; nothing reads it now.
-   The search sheet keeps its blue selection: that is the system accent, not a section colour) */
+/* no section colours: headings are plain grey like a macOS sidebar, bookmark icon tiles neutral glass, bookmark
+   hover the same white edge as the app cards. */
 .service-group-name::before, .bookmark-group-name::before { display: none !important; }
 .service-group-name, .bookmark-group-name { color: rgba(235, 235, 245, 0.60) !important; font-weight: 600 !important; }
 .bookmark-icon { background: rgba(255, 255, 255, 0.08) !important; }
 li.bookmark > a:hover { border-color: rgba(255, 255, 255, 0.22) !important; box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.14) !important; }
 
-/* wallpaper seam fix (07/10/2026): Homepage gives #background width: 100%, which cancelled the right-hand
+/* wallpaper seam fix: Homepage gives #background width: 100%, which cancelled the right-hand
    8% overhang (only left/top/bottom applied), so the drift left a strip on the right (37px on a phone) where
    the page's own, differently scaled background showed as a vertical seam. Width auto lets the inset apply on
    both sides */
@@ -1481,7 +1474,7 @@ li.bookmark > a:hover { border-color: rgba(255, 255, 255, 0.22) !important; box-
   max-width: none !important; max-height: none !important;  /* the phone rule "#__next > div { max-width: 100% }" capped it too */
 }
 
-/* phones in the Mac theme (07/10/2026): the title in Inter like the desktop menu bar (the Cinzel crest
+/* phones in the Mac theme: the title in Inter like the desktop menu bar (the Cinzel crest
    lettering and its champagne gradient were the last un-Mac element; the Cinzel import is gone), the app tiles
    and server cards on the same 18px corners as every other card (#__next outranks the three older 14px rules),
    section headings already grey. The wallpaper, glass, text levels and status dots come from the rules above */
@@ -1502,7 +1495,7 @@ li.bookmark > a:hover { border-color: rgba(255, 255, 255, 0.22) !important; box-
 }
 
 /* ================================================================================================
-   disk tiles: iOS Settings style (08/10/2026). The colours stay Apple's system palette; what changed
+   disk tiles: iOS Settings style. The colours stay Apple's system palette; what changed
    is the finish: white glyph on a colour tile (like an iOS Settings row), no neon glow on the icon
    or bar, a flat bar on Apple's grey fill, and "Free" in secondary grey. The disk name stays the white
    title line. The bar colour still turns amber above 75 % and red above 90 % (custom.js)
@@ -1510,7 +1503,7 @@ li.bookmark > a:hover { border-color: rgba(255, 255, 255, 0.22) !important; box-
 .widget-container[data-disk="docker"] { --disk-glyph: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJtZGktZG9ja2VyIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0yMS44MSAxMC4yNUMyMS43NSAxMC4yMSAyMS4yNSA5LjgyIDIwLjE3IDkuODJDMTkuODkgOS44MiAxOS42MSA5Ljg1IDE5LjMzIDkuOUMxOS4xMiA4LjUgMTcuOTUgNy43OSAxNy45IDcuNzZMMTcuNjEgNy41OUwxNy40MyA3Ljg2QzE3LjE5IDguMjIgMTcgOC42MyAxNi45MiA5LjA1QzE2LjcyIDkuODUgMTYuODQgMTAuNjEgMTcuMjUgMTEuMjZDMTYuNzYgMTEuNTQgMTUuOTYgMTEuNjEgMTUuNzkgMTEuNjFIMi42MkMyLjI4IDExLjYxIDIgMTEuODkgMiAxMi4yNEMyIDEzLjM5IDIuMTggMTQuNTQgMi41OCAxNS42MkMzLjAzIDE2LjgxIDMuNzEgMTcuNjkgNC41OCAxOC4yM0M1LjU2IDE4LjgzIDcuMTcgMTkuMTcgOSAxOS4xN0M5Ljc5IDE5LjE3IDEwLjYxIDE5LjEgMTEuNDIgMTguOTVDMTIuNTQgMTguNzUgMTMuNjIgMTguMzYgMTQuNjEgMTcuNzlDMTUuNDMgMTcuMzIgMTYuMTYgMTYuNzIgMTYuNzggMTZDMTcuODMgMTQuODMgMTguNDUgMTMuNSAxOC45IDEyLjM1SDE5LjA5QzIwLjIzIDEyLjM1IDIwLjk0IDExLjg5IDIxLjMzIDExLjVDMjEuNTkgMTEuMjYgMjEuNzggMTAuOTcgMjEuOTIgMTAuNjNMMjIgMTAuMzlMMjEuODEgMTAuMjVNMy44NSAxMS4yNEg1LjYxQzUuNjkgMTEuMjQgNS43NyAxMS4xNyA1Ljc3IDExLjA4VjkuNUM1Ljc3IDkuNDIgNS43IDkuMzQgNS42MSA5LjM0SDMuODVDMy43NiA5LjM0IDMuNjkgOS40MSAzLjY5IDkuNVYxMS4wOEMzLjcgMTEuMTcgMy43NiAxMS4yNCAzLjg1IDExLjI0TTYuMjggMTEuMjRIOC4wNEM4LjEyIDExLjI0IDguMiAxMS4xNyA4LjIgMTEuMDhWOS41QzguMiA5LjQyIDguMTMgOS4zNCA4LjA0IDkuMzRINi4yOEM2LjE5IDkuMzQgNi4xMiA5LjQxIDYuMTIgOS41VjExLjA4QzYuMTMgMTEuMTcgNi4xOSAxMS4yNCA2LjI4IDExLjI0TTguNzUgMTEuMjRIMTAuNUMxMC42IDExLjI0IDEwLjY3IDExLjE3IDEwLjY3IDExLjA4VjkuNUMxMC42NyA5LjQyIDEwLjYxIDkuMzQgMTAuNSA5LjM0SDguNzVDOC42NyA5LjM0IDguNiA5LjQxIDguNiA5LjVWMTEuMDhDOC42IDExLjE3IDguNjYgMTEuMjQgOC43NSAxMS4yNE0xMS4xOSAxMS4yNEgxMi45NkMxMy4wNCAxMS4yNCAxMy4xMSAxMS4xNyAxMy4xMSAxMS4wOFY5LjVDMTMuMTEgOS40MiAxMy4wNSA5LjM0IDEyLjk2IDkuMzRIMTEuMTlDMTEuMTEgOS4zNCAxMS4wNCA5LjQxIDExLjA0IDkuNVYxMS4wOEMxMS4wNCAxMS4xNyAxMS4xMSAxMS4yNCAxMS4xOSAxMS4yNE02LjI4IDlIOC4wNEM4LjEyIDkgOC4yIDguOTEgOC4yIDguODJWNy4yNUM4LjIgNy4xNiA4LjEzIDcuMDkgOC4wNCA3LjA5SDYuMjhDNi4xOSA3LjA5IDYuMTIgNy4xNSA2LjEyIDcuMjVWOC44MkM2LjEzIDguOTEgNi4xOSA5IDYuMjggOU04Ljc1IDlIMTAuNUMxMC42IDkgMTAuNjcgOC45MSAxMC42NyA4LjgyVjcuMjVDMTAuNjcgNy4xNiAxMC42MSA3LjA5IDEwLjUgNy4wOUg4Ljc1QzguNjcgNy4wOSA4LjYgNy4xNSA4LjYgNy4yNVY4LjgyQzguNiA4LjkxIDguNjYgOSA4Ljc1IDlNMTEuMTkgOUgxMi45NkMxMy4wNCA5IDEzLjExIDguOTEgMTMuMTEgOC44MlY3LjI1QzEzLjExIDcuMTYgMTMuMDQgNy4wOSAxMi45NiA3LjA5SDExLjE5QzExLjExIDcuMDkgMTEuMDQgNy4xNSAxMS4wNCA3LjI1VjguODJDMTEuMDQgOC45MSAxMS4xMSA5IDExLjE5IDlNMTEuMTkgNi43MkgxMi45NkMxMy4wNCA2LjcyIDEzLjExIDYuNjUgMTMuMTEgNi41NlY1QzEzLjExIDQuOSAxMy4wNCA0LjgzIDEyLjk2IDQuODNIMTEuMTlDMTEuMTEgNC44MyAxMS4wNCA0Ljg5IDExLjA0IDVWNi41NkMxMS4wNCA2LjY0IDExLjExIDYuNzIgMTEuMTkgNi43Mk0xMy42NSAxMS4yNEgxNS40MUMxNS41IDExLjI0IDE1LjU3IDExLjE3IDE1LjU3IDExLjA4VjkuNUMxNS41NyA5LjQyIDE1LjUgOS4zNCAxNS40MSA5LjM0SDEzLjY1QzEzLjU3IDkuMzQgMTMuNSA5LjQxIDEzLjUgOS41VjExLjA4QzEzLjUgMTEuMTcgMTMuNTcgMTEuMjQgMTMuNjUgMTEuMjQiIC8+PC9zdmc+"); }
 .widget-container[data-disk="nas"] { --disk-glyph: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJtZGktbmFzIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik00LDVDMi44OSw1IDIsNS44OSAyLDdWMTdDMiwxOC4xMSAyLjg5LDE5IDQsMTlIMjBDMjEuMTEsMTkgMjIsMTguMTEgMjIsMTdWN0MyMiw1Ljg5IDIxLjExLDUgMjAsNUg0TTQuNSw3QTEsMSAwIDAsMSA1LjUsOEExLDEgMCAwLDEgNC41LDlBMSwxIDAgMCwxIDMuNSw4QTEsMSAwIDAsMSA0LjUsN003LDdIMjBWMTdIN1Y3TTgsOFYxNkgxMVY4SDhNMTIsOFYxNkgxNVY4SDEyTTE2LDhWMTZIMTlWOEgxNk05LDlIMTBWMTBIOVY5TTEzLDlIMTRWMTBIMTNWOU0xNyw5SDE4VjEwSDE3VjlaIiAvPjwvc3ZnPg=="); }
 .widget-container[data-disk="usb"] { --disk-glyph: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJtZGktdXNiLWZsYXNoLWRyaXZlIiB2aWV3Qm94PSIwIDAgMjQgMjQiPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik04IDE1QzguNTUgMTUgOSAxNS40NSA5IDE2QzkgMTYuNTUgOC41NSAxNyA4IDE3QzcuNDUgMTcgNyAxNi41NSA3IDE2QzcgMTUuNDUgNy40NSAxNSA4IDE1TTE1LjA3IDQuNjlMMTYuNSA2LjFMMTUuMDcgNy41TDEzLjY2IDYuMUwxNS4wNyA0LjY5TTE3LjkgNy41TDE5LjMxIDguOTNMMTcuOSAxMC4zNEwxNi41IDguOTNMMTcuOSA3LjVNOCAxM0M2LjM0IDEzIDUgMTQuMzQgNSAxNkM1IDE3LjY2IDYuMzQgMTkgOCAxOUM5LjY2IDE5IDExIDE3LjY2IDExIDE2QzExIDE0LjM0IDkuNjYgMTMgOCAxM005Ljc3IDQuMzNMMTAuNSA1LjA4TDE0LjI5IDEuMjlDMTQuNDcgMS4xMSAxNC43MiAxIDE1IDFDMTUuMjggMSAxNS41MyAxLjExIDE1LjcxIDEuMjlMMjIuNzggOC4zNkwyMi43OCA4LjM3QzIyLjkyIDguNTQgMjMgOC43NiAyMyA5QzIzIDkuMyAyMi44NyA5LjU3IDIyLjY2IDkuNzZMMjIuNjYgOS43NkwxOC45MyAxMy41TDE5LjY3IDE0LjIzTDEyLjk1IDIwLjk1QzExLjY4IDIyLjIyIDkuOTMgMjMgOCAyM0M0LjEzIDIzIDEgMTkuODcgMSAxNkMxIDE0LjA3IDEuNzggMTIuMzIgMy4wNSAxMS4wNUw5Ljc3IDQuMzNNMjAuNTkgOUwxNSAzLjQxTDExLjkzIDYuNUwxNy41IDEyLjA4TDIwLjU5IDlaIiAvPjwvc3ZnPg=="); }
-/* outline icons (15/12/2026, user): like the tiles' outline icons; the outline takes the bar colour, so it
+/* outline icons: like the tiles' outline icons; the outline takes the bar colour, so it
    still turns amber above 75 % and red above 90 % */
 .widget-container[data-disk="docker"] { --disk-outline: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMi41IDEyLjVoMTdjLjctMS4yIDEuNy0xLjggMy0xLjgtLjMgMS41LTEuMyAyLjQtMi45IDIuNkMxOC40IDE3LjYgMTUgMjAgMTAgMjBjLTQuNCAwLTcuMi0yLjYtNy41LTcuNXoiLz48cGF0aCBkPSJNNS41IDEyLjVWOWgxMHYzLjVNOS41IDlWNS41aDZWOU0xMC41IDl2My41Ii8+PC9zdmc+"); }
 .widget-container[data-disk="nas"] { --disk-outline: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cmVjdCB4PSI0LjUiIHk9IjMiIHdpZHRoPSIxNSIgaGVpZ2h0PSIxOCIgcng9IjIuNSIvPjxwYXRoIGQ9Ik04IDhoOE04IDEyLjVoOCIvPjxjaXJjbGUgY3g9IjguNSIgY3k9IjE3IiByPSIuNiIvPjxjaXJjbGUgY3g9IjExLjUiIGN5PSIxNyIgcj0iLjYiLz48L3N2Zz4="); }
@@ -1563,10 +1556,10 @@ li.bookmark > a:hover { border-color: rgba(255, 255, 255, 0.22) !important; box-
 }
 
 /* Home Assistant tile: its third widget only carries HA's weather state for the background mood (custom.js
-   haWeatherPoll), so it is never shown; the tile keeps its two rows (15/10/2026) */
+   haWeatherPoll), so it is never shown; the tile keeps its two rows */
 li.service[data-name="Home Assistant"] .service-card > .relative.flex-row ~ .relative.flex-row ~ .relative.flex-row { display: none !important; }
 
-/* top-bar weather icon from Home Assistant (15/10/2026): custom.js sets data-ha-icon and --ha-icon (the Material Design
+/* top-bar weather icon from Home Assistant: custom.js sets data-ha-icon and --ha-icon (the Material Design
    weather icon HA uses) on the widget; the widget's own icon keeps its size but is hidden, and HA's is drawn white in
    its place, so the capsule doesn't move. Without HA's reading the widget's own icon shows as before */
 .hp-weather[data-ha-icon] .widget-inner-icon { position: relative; }
@@ -1577,7 +1570,7 @@ li.service[data-name="Home Assistant"] .service-card > .relative.flex-row ~ .rel
 }
 
 /* ================================================================================================
-   APPLE TOUCHES (15/10/2026, user: "even more Apple-like", items 1-4 + Dock preview). 1 the real San
+   APPLE TOUCHES. 1 the real San
    Francisco font on Apple devices (in --font-family at the top), 2 spring motion, 3 app icons on squircle
    plates, 4 notification banners for new Gotify messages (custom.js notes), 5 Dock with the Bookmarks
    groups as Stacks (on for everyone on desktop; ?dock=0 hides it and brings back the Bookmarks tab; ?dock=lite is a lighter version).
@@ -1624,17 +1617,17 @@ dialog:has(> input[placeholder="Search"]) { animation: mac-sheet-in 0.35s var(--
   }
   .service-card .service-icon img { width: 26px !important; height: 26px !important; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.35)); }
   /* cards without a description (Home's top row, link cards) have a 36 px header instead of 52 px: a smaller
-     plate keeps the same gap above it (user 15/10/2026: the 40 px plate sat 3 px from the top there) */
+     plate keeps the same gap above it */
   .service-card:not(:has(.service-description:not(:empty))) .service-icon::before { width: 30px; height: 30px; }
   .service-card:not(:has(.service-description:not(:empty))) .service-icon img { width: 20px !important; height: 20px !important; }
-  /* colour icons (16/12/2026, user: "two separate boxes around them"): their own tinted chip is the plate, so the glass
+  /* colour icons: their own tinted chip is the plate, so the glass
      plate goes and the icon takes its size */
   .service-card .service-icon:has(img[src*="/icons/colour/"])::before { display: none; }
   .service-card .service-icon img[src*="/icons/colour/"] { width: 40px !important; height: 40px !important; }
   .service-card:not(:has(.service-description:not(:empty))) .service-icon img[src*="/icons/colour/"] { width: 30px !important; height: 30px !important; }
 }
 
-/* Blur in this block is 20 px (15/10/2026, was 30): the same as the cards since the 07/10 performance pass;
+/* Blur in this block is 20 px: the same as the cards;
    a blur's cost grows with its radius and the difference is hard to see. */
 /* 4. notification banners (custom.js notes): new Gotify messages slide in at the top right like macOS
    banners; priority 8 and up stay until closed (macOS "alerts"), the rest leave after 7 s */
@@ -1678,7 +1671,7 @@ dialog:has(> input[placeholder="Search"]) { animation: mac-sheet-in 0.35s var(--
 }
 
 /* 5. Folder buttons (custom.js folders; ?dock=0 in the address hides them): the Bookmarks groups as a row of named
-   buttons just below the navigation bar, scrolling with the page (30/12/2026, user; they were a macOS Dock before). Eight
+   buttons just below the navigation bar, scrolling with the page. Eight
    equal buttons with the server cards' own 8 px gap, so two sit exactly above each of Home's four server cards.
    A click opens a frosted macOS "Grid" stack of the group's links below the button. Desktop only */
 #hp-folders { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; height: 44px; margin-top: 12px; }
@@ -1743,13 +1736,13 @@ img.hp-mono { filter: invert(1) !important; }
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 @media (pointer: coarse), (max-width: 1024px) { #hp-stack { display: none; } }
-/* Bookmarks tab hidden (15/10/2026, user: Dock option 2): its links live in the folder buttons' Stacks now. The groups stay
+/* Bookmarks tab hidden: its links live in the folder buttons' Stacks now. The groups stay
    in services.yaml (the Stacks read them from there). html[data-dock] is only set while the buttons are showing, so
    ?dock=0 brings the tab back */
 html[data-dock] #myTab > :has(#Bookmarks-tab) { display: none !important; }
 
 
-/* sliding tab pill (custom.js tabPill, 15/10/2026): the open-tab pill is one element that slides between tabs with
+/* sliding tab pill (custom.js tabPill): the open-tab pill is one element that slides between tabs with
    a spring; the open tab itself turns see-through and keeps its white text. Until the pill is placed
    (html[data-pill] unset) the open tab keeps its own white background, so nothing flashes */
 #myTab { position: relative; }
@@ -1759,7 +1752,7 @@ html[data-dock] #myTab > :has(#Bookmarks-tab) { display: none !important; }
 html[data-pill] #myTab [id$="-tab"][aria-selected="true"] { background: transparent !important; box-shadow: none !important; }
 html:not([data-pill]) #hp-tab-pill { opacity: 0; }
 @media (pointer: coarse), (max-width: 1024px) { #hp-tab-pill { display: none; } }
-/* the open-tab pill, macOS 26 "Liquid Glass" (16/10/2026): a clear lens instead of a grey pill. It lets the bar show through a little brighter and more saturated, with a bright rim
+/* the open-tab pill, macOS 26 "Liquid Glass": a clear lens instead of a grey pill. It lets the bar show through a little brighter and more saturated, with a bright rim
    of light on its edge, and stretches briefly while it slides to another tab (custom.js adds .hp-moving), then settles */
 #hp-tab-pill {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.07) 55%, rgba(255, 255, 255, 0.12) 100%);
@@ -1769,18 +1762,17 @@ html:not([data-pill]) #hp-tab-pill { opacity: 0; }
   box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.55), inset 0 -1px 1px rgba(255, 255, 255, 0.14),
     inset 1px 0 1px rgba(255, 255, 255, 0.10), inset 0 0 14px rgba(255, 255, 255, 0.07), 0 6px 16px rgba(0, 0, 0, 0.28);
 }
-/* no stretch any more (user, three times: still a bit too much bounce): the pill only glides */
-@keyframes hpLiquid {  /* a slight stretch (user: 7 % then 2.5 % wider was too much) */
+/* the pill only glides */
+@keyframes hpLiquid {  /* a slight stretch */
   0% { scale: 1 1; }
   40% { scale: 1.012 0.98; }
   100% { scale: 1 1; }
 }
-/* the glass pill glides without overshooting (user: the spring's bounce was too much): Apple's standard ease-out */
+/* the glass pill glides without overshooting: Apple's standard ease-out */
 html[data-pill] #hp-tab-pill { transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), width 0.3s cubic-bezier(0.25, 0.1, 0.25, 1); }
 
 /* Live Activities (custom.js LIVE_SOURCES / liveRender; ?live=0 hides them, ?live=demo shows samples), desktop only: in the
-   top bar just before the weather, the same 58 px glass boxes with 14 px corners as the drives (17/10/2026, were small
-   capsules), 30 px apart and from the weather box. Two lines like the drives, the main part over the detail (liveRender
+   top bar just before the weather, the same 58 px glass boxes with 14 px corners as the drives, 30 px apart and from the weather box. Two lines like the drives, the main part over the detail (liveRender
    splits at the first " · "), each line gliding on its own when too long; an icon, and a progress ring where there is
    one. Red for problems, amber when something may need you, green for good news (those keep their own fill and edge) */
 #hp-live { display: flex; align-items: center; gap: 30px; margin-right: 30px; align-self: center; }
@@ -1864,7 +1856,7 @@ html[data-pill] #hp-tab-pill { transition: transform 0.3s cubic-bezier(0.25, 0.1
 .hp-gw-empty { padding: 18px 8px; text-align: center; font-size: 12px; opacity: 0.62; }
 @media (pointer: coarse), (max-width: 1024px) { #hp-gw-btn { display: none; } }
 
-/* Idle dimming for the OLED monitor (custom.js idleOn / idleWake, 16/10/2026, on for everyone on desktop after 10 minutes since 16/10/2026; ?idle=<seconds> or ?idle=0): after
+/* Idle dimming for the OLED monitor (custom.js idleOn / idleWake, on desktop after 10 minutes; ?idle=<seconds> or ?idle=0): after
    the set time without input the page fades to near black with a dim clock that drifts a little every minute, and
    the page's own animations (wallpaper drift, weather) pause underneath it */
 #hp-idle {
@@ -1880,23 +1872,22 @@ html[data-idle] #hp-idle { opacity: 1; }
 .hp-idle-date { margin-top: 10px; font-size: 22px; font-weight: 500; }
 html[data-idle] body *:not(#hp-idle):not(#hp-idle *) { animation-play-state: paused !important; }
 /* Komodo tile: its third widget only carries every stack's name and state for the Live Activities (custom.js), so it
-   is never shown; the tile keeps its two rows (16/10/2026) */
+   is never shown; the tile keeps its two rows */
 li.service[data-name="Komodo"] .service-card > .relative.flex-row ~ .relative.flex-row ~ .relative.flex-row { display: none !important; }
-/* Beszel's third widget only carries the trend-line readings for custom.js (16/10/2026) */
+/* Beszel's third widget only carries the trend-line readings for custom.js */
 li.service[data-name="Beszel"] .service-card > .relative.flex-row ~ .relative.flex-row ~ .relative.flex-row { display: none !important; }
 li.service[data-name="Gatus"] .service-card > .relative.flex-row ~ .relative.flex-row ~ .relative.flex-row { display: none !important; }  /* Healthchecks, for the menu bar */
 /* Live Activities: the menu bar's right side fills up, so the title text steps aside and the disks sit just
-   after the crest, as the macOS menu bar keeps its middle free (user 16/10/2026, html[data-live] set by custom.js) */
+   after the crest, as the macOS menu bar keeps its middle free */
 @media (pointer: fine) and (min-width: 1025px) {
   html[data-live] #widgets-wrap > .information-widget-greeting { display: none !important; }
   /* the crest (58 px) then the same 30 px gap as between the disks (measured); the thin divider that stood between them went with the
-     menu bar's band and line (user 16/10/2026: "out of place" on the seamless bar) */
+     menu bar's band and line */
   html[data-live] #widgets-wrap { padding-left: 88px; }
   html[data-live] #widgets-wrap > .widget-container:has(.information-widget-resource) { margin: 0 22px 0 0 !important; }
 }
 
-/* the crest, desktop top bar: bare and 58 px, the height of the glass boxes beside it (17/10/2026, user: a round badge with
-   its own gold ring needs no second frame, and as the brand mark it isn't a status item; was on a squircle plate). Centred:
+/* the crest, desktop top bar: bare and 58 px, the height of the glass boxes beside it. Centred:
    Homepage's wrapper round the crest has a 12 px right margin from the old layout */
 @media (pointer: fine) and (min-width: 1025px) {
   #widgets-wrap > .information-widget-logo {
@@ -1906,23 +1897,23 @@ li.service[data-name="Gatus"] .service-card > .relative.flex-row ~ .relative.fle
   #widgets-wrap > .information-widget-logo img { width: 58px !important; height: 58px !important; max-width: none !important; object-fit: contain; }
   #widgets-wrap > .information-widget-logo > * { margin: 0 !important; }
 }
-/* no crest or title on phones either (17/12/2026, user): the page starts with the drives. The title row carries the crest
+/* no crest or title on phones either: the page starts with the drives. The title row carries the crest
    (drawn in front of it), so hiding it removes both. Undo: delete this block */
 @media (pointer: coarse), (max-width: 1024px) {
   #widgets-wrap > .information-widget-greeting { display: none !important; }
 }
 
-/* Trend lines (custom.js trendDraw, 16/10/2026): the last 24 hours of CPU and memory along the bottom of those figures
+/* Trend lines (custom.js trendDraw): the last 24 hours of CPU and memory along the bottom of those figures
    on the Home tab's server cards (Proxmox, Synology, PBS), from Beszel. A background picture of the block, under the
    figure, so the figure and label keep their standard sizes */
 li.service .service-block[data-trend] {
   background-image: var(--hp-trend) !important;
   background-repeat: no-repeat !important;
   background-position: center bottom !important;
-  background-size: 80% 55% !important;  /* 80 % wide and centred (user 16/10/2026: full-width lines almost touched their neighbours) */
+  background-size: 80% 55% !important;  /* 80 % wide and centred */
 }
 
-/* LIQUID GLASS (macOS 26 look, 16/10/2026, user: "just apply it"). Clearer glass than before: a faint light-to-clear gradient over a thinner dark tint,
+/* LIQUID GLASS. Clear glass: a faint light-to-clear gradient over a thinner dark tint,
    a bright rim of light along the top edge, and a lighter hairline. Cards keep enough tint for their figures to read.
    The same look is in Glance (extras/glance-glass.css) and the Home Assistant panels (extras/home-assistant-glass-embed.js) */
 :root {
@@ -1933,13 +1924,13 @@ li.service .service-block[data-trend] {
   --lg-edge: rgba(255, 255, 255, 0.24);
 }
 /* cards: a little clearer, rim on top. Not the cards holding an embedded panel (HA, Glance): their frame stays
-   invisible so the panel's own cards are the only glass (user 16/10/2026: a second frame looked out of place) */
+   invisible so the panel's own cards are the only glass */
 .service-card:not(:has(iframe)), .bookmark-text {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%), rgba(28, 28, 30, 0.40) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
   box-shadow: var(--lg-rim-soft) !important;
 }
-/* truly clear and exactly like the HA and Glance cards beside them (user 16/10/2026: "must match exactly"): those sit
+/* truly clear and exactly like the HA and Glance cards beside them: those sit
    in embedded pages, which can't blur what's behind them, so Homepage's cards don't either; the wallpaper and the rain
    show through. Same 40% tint, sheen, edge, rim and 18 px corners as the HA panels (extras/home-assistant-glass-embed.js) */
 .service-card:not(:has(iframe)), .bookmark-text,
@@ -1954,8 +1945,7 @@ li.service .service-block[data-trend] {
   border: 0.5px solid rgba(255, 255, 255, 0.16) !important;
   box-shadow: var(--lg-rim-soft) !important;
 }
-/* menu bar: no band and no divider, it melts into the page like a macOS 26 toolbar over its content (user 16/10/2026;
-   was a light glass tint with a thin bright line along its bottom edge). The bar does not stay put when the page
+/* menu bar: no band and no divider, it melts into the page like a macOS 26 toolbar over its content. The bar does not stay put when the page
    scrolls, so nothing ever slides under it and no edge blur is needed. The drive capsules keep their own glass */
 @media (pointer: fine) and (min-width: 1025px) {
   #information-widgets {
@@ -1966,9 +1956,8 @@ li.service .service-block[data-trend] {
   }
 }
 /* tab bar, Stacks, banners and capsules: clear lenses */
-/* tab bar in line with the cards and the top bar (17/10/2026, user: their colour was "not in line with the rest"):
-   the same 40% tint, sheen, 0.16 hairline and soft rim (were a lighter 26% tint, a brighter 0.24/0.30 edge, a strong rim
-   and drop shadows) */
+/* tab bar in line with the cards and the top bar:
+   the same 40% tint, sheen, 0.16 hairline and soft rim */
 #myTab {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015) 60%), rgba(28, 28, 30, 0.40) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
@@ -1976,19 +1965,19 @@ li.service .service-block[data-trend] {
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;  /* no blur, like the cards: nothing passes under it */
 }
 /* (Stacks and banners: see STANDARD below) */
-/* even edges on standard-resolution screens (16/10/2026): a half-pixel border is drawn as one full pixel by Chrome but
+/* even edges on standard-resolution screens: a half-pixel border is drawn as one full pixel by Chrome but
    rounded per side by Firefox/Zen when a card sits between pixels (one edge bright, the other faint). A full 1 px
    hairline there looks the same in Chrome and even in Firefox; Retina screens keep the half-pixel hairline.
    Same rule in the HA panels (extras/home-assistant-glass-embed.js) */
 @media (max-resolution: 1.5dppx) {
   :is(.service-card:not(:has(iframe)), .bookmark-text, #myTab, .hp-folder, #hp-stack, .hp-note, .hp-live-pill),
   .service-card:has(.glance) .service-block:not(:has(iframe)) { border-width: 1px !important; }
-  /* the top bar's glass boxes too (17/10/2026: the weather/date/time box's right edge was the faint one) */
+  /* the top bar's glass boxes too */
   .widget-container:has(.resource-usage),
   #information-widgets-right::before { border-width: 1px !important; }
 }
-/* the Calendars tab's list cards (Movies, TV Episodes, Media Releases) keep still on hover: no growth and no brighter edge
-   (user 16/10/2026), like the calendar panels beside them */
+/* the Calendars tab's list cards (Movies, TV Episodes, Media Releases) keep still on hover: no growth and no brighter edge,
+   like the calendar panels beside them */
 li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media Releases"]) .service-card,
 li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media Releases"]) .service-card:hover,
 li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media Releases"]) .service-card:active {
@@ -1999,8 +1988,7 @@ li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media
   box-shadow: var(--lg-rim-soft) !important;
 }
 
-/* top bar items on frosted glass (17/10/2026, user: "can the content in the top row also all have frosted glass
-   containers?", then "standardisation would be great"): ONE glass recipe for every item in the bar, the same as the cards:
+/* top bar items on frosted glass: ONE glass recipe for every item in the bar, the same as the cards:
    each drive, the Live Activity capsules and one box holding the weather, date and time (the crest stands bare). Boxes 58 px
    tall with 14 px corners; the capsules keep their round ends and their coloured warning / good / problem tones */
 :root {
@@ -2017,13 +2005,13 @@ li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media
     box-sizing: border-box !important;
   }
   /* drives: the glass and a little side room; their own layout is left alone (making the box a flex column moved the name
-     beside the figure). No 2 px lift any more: with the name gone the box centres like the others */
+     beside the figure). The box centres like the others */
   .widget-container:has(.resource-usage) {
     padding: 0 12px !important;
     justify-content: center !important;
     transform: none !important;
   }
-  /* drive names back (16/12/2026, user: "disk bar add labels?"; hidden since 17/10/2026): a small line under the bar, lined
+  /* drive names back: a small line under the bar, lined
      up with the figure, like the phone */
   .widget-container:has(.resource-usage) > div:last-child:not(:first-child) {
     margin: 1px 0 0 34px !important; padding: 0 !important; text-align: left !important;
@@ -2032,9 +2020,9 @@ li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media
   /* the right box: ONE glass shape behind the weather, date and time (three Homepage widgets), drawn by the row itself
      from the weather's left edge to the end (custom.js rightBox sets --tb-box-left), so there are no seams between them */
   #information-widgets-right { column-gap: 0 !important; position: relative; isolation: isolate; }
-  /* no paint clipping on the bar's row (17/10/2026): content-visibility: auto (from the speed pass, #information-widgets > *)
+  /* no paint clipping on the bar's row: content-visibility: auto (from the speed pass, #information-widgets > *)
      clips drawing to the wrapper's own box, which ends exactly at the boxes' top, bottom and right edges, so those edges
-     lost their outer half-pixel on a 1.5x screen (user: top edges cut off, the right box's right end unlike its left).
+     lost their outer half-pixel on a 1.5x screen.
      The bar is always on screen, so the setting saved nothing here */
   #information-widgets > #widgets-wrap { content-visibility: visible !important; contain: none !important; }
   #information-widgets-right::before {
@@ -2052,7 +2040,7 @@ li.service:is([data-name="Movies"], [data-name="TV Episodes"], [data-name="Media
 }
 
 /* ============================================================================================================
-   STANDARD (17/10/2026, user: "standardise EVERYTHING"): three tiers, each defined once here, so every surface on the
+   STANDARD: three tiers, each defined once here, so every surface on the
    page reads from the same few values. The HA panels (extras/home-assistant-glass-embed.js) and Glance (extras/glance-glass.css)
    already use tier 1 exactly. Deliberate exception: the tab selector (#hp-tab-pill), the raised "you are here" lens.
    1. surfaces: cards, the top bar's boxes, the tab bar, the folder buttons: --std-glass, --std-edge, soft rim, 18 px
@@ -2081,7 +2069,7 @@ li.service .service-card :is(.rounded-md, .rounded-sm)[class*="bg-theme"] { bord
   box-shadow: var(--std-float-shadow) !important;
   border-radius: 18px !important;
 }
-/* the folder dropdowns are clearer, so the cards behind them show through (30/12/2026, user; 72% and a 30 px blur before) */
+/* the folder dropdowns are clearer, so the cards behind them show through */
 #hp-stack {
   background: var(--std-sheen), rgba(28, 28, 30, 0.42) !important;
   -webkit-backdrop-filter: blur(8px) !important; backdrop-filter: blur(8px) !important;
@@ -2092,7 +2080,7 @@ li.service .service-card :is(.rounded-md, .rounded-sm)[class*="bg-theme"] { bord
 
 /* END LIQUID GLASS */
 
-/* long card figures glide (custom.js glideValues, 16/10/2026, user): the Gotify card's Latest Message stays on one line; when too long they glide back and forth, resting at each end, with a soft fade at the
+/* long card figures glide: the Gotify card's Latest Message stays on one line; when too long they glide back and forth, resting at each end, with a soft fade at the
    edge, the same motion as the Live Activity capsules. A text-indent animation, so the text node Homepage updates stays put */
 .service-block.hp-glide-block { min-width: 0 !important; }
 .service-block-value.hp-glide { display: block !important; width: 100%; white-space: nowrap !important; overflow: hidden !important;
@@ -2103,7 +2091,7 @@ li.service .service-card :is(.rounded-md, .rounded-sm)[class*="bg-theme"] { bord
 @keyframes hp-glide { 0%, 12% { text-indent: 0; } 88%, 100% { text-indent: var(--shift, 0); } }
 @media (prefers-reduced-motion: reduce) { .service-block-value.hp-glide-on { animation: none; text-overflow: ellipsis !important; } }
 
-/* MacBook-size screens (16/12/2026, user: "the site looks odd on my macbook"): below 1800 px wide the half-width Home
+/* MacBook-size screens: below 1800 px wide the half-width Home
    Assistant panel fell back to its one-column layout (only the vacuum showed) and Glance to its phone layout, and 7 tiles per
    row cut names and figures off. Here the panel and the news each take the full width (news underneath) and the
    Applications sections show 4 tiles per row. Wider screens (the 3440 px PC) are unchanged */
@@ -2111,6 +2099,6 @@ li.service .service-card :is(.rounded-md, .rounded-sm)[class*="bg-theme"] { bord
   .services-group:has(:is(.home-assistant, .glance)) { flex-basis: 100% !important; max-width: 100% !important; }
   .services-list:is(.lg\:grid-cols-7, .lg\:grid-cols-8) { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
-/* Plex card with nothing playing (16/12/2026): Homepage fills the second row with a lone "-"; the row stays (the card keeps
+/* Plex card with nothing playing: Homepage fills the second row with a lone "-"; the row stays (the card keeps
    its height when a stream starts) but the dash is hidden (custom.js plexDash tags it) */
 [data-empty-dash] { visibility: hidden; }

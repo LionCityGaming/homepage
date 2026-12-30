@@ -301,7 +301,7 @@
             showStacks: true
             fields: [down, unhealthy, unknown]
           # not shown (custom.css hides it): every stack's name and state for custom.js's Live Activities, so a capsule
-          # can say which stack is down (16/10/2026). Komodo's read API (a POST to /read that can only read), same
+          # can say which stack is down. Komodo's read API (a POST to /read that can only read), same
           # key as the tile; Homepage sends it from the server, the key never reaches the page
           - type: customapi
             url: "{{HOMEPAGE_VAR_KOMODO_URL}}/read"
@@ -367,7 +367,7 @@
               - state: sensor.ha_updates
                 label: HA Updates
           # not shown (custom.css hides it): HA's weather for the background mood, the Nest Hubs' source
-          # (custom.js haWeatherPoll reads it as index 2; 15/10/2026)
+          # (custom.js haWeatherPoll reads it as index 2)
           - type: homeassistant
             url: "{{HOMEPAGE_VAR_HOME_ASSISTANT_INTERNAL_URL}}"
             key: "{{HOMEPAGE_VAR_HOME_ASSISTANT_TOKEN}}"
@@ -378,7 +378,7 @@
                 label: Temperature
                 value: "{attributes.temperature}"
           # not shown either: what custom.js's Live Activities read, as indexes 3-6 (Homepage returns at most four
-          # readings per Home Assistant widget, so they are split in fours; 16/10/2026)
+          # readings per Home Assistant widget, so they are split in fours)
           - type: homeassistant
             url: "{{HOMEPAGE_VAR_HOME_ASSISTANT_INTERNAL_URL}}"
             key: "{{HOMEPAGE_VAR_HOME_ASSISTANT_TOKEN}}"
@@ -428,11 +428,10 @@
               - state: calendar.holidays_in_singapore
                 label: Holiday
                 value: "{state}|{attributes.message}"
-              - state: binary_sensor.storeroom_door_sensor_contact   # on = open (Live Activities only; 16/10/2026)
+              - state: binary_sensor.storeroom_door_sensor_contact   # on = open (Live Activities only)
                 label: Store Room
           # not shown: the Premier League gameweek now on (number and its match days) from Fantasy Premier League,
           # read by custom.js's gameweek pop-up as index 7; FPL can't be read from the browser, so it comes through here
-          # (18/10/2026)
           - type: customapi
             url: "https://fantasy.premierleague.com/api/event-status/"
             refreshInterval: 900000
@@ -506,7 +505,7 @@
                   - any: true
                     to: Down
           # not shown (custom.css hides it): every Healthchecks check and its state, for custom.js's Live Activities
-          # (a job late or failed shows in the menu bar; 20/10/2026). Read-only API key
+          # (a job late or failed shows in the menu bar). Read-only API key
           - type: customapi
             url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:8000/api/v3/checks/"
             headers:
@@ -522,7 +521,7 @@
         description: Push Notifications
         siteMonitor: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6742"
         widgets:
-          # the newest message: its title across the first row, then its app and when it came (user, 26/12/2026; the
+          # the newest message: its title across the first row, then its app and when it came (the
           # Applications and Clients counts are gone). custom.js gotifyReceived keeps the time current
           - type: customapi
             url: "{{HOMEPAGE_VAR_GOTIFY_URL}}/message?limit=1"
@@ -586,7 +585,7 @@
         widgets:
           - type: scrutiny
             url: "http://{{HOMEPAGE_VAR_DOCKER_HOST}}:6090"
-          # second row across ALL drives (Proxmox NVMe + the NAS's four, 15/10/2026): custom.js scrutinyPoll fills in
+          # second row across ALL drives (Proxmox NVMe + the NAS's four): custom.js scrutinyPoll fills in
           # the hottest drive's temperature, the most power-on hours, and the oldest of the drives' latest readings
           # (so one collector going quiet shows). The mappings (the NVMe) only show until custom.js has read them
           - type: customapi
@@ -941,7 +940,7 @@
               label: Coverage
               format: percent
 
-    # Tiles without a stats widget go last (user rule, 14/10/2026)
+    # Tiles without a stats widget go last
     - Teamarr:
         icon: /images/icons/colour/teamarr.svg
         href: "https://teamarr.{{HOMEPAGE_VAR_DOMAIN}}"

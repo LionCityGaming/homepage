@@ -21,7 +21,7 @@ pwa:
     - src: /images/icons/logo.ico
       type: image/x-icon
       sizes: any
-    # Android app icon (17/12/2026, user): the outline lion on a dark background; "maskable" lets the launcher crop it to
+    # Android app icon: the outline lion on a dark background; "maskable" lets the launcher crop it to
     # its own shape instead of putting the transparent .ico on a white circle. Files in images/icons (not Ansible-managed)
     - src: /images/icons/app-icon-192.png
       type: image/png

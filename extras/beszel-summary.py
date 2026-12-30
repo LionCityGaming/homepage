@@ -1,4 +1,4 @@
-"""Beszel summary for the Homepage Beszel tile's second row (15/10/2026).
+"""Beszel summary for the Homepage Beszel tile's second row.
 
 Homepage's own Beszel widget shows either the totals or one machine; it cannot show "which machine is
 busiest" across all of them, and Beszel's API needs a login token that expires. This logs in to the hub
@@ -6,7 +6,7 @@ with the same login the widget uses (BESZEL_USER / BESZEL_PASSWORD from the envi
 reads all systems every minute and serves the result on :8091 for Homepage's customapi widget:
   {"busiest": "Proxmox (16%)", "fullest": "Synology (71%)", "systems": 11, "updated": "..."}
 and on :8091/history the last 24 hours of each machine's CPU and memory use, one reading per 20 minutes, for the
-small trend lines on Homepage's server cards (16/10/2026):
+small trend lines on Homepage's server cards:
   {"Proxmox": {"cpu": [4.2, 5.1, ...], "mem": [79.1, ...]}, ..., "updated": "..."}   (oldest first, up to 72 each)
 Only reachable on the komodo Docker network (no published port). Standard library only."""
 import json, os, threading, time, urllib.parse, urllib.request
