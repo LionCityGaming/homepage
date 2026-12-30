@@ -13,19 +13,19 @@
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>Put the <code>.yaml</code>, <code>.css</code> and <code>.js</code> <a href="#files">files</a> in your Homepage <code>config</code> folder.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>Put <a href="compose.yaml"><code>compose.yaml</code></a> in a new folder, and the <a href="#files">config files</a> in a <code>config</code> folder inside it.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-2-fill.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <a href=".env.example"><code>.env.example</code></a> to <code>.env</code>, fill it in, and add <code>env_file: .env</code> to your compose file.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-2-fill.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <a href=".env.example"><code>.env.example</code></a> to <code>.env</code> and fill it in. Only <code>HOMEPAGE_ALLOWED_HOSTS</code> is required.</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/step-3-remove.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <a href="services.yaml"><code>services.yaml</code></a>, and empty groups from <a href="settings.yaml"><code>settings.yaml</code></a>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-4-set.svg" width="40" height="48" alt=""><strong>Set Your Location & Disks</strong><br>Both are in <a href="widgets.yaml"><code>widgets.yaml</code></a>. Point the disks at folders mounted in the container.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-4-set.svg" width="40" height="48" alt=""><strong>Set Your Location & Disks</strong><br>Set both in <a href="widgets.yaml"><code>widgets.yaml</code></a>, and mount the disks in <a href="compose.yaml"><code>compose.yaml</code></a>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-5-icons.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Mount <code>./images:/app/public/images</code>, then copy the whole <a href="icons/"><code>icons</code></a> folder into <code>images</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-5-icons.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Copy the whole <a href="icons/"><code>icons</code></a> folder into an <code>images</code> folder beside <code>compose.yaml</code>.</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/step-6-start.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
@@ -35,12 +35,19 @@
 > [!TIP]
 > The weather needs a free [OpenWeatherMap](https://openweathermap.org/) key in `HOMEPAGE_VAR_OPENWEATHERMAP_API_KEY`. To do without one, swap the widget for Homepage's `openmeteo`.
 
+> [!TIP]
+> Already running Homepage? Add the `env_file` and `images` lines from [`compose.yaml`](compose.yaml) to your own compose file.
+
 > [!NOTE]
 > The background photo isn't included: put your own at `images/backgrounds/mountain.jpg`. Homepage only serves pictures that were there when it started, so restart it after adding any.
 
 ## Files
 
 <table>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/compose.svg" width="40" height="48" alt=""><a href="compose.yaml"><strong><code>compose.yaml</code></strong></a><br>Starts Homepage</td>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><a href="bookmarks.yaml"><strong><code>bookmarks.yaml</code></strong></a><br>Sample links for the folder buttons</td>
+  </tr>
   <tr>
     <td width="2000"><img align="left" src="screenshots/chips/layout.svg" width="40" height="48" alt=""><a href="settings.yaml"><strong><code>settings.yaml</code></strong></a><br>Layout, tabs and theme</td>
     <td width="2000"><img align="left" src="screenshots/chips/services.svg" width="40" height="48" alt=""><a href="services.yaml"><strong><code>services.yaml</code></strong></a><br>Every service and its widgets</td>

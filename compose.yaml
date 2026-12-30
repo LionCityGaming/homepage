@@ -1,0 +1,18 @@
+# Example compose file. Put it in a folder of its own, with these beside it:
+#   .env      your details (copy .env.example)
+#   config/   the other .yaml files, custom.css and custom.js
+#   images/   the icons folder
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.11.0
+    container_name: homepage
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./config:/app/config
+      - ./images:/app/public/images
+      # The disks in widgets.yaml: change the left side to your own folders
+      # - /mnt/data:/data:ro
+      # - /mnt/usb:/usb:ro
+    restart: unless-stopped

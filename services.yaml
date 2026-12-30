@@ -724,7 +724,7 @@
         widget:
           type: sabnzbd
           url: "{{HOMEPAGE_VAR_NZBFAST_URL}}"
-          key: "{{HOMEPAGE_FILE_NZBFAST_API_KEY}}"
+          key: "{{HOMEPAGE_VAR_NZBFAST_API_KEY}}"
 
     - Seerr:
         icon: /images/icons/colour/seerr.svg

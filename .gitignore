@@ -11,6 +11,8 @@
 !services.yaml
 !settings.yaml
 !widgets.yaml
+!bookmarks.yaml
+!compose.yaml
 !.env.example
 !logo.png
 !LICENSE

@@ -12,11 +12,11 @@
 
 # <img src="../screenshots/chips/folders.svg" width="40" height="48" align="absmiddle" alt=""> Folder Buttons, Disks & Currency
 
-All in `custom.js`:
+Set these in `custom.js`:
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="../screenshots/chips/folders.svg" width="40" height="48" alt=""><strong>Folder Buttons</strong><br>List your bookmark groups in <code>STACKS</code>, with a symbol and colour each in <code>STACK_LOOK</code>.</td>
+    <td width="2000"><img align="left" src="../screenshots/chips/folders.svg" width="40" height="72" alt=""><strong>Folder Buttons</strong><br>Put your links in <a href="../bookmarks.yaml"><code>bookmarks.yaml</code></a>.<br>List its groups in <code>STACKS</code>, with a symbol and colour each in <code>STACK_LOOK</code>.</td>
   </tr>
   <tr>
     <td width="2000"><img align="left" src="../screenshots/chips/disk.svg" width="40" height="48" alt=""><strong>Disks</strong><br>Rename the ones in <code>DISKS</code> to match your labels.</td>
