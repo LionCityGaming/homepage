@@ -53,10 +53,11 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## Setup
 
-1. Copy the files into your Homepage `config` folder, and `icons/` into its images folder.
-2. Copy `.env.example` to `.env` and fill in what you use.
-3. Delete the services you don't run.
-4. Restart Homepage.
+1. Copy the `.yaml`, `.css` and `.js` files into your Homepage `config` folder.
+2. Mount a folder at `/app/public/images` in the Homepage container, and copy the whole `icons` folder into it.
+3. Copy `.env.example` to `.env`, fill in what you use, and add `env_file: .env` to your compose file.
+4. Delete the services you don't run from `services.yaml`.
+5. Run `docker compose up -d`.
 
 [The steps in detail](CONFIGURATION.md#setup-in-detail)
 

@@ -31,11 +31,11 @@ The details behind the [dashboard](README.md): every feature, the full setup, wh
 
 ## Setup in detail
 
-1. Copy the files into your Homepage `config` folder.
+1. Copy the `.yaml`, `.css` and `.js` files into your Homepage `config` folder.
 2. Copy `.env.example` to `.env`, fill in what you use, and pass it to the Homepage container (`env_file: .env` in compose). Homepage swaps every `{{HOMEPAGE_VAR_...}}` in the YAML for the matching variable.
 3. Delete the services you don't run from `services.yaml`, and their groups from the `layout` in `settings.yaml`.
 4. Set your own location in the `openweathermap` widget in `widgets.yaml` and add a free [OpenWeatherMap](https://openweathermap.org/) API key as `HOMEPAGE_VAR_OPENWEATHERMAP_API_KEY`. No key? Swap it for Homepage's `openmeteo` widget, which needs none.
-5. Copy `icons/` to the folder mounted at Homepage's `/app/public/images/icons`, then restart Homepage once, as it only serves files that existed when it started. A few pictures, such as the background under `/images/backgrounds/`, are not included: use your own.
+5. Mount a folder at `/app/public/images` in the Homepage container (for example `./images:/app/public/images`) and copy the whole `icons` folder into it, so the icons end up in `images/icons/colour`. Then run `docker compose up -d`. If you add pictures later, restart Homepage once, as it only serves files that existed when it started. A few pictures, such as the background under `/images/backgrounds/`, are not included: use your own.
 
 ## Files
 
