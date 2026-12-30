@@ -56,25 +56,22 @@ There is a **Bookmarks** tab too, with the same links as the folder buttons. It 
 
 ## Address Options
 
-Add these to the Homepage address to try things out. Combine them with `&`, for example `?mood=rain&sky=night`.
+Add these to the Homepage address, joined with `&`: `?mood=rain&sky=night`
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>Weather</strong><br><code>?mood=clear</code> <code>partly</code> <code>cloudy</code> <code>rain</code> <code>storm</code>, or <code>?mood=cycle</code> to step through all eight looks</td>
+    <td width="2000"><img align="left" src="screenshots/chips/wallpaper.svg" width="40" height="48" alt=""><strong>Weather</strong><br><code>?mood=storm</code>, or <code>?mood=cycle</code> for all</td>
+    <td width="2000"><img align="left" src="screenshots/chips/moon.svg" width="40" height="48" alt=""><strong>Time of Day</strong><br><code>&amp;sky=night</code>, after a weather</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/moon.svg" width="40" height="48" alt=""><strong>Time of Day</strong><br><code>&amp;sky=day</code> <code>night</code> <code>dawn</code> <code>dusk</code>, together with a weather</td>
+    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><strong>Live Activities</strong><br><code>?live=demo</code> samples, <code>?live=0</code> off</td>
+    <td width="2000"><img align="left" src="screenshots/chips/banners.svg" width="40" height="48" alt=""><strong>Notification Banners</strong><br><code>?note=test</code> brief, <code>?note=hold</code> stays</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><strong>Live Activities</strong><br><code>?live=demo</code> shows samples, <code>?live=0</code> turns them off</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/banners.svg" width="40" height="48" alt=""><strong>Notification Banners</strong><br><code>?note=test</code> shows two samples, <code>?note=hold</code> keeps them on screen</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/clock.svg" width="40" height="48" alt=""><strong>Idle Dimming</strong><br><code>?idle=10</code> dims after 10 seconds, <code>?idle=0</code> never dims</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><strong>Folder Buttons</strong><br><code>?dock=0</code> hides them and brings the Bookmarks tab back</td>
+    <td width="2000"><img align="left" src="screenshots/chips/clock.svg" width="40" height="48" alt=""><strong>Idle Dimming</strong><br><code>?idle=10</code> in 10 seconds, <code>?idle=0</code> never</td>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><strong>Folder Buttons</strong><br><code>?dock=0</code> for a Bookmarks tab instead</td>
   </tr>
 </table>
+
+**Weather:** `clear`, `partly`, `cloudy`, `rain`, `storm`\
+**Time of Day:** `day`, `night`, `dawn`, `dusk`
