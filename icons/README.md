@@ -1,14 +1,15 @@
 # Icons
 
-105 app icons in one style: outlines in each app's own colours on a softly tinted chip, as SVG, made for dark dashboards.
+105 app icons in one style: outlines in each app's own colours, as SVG, made for dark dashboards.
 
-**[Download all of them (zip)](https://github.com/LionCityGaming/homepage/raw/main/icons/homepage-icons.zip)**, or open one below and save it.
+<a href="https://github.com/LionCityGaming/homepage/raw/main/icons/homepage-icons.zip"><img src="../screenshots/buttons/download-icons.svg" width="174" height="40" alt="Download All Icons"></a>
 
 ![All the icons](../screenshots/icons.webp)
 
-To use them in Homepage, copy the files to a folder mounted under `/app/public/images`, restart Homepage once, and point a service at one: `icon: /images/icons/colour/plex.svg`.
+> [!TIP]
+> For Homepage, copy the whole `icons` folder into the one mounted at `/app/public/images`, restart Homepage once, and use `icon: /images/icons/colour/plex.svg`.
 
-A few are pale and hard to see on GitHub's light theme; they are meant for a dark background, as in the picture above.
+A few are pale and hard to see on GitHub's light theme.
 
 | | | | | |
 |:-:|:-:|:-:|:-:|:-:|

@@ -1,80 +1,118 @@
-# Configuration
+<p align="center">
+  <a href="README.md"><img src="logo.png" alt="Back to the README" width="90"></a>
+</p>
 
-The details behind the [dashboard](README.md): every feature, the full setup, what each file does, the cards that need a helper, and the options.
+<h1 align="center">Configuration</h1>
 
-- [Everything it does](#everything-it-does)
-- [Setup in detail](#setup-in-detail)
-- [Files](#files)
-- [Tabs](#tabs)
-- [Cards and features](#cards-and-features)
-- [Address options](#address-options)
-- [On phones](#on-phones)
-- [Extras](#extras)
-- [Credits](#credits)
+<p align="center">
+  <a href="#everything-it-does"><img src="screenshots/buttons/features.svg" width="134" height="40" alt="Features"></a>
+  <a href="#setup-in-detail"><img src="screenshots/buttons/setup.svg" width="134" height="40" alt="Setup"></a>
+  <a href="#files"><img src="screenshots/buttons/files.svg" width="134" height="40" alt="Files"></a>
+  <a href="#tabs"><img src="screenshots/buttons/tabs.svg" width="134" height="40" alt="Tabs"></a>
+</p>
 
-## Everything it does
+<p align="center">
+  <a href="#cards"><img src="screenshots/buttons/cards.svg" width="134" height="40" alt="Cards"></a>
+  <a href="#address-options"><img src="screenshots/buttons/address-options.svg" width="154" height="40" alt="Address Options"></a>
+  <a href="#extras"><img src="screenshots/buttons/extras.svg" width="134" height="40" alt="Extras"></a>
+  <a href="#credits"><img src="screenshots/buttons/credits.svg" width="134" height="40" alt="Credits"></a>
+</p>
 
-- **Liquid Glass.** See-through cards with a bright top edge, a clear lens that glides to the open tab, and a menu bar with no band of its own.
-- **A living wallpaper.** Colours for night, dawn, day and dusk, with sun, clouds, rain, storms and stars that follow the forecast.
-- **Live Activities.** Boxes in the menu bar that only appear while something is happening: a service down, a door open, your team's match, the next meeting, the washer, Plex, Spotify or a download.
-- **Bookmark folders as buttons.** Your bookmark groups sit under the tabs as named buttons, each opening in clear glass.
-- **One icon set.** 105 app icons drawn as outlines in their own brand colours. [Browse or download them](icons/).
-- **Matching panels.** Home Assistant and Glance shown inside the page wear the same glass, using the styles in [Extras](#extras).
-- **Notification banners.** New Gotify messages slide in like macOS banners, and urgent ones stay until closed.
-- **Gameweek results.** Every Premier League match of the week, live, from a button on the table.
-- **Trend lines and disk meters.** The last 24 hours on the server cards, and disks that turn amber at 75% and red at 90%.
-- **Sections that fold.** Click a heading to hide its figures, or one switch for all of them.
-- **Glass search.** Start typing anywhere to open it.
-- **Quiet by default.** Healthy apps hide their green dot until you hover, and the page fades to a dim clock when left alone.
-- **A map behind the lion.** The logo links to any page you like, here a [network map that draws itself](https://github.com/LionCityGaming/homelab-map).
-- **Laptops and phones.** Fewer cards per row on smaller screens, and phones get a layout of their own.
+## Everything It Does
 
-## Setup in detail
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""><br><strong>Liquid Glass</strong><br>See-through cards with a bright top edge, and a clear lens that glides to the open tab.</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""><br><strong>A Living Wallpaper</strong><br>Night, dawn, day and dusk, with sun, clouds, rain, storms and stars from the forecast.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""><br><strong>Live Activities</strong><br>A service down, a door open, your team's match, the next meeting, the washer, Plex, Spotify or a download.</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""><br><strong>Bookmark Folders</strong><br>Your bookmark groups as named buttons under the tabs.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""><br><strong>105 App Icons</strong><br>Outlines in each app's own colours. <a href="icons/">Browse them</a>.</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""><br><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass, with the styles in <a href="#extras">Extras</a>.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/banners.svg" width="40" height="40" alt=""><br><strong>Notification Banners</strong><br>New Gotify messages slide in like on a Mac. Urgent ones stay until closed.</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/gameweek.svg" width="40" height="40" alt=""><br><strong>Gameweek Results</strong><br>Every Premier League match of the week, live.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/trends.svg" width="40" height="40" alt=""><br><strong>Trend Lines & Disks</strong><br>The last 24 hours on the server cards. Disks turn amber at 75% and red at 90%.</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/fold.svg" width="40" height="40" alt=""><br><strong>Sections That Fold</strong><br>Click a heading to hide its figures, or use one switch for all.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/search.svg" width="40" height="40" alt=""><br><strong>Glass Search</strong><br>Start typing anywhere to open it.</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/quiet.svg" width="40" height="40" alt=""><br><strong>Quiet by Default</strong><br>Healthy apps hide their dot until you hover, and an idle page fades to a dim clock.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="screenshots/chips/map.svg" width="40" height="40" alt=""><br><strong>A Map Behind the Lion</strong><br>The logo opens any page you like, here a <a href="https://github.com/LionCityGaming/homelab-map">network map that draws itself</a>.</td>
+    <td width="50%" valign="top"><img src="screenshots/chips/devices.svg" width="40" height="40" alt=""><br><strong>Laptops & Phones</strong><br>Fewer cards per row on small screens, and phones get their own layout.</td>
+  </tr>
+</table>
+
+## Setup in Detail
 
 1. Copy the `.yaml`, `.css` and `.js` files into your Homepage `config` folder.
-2. Copy `.env.example` to `.env`, fill in what you use, and pass it to the Homepage container (`env_file: .env` in compose). Homepage swaps every `{{HOMEPAGE_VAR_...}}` in the YAML for the matching variable.
-3. Delete the services you don't run from `services.yaml`, and their groups from the `layout` in `settings.yaml`.
-4. Set your own location in the `openweathermap` widget in `widgets.yaml` and add a free [OpenWeatherMap](https://openweathermap.org/) API key as `HOMEPAGE_VAR_OPENWEATHERMAP_API_KEY`. No key? Swap it for Homepage's `openmeteo` widget, which needs none.
-5. Mount a folder at `/app/public/images` in the Homepage container (for example `./images:/app/public/images`) and copy the whole `icons` folder into it, so the icons end up in `images/icons/colour`. Then run `docker compose up -d`. If you add pictures later, restart Homepage once, as it only serves files that existed when it started. A few pictures, such as the background under `/images/backgrounds/`, are not included: use your own.
+2. Copy `.env.example` to `.env`, fill in what you use, and add `env_file: .env` to your compose file. Homepage swaps every `{{HOMEPAGE_VAR_...}}` in the YAML for the matching variable.
+3. Delete the services you don't run from `services.yaml`, and any empty groups from the `layout` in `settings.yaml`.
+4. In `widgets.yaml`, set your location, and point the disks at folders mounted in the container (`/data` and `/usb` here).
+5. Mount a folder at `/app/public/images` (for example `./images:/app/public/images`) and copy the whole `icons` folder into it.
+6. Run `docker compose up -d`.
+
+> [!TIP]
+> The weather needs a free [OpenWeatherMap](https://openweathermap.org/) key in `HOMEPAGE_VAR_OPENWEATHERMAP_API_KEY`. To do without one, swap the widget for Homepage's `openmeteo`.
+
+> [!NOTE]
+> The background photo isn't included: put your own at `images/backgrounds/mountain.jpg`. Homepage only serves pictures that were there when it started, so restart it after adding any.
 
 ## Files
 
-| File | What it does |
+| File | What It Does |
 |---|---|
-| `settings.yaml` | Layout, tabs and theme settings |
+| `settings.yaml` | Layout, tabs and theme |
 | `services.yaml` | Every service and its widgets |
 | `widgets.yaml` | The menu bar: lion, title, weather, date, time and disks |
-| `custom.css` | The whole look, grouped by part of the page, with the Liquid Glass layer at the end and each part's phone rules beside it |
-| `custom.js` | The Live Activities, idle dimming, the folder buttons, notification banners, the gliding tab lens, trend lines, weather moods, disk colours, the phone layout and small tidy-ups (tidier dates, one row per show in Media Releases, numbers that fit their cards) |
+| `custom.css` | The whole look |
+| `custom.js` | Everything that moves or updates: Live Activities, folder buttons, banners, trend lines, weather and the phone layout |
 | `.env.example` | Every variable the config uses, with no values |
-| `icons/` | The outline icon set in colour (also as a zip, with a table of every icon), the lion and the app icons for phones |
-| `extras/` | Matching styles for Home Assistant and Glance, and small helpers for the Gotify, Gatus and Beszel cards |
-| `screenshots/` | The pictures and the video tour in the README |
+| `icons/` | The icon set, also as a zip |
+| `extras/` | Helpers and matching styles, see [Extras](#extras) |
 
 ## Tabs
 
-| Tab | What's on it |
+| Tab | What's on It |
 |---|---|
-| **Home** | Server cards (Proxmox, Proxmox Backup Server, Synology, Plex), a Home Assistant panel and a Glance news feed with exchange rates |
-| **Applications** | Every self-hosted app, grouped: Infrastructure, Networking & Security, Media Acquisition, Media Tools, Personal & Productivity, Utilities |
-| **Calendars** | Calendars, a to-do list, Premier League fixtures and table, recently downloaded films and episodes, and upcoming releases |
-| **Bookmarks** | Everyday links in eight groups. Hidden while the folder buttons show, as they hold the same links; `?dock=0` brings the tab back |
-| **Mobile** | A compact status view used automatically on phones (see [On phones](#on-phones)) |
+| **Home** | Servers, a Home Assistant panel, news and exchange rates |
+| **Applications** | Every app, in six groups |
+| **Calendars** | Calendars, a to-do list, the Premier League, recent downloads and upcoming releases |
+| **Bookmarks** | Eight groups of links. Hidden while the folder buttons show, as they hold the same links |
+| **Mobile** | Used automatically on phones: three disks, three server cards, then every app as a tile with its status dot |
 
-## Cards and features
+## Cards
 
-### Cards with two rows of figures
+These cards need something extra. Open the ones you use.
 
-UniFi, Komodo, Gotify, Gatus and Beszel show a second row from a second widget on the same card. UniFi's comes from Home Assistant's UniFi Network integration through a long-lived token (`HOMEPAGE_VAR_HOME_ASSISTANT_TOKEN`; a non-admin user is enough, as the card only reads states). Rename the `sensor.<ssid>_clients` entities to your own Wi-Fi networks, and add `sensor.unifi_gear_online` as a Home Assistant template helper with your gateway, access points and switches:
+<details>
+<summary><strong>UniFi & Two-Row Cards</strong></summary>
+
+UniFi, Komodo, Gotify, Gatus and Beszel show a second row from a second widget on the same card.
+
+UniFi's second row comes from Home Assistant's UniFi Network integration, through a long-lived token in `HOMEPAGE_VAR_HOME_ASSISTANT_TOKEN`. A non-admin user is enough. Rename the `sensor.<ssid>_clients` entities to your own Wi-Fi networks, and add `sensor.unifi_gear_online` as a template helper listing your gateway, access points and switches:
 
 ```jinja
 {% set gear = ['sensor.gateway_state', 'sensor.ap_living_room_state', 'sensor.switch_office_state'] %}
 {{ gear | select('is_state', 'connected') | list | count }}/{{ gear | count }}
 ```
 
-### Home Assistant card
+</details>
 
-Two rows of three, all from template helpers, as the card only reads states: Lights On, Aircons On and Fans On, then People Home, Server Cost and HA Updates. Server Cost is the monthly cost of the servers' power: a Statistics helper (`sensor.server_power_24h_average`, the mean of your power sensor over 24 hours) and your tariff in `input_number.electricity_tariff`:
+<details>
+<summary><strong>Home Assistant</strong></summary>
+
+All six figures are template helpers: Lights On, Aircons On, Fans On, People Home, Server Cost and HA Updates.
+
+Server Cost is the monthly cost of the servers' power. It needs a Statistics helper (`sensor.server_power_24h_average`, the mean of your power sensor over 24 hours) and your tariff in `input_number.electricity_tariff`:
 
 ```jinja
 {%- set w = states('sensor.server_power_24h_average') | float(none) -%}
@@ -82,80 +120,102 @@ Two rows of three, all from template helpers, as the card only reads states: Lig
 {{ (w / 1000 * 24 * 30 * t) | round(2) if w is not none and t is not none else none }}
 ```
 
-`custom.js` shows it with two decimals (Home Assistant drops a trailing zero). HA Updates counts the updates waiting: `{{ states.update | selectattr('state', 'eq', 'on') | list | count }}`.
+HA Updates counts the updates waiting:
 
-### Gotify
+```jinja
+{{ states.update | selectattr('state', 'eq', 'on') | list | count }}
+```
 
-The first row shows the newest message, and the second the app it came from and when it arrived. Messages only carry the app's id, so the `remap` list under the Gotify card turns ids into names; fill it with your own apps (the notification banners use the same names, from `NOTE_APPS` in `custom.js`). `custom.js` keeps the time current from the file that `extras/gotify-count.sh` writes.
+</details>
 
-### Gatus
+<details>
+<summary><strong>Gotify</strong></summary>
 
-The second row shows whether each server is up. Homepage can only pick Gatus checks by their position in the list, which shifts whenever you add one, so `extras/gatus-servers.py` writes them to a small file by name instead. Change the names under the Gatus card to your own checks.
+The card shows the newest message, the app it came from and when it arrived.
 
-### Beszel and the trend lines
+- Messages only carry the app's id. Fill the `remap` list under the card with your own apps, and `NOTE_APPS` in `custom.js` for the banners.
+- The arrival time comes from the file that `extras/gotify-count.sh` writes.
 
-The Beszel card's second row (the busiest system and the fullest disk) and the trend lines on the server cards both come from `extras/beszel-summary.py`, a tiny service that logs in to Beszel with the widget's user. It serves the summary at `/` and the last 24 hours of CPU and memory per machine at `/history`, read by a hidden widget on the Beszel card. Match the card names to your Beszel systems in `TREND_CARDS` in `custom.js`.
+</details>
 
-### Live Activities
+<details>
+<summary><strong>Gatus</strong></summary>
 
-The boxes are a list of sources in `custom.js` (`LIVE_SOURCES`); each reads its data and returns boxes, so adding one is a small block. They read through Homepage's own proxy, so no keys reach the browser. Home Assistant returns at most four readings per widget, so the Home Assistant card carries four hidden extra widgets with the entities the capsules watch (washer, doors, gate, blinds, sun, vacuum, Spotify accounts named "Spotify <name>", calendars); rename them to yours. The Komodo card has two hidden widgets that ask Komodo's read API for every stack and container (`params: {limit: 0}`, as Komodo otherwise answers with one page of 50), so a box can say which one is down. The football team is `LIVE_TEAM` in `custom.js` (ESPN's abbreviation, name and competitions); scores and club badges come from ESPN's public scoreboard, using ESPN's versions of the badges made for dark backgrounds where a club has one.
+The second row shows whether each server is up. Homepage can only pick Gatus checks by their position, which shifts when you add one, so `extras/gatus-servers.py` writes them to a file by name. Change the names under the card to your own checks.
 
-### Gameweek results
+</details>
 
-The button sits over the Premier League table card (the iframe with class `epl`), so keep that class or point `gwButton()` in `custom.js` at your own card. Fantasy Premier League says which gameweek is on and its match days; its API can't be read from a browser, so the Home Assistant card carries one more hidden widget (a `customapi` reading `https://fantasy.premierleague.com/api/event-status/`, index 7). ESPN's scoreboard for each of those days gives the scores, state and badges.
+<details>
+<summary><strong>Beszel & Trend Lines</strong></summary>
 
-### The folder buttons
+Both come from `extras/beszel-summary.py`, a small service that logs in to Beszel with the widget's user. It serves the busiest system and the fullest disk at `/`, and 24 hours of CPU and memory at `/history`. Match the card names to your Beszel systems in `TREND_CARDS` in `custom.js`.
 
-They follow `STACKS` in `custom.js`: your bookmark group names from `services.yaml`, in the order you want them. `STACK_LOOK` holds each group's symbol and colour, so give every group in the list an entry there. However many you list share the width of the row equally.
+</details>
 
-### Disks and currency
+<details>
+<summary><strong>Live Activities</strong></summary>
 
-The disk names that get their own icon and colour are the `DISKS` list in `custom.js`; rename them to match your labels. `custom.js` also shows Singapore dollar amounts as `$` instead of `SGD` (the `currency()` step); change or remove it for your own currency.
+Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Homepage's own proxy, so no keys reach the browser.
 
-## Address options
+- **Home Assistant:** the card carries four hidden widgets with the entities to watch (washer, doors, gate, blinds, sun, vacuum, Spotify, calendars), as each widget returns at most four readings. Rename them to yours; Spotify accounts are named "Spotify <name>".
+- **Komodo:** two hidden widgets list every stack and container, so a box can say which one is down. Keep `params: {limit: 0}`, or Komodo only answers with the first 50.
+- **Football:** set your team in `LIVE_TEAM`. Scores and club badges come from ESPN.
 
-Add these to the Homepage address to preview or switch things. They combine with `&`, for example `?mood=rain&sky=night`.
+</details>
 
-| Option | What it does |
+<details>
+<summary><strong>Gameweek Results</strong></summary>
+
+The button sits over the Premier League table, the iframe with class `epl`. Keep that class, or point `gwButton()` in `custom.js` at your own card.
+
+Fantasy Premier League says which gameweek is on. A browser can't read its API, so the Home Assistant card carries one more hidden widget that reads `https://fantasy.premierleague.com/api/event-status/` (index 7). ESPN gives the scores.
+
+</details>
+
+<details>
+<summary><strong>Folder Buttons, Disks & Currency</strong></summary>
+
+All in `custom.js`:
+
+- **Folder buttons:** list your bookmark groups in `STACKS`, and give each a symbol and colour in `STACK_LOOK`.
+- **Disks:** rename the ones in `DISKS` to match your labels.
+- **Currency:** `currency()` shows Singapore dollars as `$`. Change or remove it for your own.
+
+</details>
+
+## Address Options
+
+Add these to the Homepage address to try things out. Combine them with `&`, for example `?mood=rain&sky=night`.
+
+| Option | What It Does |
 |---|---|
-| `?mood=clear` `partly` `cloudy` `rain` `storm` | Shows that weather mood now |
-| `&sky=day` `night` `dawn` `dusk` | With `mood`: the time of day to show it at |
-| `?mood=cycle` | Steps through all eight looks, one every 12 seconds, with a caption |
-| `?live=demo` | Sample Live Activities |
-| `?live=0` | Live Activities off |
-| `?note=test` | Two sample notification banners (`?note=hold` keeps both on screen) |
-| `?idle=10` | Idle dimming after 10 seconds, to try it (`?idle=0` turns it off) |
+| `?mood=clear` `partly` `cloudy` `rain` `storm` | Shows that weather now |
+| `&sky=day` `night` `dawn` `dusk` | The time of day to show it at |
+| `?mood=cycle` | Steps through all eight looks |
+| `?live=demo` | Sample Live Activities (`?live=0` turns them off) |
+| `?note=test` | Two sample banners (`?note=hold` keeps them on screen) |
+| `?idle=10` | Dims after 10 idle seconds (`?idle=0` never dims) |
 | `?dock=0` | No folder buttons, and the Bookmarks tab comes back |
-
-## On phones
-
-Phones get their own compact layout automatically, with no separate app or address:
-
-- The three disks side by side at the top
-- Proxmox, Synology and Proxmox Backup Server as three server cards, each with its two key numbers
-- Every app as a small tile, three across, with its status dot always showing, so the page works as a quick health check. Tap the Apps heading to fold them away; the phone remembers it
-- The background still follows the time of day and the weather
-- Tabs, the folder buttons and Live Activities are left out: the Mobile tab is the whole page
 
 ## Extras
 
-| File | What it does |
+Each file starts with its own instructions.
+
+| File | What It Does |
 |---|---|
-| `extras/home-assistant-glass-embed.js` | Gives Home Assistant dashboards shown inside Homepage the same Liquid Glass look: see-through page, matching tint, sheen, rim and hairline, the same font, no hover effects, and button names too long for their tile glide like Homepage's instead of being cut off. It only applies inside an iframe, so Home Assistant itself looks unchanged. Set `EMBEDS` at the top to your dashboards and add it as a dashboard resource (instructions in the file) |
-| `extras/home-assistant-touch-spring.js` | An iOS-style press and bounce for tiles on phone and wall-tablet dashboards, without Android's square tap highlight. Set `PAGES` at the top to your dashboards |
-| `extras/glance-glass.css` | The same look for [Glance](https://github.com/glanceapp/glance): add it to the end of your Glance custom CSS |
-| `extras/beszel-summary.py` | Serves the Beszel card's second row and the trend-line history. Run it next to Beszel with `BESZEL_USER` and `BESZEL_PASSWORD` set, on the same Docker network as Homepage |
-| `extras/gotify-count.sh` | Writes when Gotify's newest message arrived, plus its real counts (instructions in the file) |
-| `extras/gatus-servers.py` | Writes each Gatus check's state by name for the Gatus card (instructions in the file) |
+| `home-assistant-glass-embed.js` | The glass look for Home Assistant dashboards shown inside Homepage. Home Assistant itself looks unchanged |
+| `home-assistant-touch-spring.js` | An iOS-style press and bounce for tiles on phones and wall tablets |
+| `glance-glass.css` | The same look for [Glance](https://github.com/glanceapp/glance) |
+| `beszel-summary.py` | The Beszel card's second row and the trend lines |
+| `gotify-count.sh` | When Gotify's newest message arrived, plus its real counts |
+| `gatus-servers.py` | Each Gatus check's state by name |
 
 ## Credits
 
-- [Homepage](https://github.com/gethomepage/homepage) by the gethomepage team
-- Fonts: Apple's San Francisco (the system font on Apple devices) and [Inter](https://rsms.me/inter/) from Google Fonts everywhere else
-- Icons: redrawn as outlines from [selfh.st icons](https://selfh.st/icons/) (used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed), [Simple Icons](https://simpleicons.org/) and the apps' own logos, with [Material Design Icons](https://pictogrammers.com/library/mdi/) and a [Lucide](https://lucide.dev/) wrench. The logos and names belong to their owners
-- The gold lion is the Lion City Gaming logo
-- Weather: [OpenWeatherMap](https://openweathermap.org/)
-- Scores and club badges: ESPN's public scoreboard
-- Gameweeks: [Fantasy Premier League](https://fantasy.premierleague.com/)
+- **Dashboard:** [Homepage](https://github.com/gethomepage/homepage) by the gethomepage team
+- **Icons:** redrawn from [selfh.st icons](https://selfh.st/icons/) (used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed), [Simple Icons](https://simpleicons.org/) and the apps' own logos, with [Material Design Icons](https://pictogrammers.com/library/mdi/) and a [Lucide](https://lucide.dev/) wrench
+- **Fonts:** Apple's San Francisco and [Inter](https://rsms.me/inter/)
+- **Weather:** [OpenWeatherMap](https://openweathermap.org/)
+- **Football:** ESPN's public scoreboard and [Fantasy Premier League](https://fantasy.premierleague.com/)
 
-[MIT](LICENSE) for the configuration, styles and scripts. Use it, change it, share it. The [icons](icons/README.md#license) have their own terms, and the app logos remain their owners' trademarks.
+The configuration, styles and scripts are under the [MIT license](LICENSE), and the icons have [their own terms](icons/README.md#license). App logos and names belong to their owners. The gold lion is the Lion City Gaming logo.

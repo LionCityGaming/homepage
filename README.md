@@ -9,12 +9,18 @@
   <a href="https://github.com/LionCityGaming/homepage/commits/main"><img src="https://img.shields.io/github/last-commit/LionCityGaming/homepage?style=flat-square&color=bf5af2" alt="Last Commit"></a>
 </p>
 
-- Clear glass cards in the style of macOS 26
-- A wallpaper that follows the time of day and the weather
-- Live boxes in the menu bar, only while something is happening
-- Bookmark folders as buttons, and search from anywhere
-- [105 app icons](icons/) in one outline style
-- Matching styles for Home Assistant, Glance and phones
+<table>
+  <tr>
+    <td width="33%" valign="top"><img src="screenshots/chips/glass.svg" width="40" height="40" alt=""><br><strong>Liquid Glass</strong><br>Clear cards in the style of macOS 26</td>
+    <td width="33%" valign="top"><img src="screenshots/chips/wallpaper.svg" width="40" height="40" alt=""><br><strong>A Living Wallpaper</strong><br>Follows the time of day and the weather</td>
+    <td width="33%" valign="top"><img src="screenshots/chips/live.svg" width="40" height="40" alt=""><br><strong>Live Activities</strong><br>Boxes that appear while something is happening</td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top"><img src="screenshots/chips/folders.svg" width="40" height="40" alt=""><br><strong>Folders & Search</strong><br>Bookmarks as buttons, search from anywhere</td>
+    <td width="33%" valign="top"><img src="screenshots/chips/icons.svg" width="40" height="40" alt=""><br><strong>105 App Icons</strong><br>One outline style, <a href="icons/">free to download</a></td>
+    <td width="33%" valign="top"><img src="screenshots/chips/panels.svg" width="40" height="40" alt=""><br><strong>Matching Panels</strong><br>Home Assistant and Glance wear the same glass</td>
+  </tr>
+</table>
 
 <a href="CONFIGURATION.md#everything-it-does"><img src="screenshots/buttons/all-features.svg" width="134" height="40" alt="All Features"></a>
 
