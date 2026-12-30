@@ -63,19 +63,19 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-1.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>The <code>.yaml</code>, <code>.css</code> and <code>.js</code> files go in your Homepage <code>config</code> folder.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-1-copy.svg" width="40" height="48" alt=""><strong>Copy the Files</strong><br>The <code>.yaml</code>, <code>.css</code> and <code>.js</code> files go in your Homepage <code>config</code> folder.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-2.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Mount <code>./images:/app/public/images</code>, then copy the whole <code>icons</code> folder into <code>images</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-2-icons.svg" width="40" height="48" alt=""><strong>Add the Icons</strong><br>Mount <code>./images:/app/public/images</code>, then copy the whole <code>icons</code> folder into <code>images</code>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-3.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill it in, and add <code>env_file: .env</code> to your compose file.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-3-fill.svg" width="40" height="48" alt=""><strong>Fill In Your Details</strong><br>Copy <code>.env.example</code> to <code>.env</code>, fill it in, and add <code>env_file: .env</code> to your compose file.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-4.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-4-remove.svg" width="40" height="48" alt=""><strong>Remove What You Don't Run</strong><br>Delete those services from <code>services.yaml</code>.</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/step-5.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/step-5-start.svg" width="40" height="48" alt=""><strong>Start It</strong><br>Run <code>docker compose up -d</code>.</td>
   </tr>
 </table>
 
