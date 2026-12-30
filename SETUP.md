@@ -155,25 +155,19 @@ All in `custom.js`:
 
 ## Extras
 
-Each file starts with its own instructions.
+Click a name to open its file. Each one starts with its own instructions.
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-home-assistant.svg" width="40" height="48" alt=""><strong>Glass for Home Assistant</strong> <a href="extras/home-assistant-glass-embed.js"><code>home-assistant-glass-embed.js</code></a><br>For dashboards shown inside Homepage. Home Assistant itself looks unchanged.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-home-assistant.svg" width="40" height="48" alt=""><a href="extras/home-assistant-glass-embed.js"><strong>Glass for Home Assistant</strong></a><br>Only for dashboards inside Homepage</td>
+    <td width="2000"><img align="left" src="screenshots/chips/touch.svg" width="40" height="48" alt=""><a href="extras/home-assistant-touch-spring.js"><strong>Touch Bounce</strong></a><br>iOS-style press for Home Assistant tiles</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/touch.svg" width="40" height="48" alt=""><strong>Touch Bounce</strong> <a href="extras/home-assistant-touch-spring.js"><code>home-assistant-touch-spring.js</code></a><br>An iOS-style press and bounce for tiles on phones and wall tablets.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-glance.svg" width="40" height="48" alt=""><a href="extras/glance-glass.css"><strong>Glass for Glance</strong></a><br>The same look for <a href="https://github.com/glanceapp/glance">Glance</a></td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-beszel.svg" width="40" height="48" alt=""><a href="extras/beszel-summary.py"><strong>Beszel Summary</strong></a><br>The second row and the trend lines</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-glance.svg" width="40" height="48" alt=""><strong>Glass for Glance</strong> <a href="extras/glance-glass.css"><code>glance-glass.css</code></a><br>The same look for <a href="https://github.com/glanceapp/glance">Glance</a>.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-beszel.svg" width="40" height="48" alt=""><strong>Beszel Summary</strong> <a href="extras/beszel-summary.py"><code>beszel-summary.py</code></a><br>The card's second row and the trend lines.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-gotify.svg" width="40" height="48" alt=""><strong>Gotify Counts</strong> <a href="extras/gotify-count.sh"><code>gotify-count.sh</code></a><br>When the newest message arrived, plus the real counts.</td>
-  </tr>
-  <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-gatus.svg" width="40" height="48" alt=""><strong>Gatus Servers</strong> <a href="extras/gatus-servers.py"><code>gatus-servers.py</code></a><br>Each check's state by name.</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-gotify.svg" width="40" height="48" alt=""><a href="extras/gotify-count.sh"><strong>Gotify Counts</strong></a><br>Message counts, and when the last came</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-gatus.svg" width="40" height="48" alt=""><a href="extras/gatus-servers.py"><strong>Gatus Servers</strong></a><br>Each check's state, by name</td>
   </tr>
 </table>
