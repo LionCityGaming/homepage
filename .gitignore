@@ -31,6 +31,8 @@
 !extras/**
 !icons/
 !icons/**
+!2026/
+!2026/**
 
 # Also allow the .gitignore itself
 !.gitignore
