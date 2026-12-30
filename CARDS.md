@@ -6,7 +6,7 @@
   <a href="SETUP.md"><img src="screenshots/buttons/setup-guide.svg" width="162" height="40" alt="Full Setup Guide"></a>
 </p>
 
-## UniFi & Two-Row Cards
+## <img src="screenshots/chips/app-ubiquiti-unifi.svg" width="30" height="36" align="absmiddle" alt=""> UniFi & Two-Row Cards
 
 UniFi, Komodo, Gotify, Gatus and Beszel show a second row from a second widget on the same card.
 
@@ -17,7 +17,7 @@ UniFi's second row comes from Home Assistant's UniFi Network integration, throug
 {{ gear | select('is_state', 'connected') | list | count }}/{{ gear | count }}
 ```
 
-## Home Assistant
+## <img src="screenshots/chips/app-home-assistant.svg" width="30" height="36" align="absmiddle" alt=""> Home Assistant
 
 All six figures are template helpers: Lights On, Aircons On, Fans On, People Home, Server Cost and HA Updates.
 
@@ -35,39 +35,61 @@ HA Updates counts the updates waiting:
 {{ states.update | selectattr('state', 'eq', 'on') | list | count }}
 ```
 
-## Gotify
+## <img src="screenshots/chips/app-gotify.svg" width="30" height="36" align="absmiddle" alt=""> Gotify
 
 The card shows the newest message, the app it came from and when it arrived.
 
-- Messages only carry the app's id. Fill the `remap` list under the card with your own apps, and `NOTE_APPS` in `custom.js` for the banners.
-- The arrival time comes from the file that `extras/gotify-count.sh` writes.
+<table>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/label.svg" width="40" height="72" alt=""><strong>App Names</strong><br>Messages only carry the app's id. Fill the <code>remap</code> list under the card with your own apps,<br>and <code>NOTE_APPS</code> in <code>custom.js</code> for the banners.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/clock.svg" width="40" height="48" alt=""><strong>Arrival Time</strong><br>Comes from the file that <a href="extras/gotify-count.sh"><code>extras/gotify-count.sh</code></a> writes.</td>
+  </tr>
+</table>
 
-## Gatus
+## <img src="screenshots/chips/app-gatus.svg" width="30" height="36" align="absmiddle" alt=""> Gatus
 
-The second row shows whether each server is up. Homepage can only pick Gatus checks by their position, which shifts when you add one, so `extras/gatus-servers.py` writes them to a file by name. Change the names under the card to your own checks.
+The second row shows whether each server is up. Homepage can only pick Gatus checks by their position, which shifts when you add one, so [`extras/gatus-servers.py`](extras/gatus-servers.py) writes them to a file by name. Change the names under the card to your own checks.
 
-## Beszel & Trend Lines
+## <img src="screenshots/chips/app-beszel.svg" width="30" height="36" align="absmiddle" alt=""> Beszel & Trend Lines
 
-Both come from `extras/beszel-summary.py`, a small service that logs in to Beszel with the widget's user. It serves the busiest system and the fullest disk at `/`, and 24 hours of CPU and memory at `/history`. Match the card names to your Beszel systems in `TREND_CARDS` in `custom.js`.
+Both come from [`extras/beszel-summary.py`](extras/beszel-summary.py), a small service that logs in to Beszel with the widget's user. It serves the busiest system and the fullest disk at `/`, and 24 hours of CPU and memory at `/history`. Match the card names to your Beszel systems in `TREND_CARDS` in `custom.js`.
 
-## Live Activities
+## <img src="screenshots/chips/live.svg" width="30" height="36" align="absmiddle" alt=""> Live Activities
 
 Each box is a small block in `LIVE_SOURCES` in `custom.js`. They read through Homepage's own proxy, so no keys reach the browser.
 
-- **Home Assistant:** the card carries four hidden widgets with the entities to watch (washer, doors, gate, blinds, sun, vacuum, Spotify, calendars), as each widget returns at most four readings. Rename them to yours; Spotify accounts are named `Spotify <name>`.
-- **Komodo:** two hidden widgets list every stack and container, so a box can say which one is down. Keep `params: {limit: 0}`, or Komodo only answers with the first 50.
-- **Football:** set your team in `LIVE_TEAM`. Scores and club badges come from ESPN.
+<table>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/app-home-assistant.svg" width="40" height="96" alt=""><strong>Home Assistant</strong><br>Four hidden widgets on the card list what to watch: washer, doors, gate, blinds, sun, vacuum,<br>Spotify and calendars. Rename the entities to yours. A widget returns at most four readings,<br>and Spotify accounts are named <code>Spotify &lt;name&gt;</code>.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/app-komodo.svg" width="40" height="72" alt=""><strong>Komodo</strong><br>Two hidden widgets list every stack and container, so a box can say which one is down.<br>Keep <code>params: {limit: 0}</code>, or Komodo only answers with the first 50.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/gameweek.svg" width="40" height="48" alt=""><strong>Football</strong><br>Set your team in <code>LIVE_TEAM</code>. Scores and club badges come from ESPN.</td>
+  </tr>
+</table>
 
-## Gameweek Results
+## <img src="screenshots/chips/gameweek.svg" width="30" height="36" align="absmiddle" alt=""> Gameweek Results
 
 The button sits over the Premier League table, the iframe with class `epl`. Keep that class, or point `gwButton()` in `custom.js` at your own card.
 
 Fantasy Premier League says which gameweek is on. A browser can't read its API, so the Home Assistant card carries one more hidden widget that reads `https://fantasy.premierleague.com/api/event-status/` (index 7). ESPN gives the scores.
 
-## Folder Buttons, Disks & Currency
+## <img src="screenshots/chips/folders.svg" width="30" height="36" align="absmiddle" alt=""> Folder Buttons, Disks & Currency
 
 All in `custom.js`:
 
-- **Folder buttons:** list your bookmark groups in `STACKS`, and give each a symbol and colour in `STACK_LOOK`.
-- **Disks:** rename the ones in `DISKS` to match your labels.
-- **Currency:** `currency()` shows Singapore dollars as `$`. Change or remove it for your own.
+<table>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><strong>Folder Buttons</strong><br>List your bookmark groups in <code>STACKS</code>, with a symbol and colour each in <code>STACK_LOOK</code>.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/disk.svg" width="40" height="48" alt=""><strong>Disks</strong><br>Rename the ones in <code>DISKS</code> to match your labels.</td>
+  </tr>
+  <tr>
+    <td width="2000"><img align="left" src="screenshots/chips/cash.svg" width="40" height="48" alt=""><strong>Currency</strong><br><code>currency()</code> shows Singapore dollars as <code>$</code>. Change or remove it for your own.</td>
+  </tr>
+</table>
