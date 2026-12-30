@@ -65,20 +65,20 @@ These cards need something extra. Click the ones you use.
 
 <table>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-ubiquiti-unifi.svg" width="40" height="48" alt=""><a href="CARDS.md#unifi--two-row-cards"><strong>UniFi & Two-Row Cards</strong></a><br>A second row from Home Assistant</td>
-    <td width="2000"><img align="left" src="screenshots/chips/app-home-assistant.svg" width="40" height="48" alt=""><a href="CARDS.md#home-assistant"><strong>Home Assistant</strong></a><br>Six figures from template helpers</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-ubiquiti-unifi.svg" width="40" height="48" alt=""><a href="CARDS.md#-unifi--two-row-cards"><strong>UniFi & Two-Row Cards</strong></a><br>A second row from Home Assistant</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-home-assistant.svg" width="40" height="48" alt=""><a href="CARDS.md#-home-assistant"><strong>Home Assistant</strong></a><br>Six figures from template helpers</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-gotify.svg" width="40" height="48" alt=""><a href="CARDS.md#gotify"><strong>Gotify</strong></a><br>The newest message, app and time</td>
-    <td width="2000"><img align="left" src="screenshots/chips/app-gatus.svg" width="40" height="48" alt=""><a href="CARDS.md#gatus"><strong>Gatus</strong></a><br>Each server's state, by name</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-gotify.svg" width="40" height="48" alt=""><a href="CARDS.md#-gotify"><strong>Gotify</strong></a><br>The newest message, app and time</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-gatus.svg" width="40" height="48" alt=""><a href="CARDS.md#-gatus"><strong>Gatus</strong></a><br>Each server's state, by name</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/app-beszel.svg" width="40" height="48" alt=""><a href="CARDS.md#beszel--trend-lines"><strong>Beszel & Trend Lines</strong></a><br>Busiest system, and 24-hour graphs</td>
-    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><a href="CARDS.md#live-activities"><strong>Live Activities</strong></a><br>The boxes in the menu bar</td>
+    <td width="2000"><img align="left" src="screenshots/chips/app-beszel.svg" width="40" height="48" alt=""><a href="CARDS.md#-beszel--trend-lines"><strong>Beszel & Trend Lines</strong></a><br>Busiest system, and 24-hour graphs</td>
+    <td width="2000"><img align="left" src="screenshots/chips/live.svg" width="40" height="48" alt=""><a href="CARDS.md#-live-activities"><strong>Live Activities</strong></a><br>The boxes in the menu bar</td>
   </tr>
   <tr>
-    <td width="2000"><img align="left" src="screenshots/chips/gameweek.svg" width="40" height="48" alt=""><a href="CARDS.md#gameweek-results"><strong>Gameweek Results</strong></a><br>Scores over the league table</td>
-    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><a href="CARDS.md#folder-buttons-disks--currency"><strong>Folder Buttons, Disks & Currency</strong></a><br>All set in <code>custom.js</code></td>
+    <td width="2000"><img align="left" src="screenshots/chips/gameweek.svg" width="40" height="48" alt=""><a href="CARDS.md#-gameweek-results"><strong>Gameweek Results</strong></a><br>Scores over the league table</td>
+    <td width="2000"><img align="left" src="screenshots/chips/folders.svg" width="40" height="48" alt=""><a href="CARDS.md#-folder-buttons-disks--currency"><strong>Folder Buttons, Disks & Currency</strong></a><br>All set in <code>custom.js</code></td>
   </tr>
 </table>
 
