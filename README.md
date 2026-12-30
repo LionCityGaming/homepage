@@ -24,7 +24,11 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 
 ## Screenshots
 
+**Applications**
+
 ![The Applications tab](screenshots/applications.webp)
+
+**On Phones**
 
 ![The phone view, top to bottom](screenshots/phones.webp)
 
@@ -32,19 +36,35 @@ https://github.com/user-attachments/assets/1fdeeb92-1331-4f36-8eeb-dd32a0a64935
 <summary><strong>More Screenshots</strong></summary>
 <br>
 
+**Calendars**
+
 ![The Calendars tab](screenshots/calendars.webp)
+
+**Menu Bar & Live Activities**
 
 ![The menu bar with sample Live Activities](screenshots/menu-bar.webp)
 
+**Applications, Folded**
+
 ![Every section folded](screenshots/applications-folded.webp)
+
+**Bookmark Folders**
 
 ![A bookmark folder open](screenshots/folders.webp)
 
+**Gameweek Results**
+
 ![This gameweek's matches](screenshots/gameweek.webp)
+
+**Home on a Clear Night**
 
 ![A clear night](screenshots/night.webp)
 
+**Notification Banners**
+
 ![Notification banners](screenshots/notifications.webp)
+
+**Icon Set**
 
 ![All the icons](screenshots/icons.webp)
 
