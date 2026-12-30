@@ -4,7 +4,7 @@ The 67 apps I run at home. The list updates itself.
 
 1. <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/actual-budget.svg" width="20" height="20" align="top" alt=""> [Actual Budget](https://actualbudget.org): Budgeting <!-- actualbudget/actual-server -->
 2. <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/audiobookshelf.svg" width="20" height="20" align="top" alt=""> [Audiobookshelf](https://www.audiobookshelf.org): Audiobooks & Podcasts <!-- advplyr/audiobookshelf -->
-3. <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/authentik.svg" width="20" height="20" align="top" alt=""> [Authentik](https://goauthentik.io): Single Sign-on <!-- ghcr.io/goauthentik/server -->
+3. <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/authentik.svg" width="20" height="20" align="top" alt=""> [Authentik](https://goauthentik.io): Single Sign-On <!-- ghcr.io/goauthentik/server -->
 4. <img src="https://cdn.jsdelivr.net/gh/selfhst/icons/png/bambuddy.png" width="20" height="20" align="top" alt=""> [Bambuddy](https://github.com/maziggy/bambuddy): Bambu Lab Printer Manager <!-- ghcr.io/maziggy/bambuddy -->
 5. <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bazarr.svg" width="20" height="20" align="top" alt=""> [Bazarr](https://www.bazarr.media): Subtitle Downloads <!-- lscr.io/linuxserver/bazarr -->
 6. <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/bentopdf.svg" width="20" height="20" align="top" alt=""> [BentoPDF](https://github.com/alam00000/bentopdf): PDF Tools <!-- ghcr.io/alam00000/bentopdf-simple -->
