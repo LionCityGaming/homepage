@@ -1581,14 +1581,11 @@ li.service[data-name="Home Assistant"] .service-card > .relative.flex-row ~ .rel
   --mac-squircle: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Cpath d="M100.0 50.0 L99.9 68.8 L99.7 74.8 L99.3 79.1 L98.8 82.6 L98.1 85.4 L97.2 87.9 L96.2 90.0 L94.9 91.9 L93.5 93.5 L91.9 94.9 L90.0 96.2 L87.9 97.2 L85.4 98.1 L82.6 98.8 L79.1 99.3 L74.8 99.7 L68.8 99.9 L50.0 100.0 L31.2 99.9 L25.2 99.7 L20.9 99.3 L17.4 98.8 L14.6 98.1 L12.1 97.2 L10.0 96.2 L8.1 94.9 L6.5 93.5 L5.1 91.9 L3.8 90.0 L2.8 87.9 L1.9 85.4 L1.2 82.6 L0.7 79.1 L0.3 74.8 L0.1 68.8 L0.0 50.0 L0.1 31.2 L0.3 25.2 L0.7 20.9 L1.2 17.4 L1.9 14.6 L2.8 12.1 L3.8 10.0 L5.1 8.1 L6.5 6.5 L8.1 5.1 L10.0 3.8 L12.1 2.8 L14.6 1.9 L17.4 1.2 L20.9 0.7 L25.2 0.3 L31.2 0.1 L50.0 0.0 L68.8 0.1 L74.8 0.3 L79.1 0.7 L82.6 1.2 L85.4 1.9 L87.9 2.8 L90.0 3.8 L91.9 5.1 L93.5 6.5 L94.9 8.1 L96.2 10.0 L97.2 12.1 L98.1 14.6 L98.8 17.4 L99.3 20.9 L99.7 25.2 L99.9 31.2Z"/%3E%3C/svg%3E');
 }
 
-/* 2. motion: cards grow a touch on hover with a spring and sink when pressed, like tapping an iOS tile.
-   Cards holding a page (HA, Glance, calendars) keep still, as before */
+/* 2. motion: cards sink when pressed, like tapping an iOS tile; on hover only the edge brightens.
+   Cards holding a page (HA, Glance, calendars) keep still */
 .service-card {
   transition: transform 0.5s var(--mac-spring), box-shadow 0.3s var(--mac-ease), border-color 0.3s var(--mac-ease),
     background-color 0.3s var(--mac-ease) !important;
-}
-@media (pointer: fine) and (min-width: 1025px) {
-  .service-card:not(:has(iframe)):hover { transform: scale(1.012); }
 }
 .service-card:not(:has(iframe)):active { transform: scale(0.975); transition-duration: 0.12s !important; }
 #myTab [id$="-tab"] {
@@ -1684,7 +1681,6 @@ dialog:has(> input[placeholder="Search"]) { animation: mac-sheet-in 0.35s var(--
   background: var(--std-glass); border: 0.5px solid var(--std-edge); border-radius: 14px; box-shadow: var(--lg-rim-soft);
   transition: background-color 0.3s var(--mac-ease), border-color 0.3s var(--mac-ease), transform 0.3s var(--mac-spring);
 }
-.hp-folder:hover { transform: scale(1.012); }
 .hp-folder:is(:hover, [data-open]) { background-color: var(--glass-hi); border-color: rgba(255, 255, 255, 0.30); }
 .hp-folder:active { transform: scale(0.975); transition-duration: 0.12s; }
 .hp-folder-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1818,7 +1814,7 @@ html[data-pill] #hp-tab-pill { transition: transform 0.3s cubic-bezier(0.25, 0.1
   color: var(--mac-label); font-size: 11px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer;
   transition: transform 0.3s var(--mac-spring), background 0.2s var(--mac-ease);
 }
-#hp-gw-btn:hover { transform: scale(1.06); background: var(--std-sheen), rgba(255, 255, 255, 0.10); }
+#hp-gw-btn:hover { background: var(--std-sheen), rgba(255, 255, 255, 0.10); }
 #hp-gw-btn:active { transform: scale(0.94); }
 .hp-gw-btn-icon { width: 14px; height: 14px; background: #ffffff; -webkit-mask: var(--live-icon) center / contain no-repeat; mask: var(--live-icon) center / contain no-repeat; }
 .hp-live-pill:has(.hp-live-badge) { cursor: pointer; }
