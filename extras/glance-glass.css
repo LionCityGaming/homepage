@@ -53,10 +53,8 @@ a.color-primary-if-not-visited, a.color-primary-if-not-visited:visited, .card a.
    has loaded, so a second animation would only add movement */
 .page-columns, .page-column, .page-column-full, .page-column-small, .dynamic-columns > *, .page-content > * { animation: none !important; }
 
-/* cards grow a touch on hover with a spring and sink when clicked, as on Homepage; the growth always applies, the
-   spring only when the system allows motion */
+/* cards sink when clicked, as on Homepage, with a spring when the system allows motion; on hover only the edge brightens */
 @media (pointer: fine) {
-  .card:hover { transform: scale(1.012); }  /* the same as Homepage's cards */
   .card:active { transform: scale(0.97); }
 }
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
